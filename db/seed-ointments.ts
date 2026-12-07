@@ -103,7 +103,11 @@ async function seedOintmentsAndSoaps() {
         .where(eq(products.slug, prod.slug));
 
       if (existing.length === 0) {
-        await db.insert(products).values(prod);
+       await db.insert(products).values({
+  ...prod,
+  price: String(prod.price),
+  compareAtPrice: prod.compareAtPrice ? String(prod.compareAtPrice) : null,
+});
         console.log(`  + تم إضافة المنتج: ${prod.name}`);
       }
     }
