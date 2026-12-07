@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/lib/types";
-import { useCart } from "./CartContext1";
+import { useCart } from "./CartContext";
 import StarRating from "./StarRating";
 
 export default function Header({ products }: { products: Product[] }) {

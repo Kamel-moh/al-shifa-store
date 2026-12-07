@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "./CartContext1";
+import { useCart } from "./CartContext";
 
 export default function MobileStickyBar() {
   const { itemCount, subtotal, openCart } = useCart();
