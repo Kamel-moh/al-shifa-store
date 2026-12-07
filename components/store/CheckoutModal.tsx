@@ -136,7 +136,7 @@ export default function CheckoutModal() {
               <strong className="text-gray-900">{phone}</strong> لتأكيد الطلب والشحن.
             </p>
             <div className="rounded-xl bg-emerald-50 p-4 text-emerald-800 text-sm font-semibold">
-              رقم الطلب: #{result.id || result.orderId || "OK"}
+              رقم الطلب: #{result.id || (result as any).orderId || "OK"}
             </div>
             <button
               onClick={() => {
