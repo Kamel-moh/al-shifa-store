@@ -13,7 +13,6 @@ import {
   StoreCategory,
   get_canonical_category,
   isProductInCategory,
-  ExtendedStoreProduct,
 } from "../../data/store-categories-data";
 import {
   HERO_SMART_HERBALIST_IMAGE,
@@ -26,6 +25,25 @@ import Footer from "./Footer";
 import ProductCard from "./ProductCard";
 import Navbar from "./Navbar";
 
+/* ============================================================================
+   تعريف ExtendedStoreProduct محلياً لتفادي خطأ Module has no exported member
+   ============================================================================ */
+export type ExtendedStoreProduct = (StoreProduct | any) & {
+  category?: string;
+  weightVariants?: Array<{ weight: string; price?: number }>;
+  unit?: string;
+  shortDescription?: string;
+  origin?: string;
+  benefits?: string[];
+  usage?: string;
+  ingredients?: string[];
+  rating?: number | string;
+  isExternalOnly?: boolean;
+  image?: string;
+  img?: string;
+  categoryIcon?: string;
+  [key: string]: any;
+};
 
 /* ============================================================================
    1.1 SUPPORTED COUNTRIES & CURRENCIES (نظام السداد والعملات المترجمة جغرافياً)
