@@ -7,7 +7,7 @@ import {
   StoreProduct,
   StoreCategory,
 } from "../data/store-categories-data";
-import { ALGERIA_69_WILAYAS } from "./StoreApp";
+import { ALGERIA_69_WILAYAS } from "@/data/algeria";
 
 export interface PatientProfile {
   id: string;
