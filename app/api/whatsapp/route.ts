@@ -70,7 +70,7 @@ export async function sendWhatsAppConfirmation(orderData: {
 
   try {
     const res = await fetch(
-      `[suspicious link removed]{phoneNumberId}/messages`,
+      `https://graph.facebook.com/v18.0/${phoneNumberId}/messages`,
       {
         method: 'POST',
         headers: {
@@ -151,38 +151,4 @@ export async function POST(request: Request) {
     console.error("❌ خطأ أثناء معالجة رد الواتساب:", error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
-}
-🔗 2. كيفية استدعائه في مسار حفظ الطلب (src/app/api/orders/route.ts)
-عندما يملأ الزبون استمارة الشراء ويُضغط على "إتمام الطلب"، قم باستدعاء الدالة فور حفظ الطلب في قاعدة البيانات:
-import { NextResponse } from 'next/server';
-import { db } from '@/db';
-import { orders } from '@/db/schema';
-import { sendWhatsAppConfirmation } from '../whatsapp/route';
-
-export async function POST(request: Request) {
-  const body = await request.json();
-
-  // 1. حفظ الطلب في قاعدة البيانات
-  const [newOrder] = await db.insert(orders).values({
-    customerName: body.customerName,
-    phone: body.phone,
-    wilaya: body.wilaya,
-    commune: body.commune,
-    totalPrice: body.totalPrice,
-    itemsSummary: body.itemsSummary,
-    status: 'pending', // حالة أولية: قيد التأكيد
-  }).returning();
-
-  // 2. إطلاق رسالة التوكيد التفاعلية عبر الواتساب فوراً
-  await sendWhatsAppConfirmation({
-    id: newOrder.id,
-    customerName: newOrder.customerName,
-    phone: newOrder.phone,
-    wilaya: newOrder.wilaya,
-    commune: newOrder.commune,
-    totalPrice: newOrder.totalPrice,
-    itemsSummary: newOrder.itemsSummary,
-  });
-
-  return NextResponse.json({ success: true, orderId: newOrder.id });
 }
