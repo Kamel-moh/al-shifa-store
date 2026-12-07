@@ -7,7 +7,6 @@ import { useCart } from "./CartContext";
 import StarRating from "./StarRating";
 
 export default function Header({ products }: { products: Product[] }) {
-  // استخراج الدعم المزدوج لـ totalCartCount و itemCount لتجنب أخطاء TypeScript
   const cartContext = useCart() as any;
   const { openCart, addToCart } = cartContext;
   const itemCount = cartContext.itemCount ?? cartContext.totalCartCount ?? 0;
@@ -15,7 +14,6 @@ export default function Header({ products }: { products: Product[] }) {
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
-  // تصفية نتائج البحث الحية
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
@@ -94,7 +92,7 @@ export default function Header({ products }: { products: Product[] }) {
                               {Number(product.price).toLocaleString("ar-DZ")} دج
                             </span>
                             {product.rating && (
-                              <StarRating rating={product.rating} />
+                              <StarRating rating={Number(product.rating)} />
                             )}
                           </div>
                         </div>
