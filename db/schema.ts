@@ -36,7 +36,7 @@ export const products = sqliteTable("products", {
   bundledProductSlugs: text("bundled_product_slugs"),
 });
 
-// 📦 جدول الطلبات (يشمل كافة الحقول لتجنب أي أخطاء في TypeScript)
+// 📦 جدول الطلبات (يشمل كافة الحقول لتجنب أخطاء TypeScript)
 export const orders = sqliteTable("orders", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   fullName: text("full_name").notNull(),
@@ -47,7 +47,9 @@ export const orders = sqliteTable("orders", {
   commune: text("commune").notNull(),
   address: text("address"),
   deliveryMethod: text("delivery_method").notNull(),
-  paymentMethod: text("payment_method").default("cod"), // 👈 تمت إضافة هذا السطر
+  paymentMethod: text("payment_method").default("cod"),
+  subtotal: text("subtotal"), // 👈 تمت إضافة هذا السطر لحل المشكلة
+  shippingFee: text("shipping_fee"), // 👈 إضافة رسوم الشحن أيضاً
   totalAmount: text("total_amount"),
   totalPrice: integer("total_price"),
   itemsSummary: text("items_summary"),
