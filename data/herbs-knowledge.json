@@ -1,0 +1,315 @@
+{
+  "version": "2.0.0",
+  "last_updated": "2026-11-04",
+  "store_info": {
+    "name": "الشفاء الأخضر | السنيدي لمنتجات العطارة الطبيعية",
+    "tagline": "أصالة العطارة الجزائرية ومستحضرات التداوي الطبيعية النقية 100%",
+    "contact_whatsapp": "0770000000"
+  },
+  "categories": [
+    "الأعشاب والنباتات الطبية",
+    "الزيوت المعصورة على البارد والمقطورة",
+    "الخل العضوي والمخمرات",
+    "المراهم العلاجية والصابون الطبي",
+    "الأدلة والتركيبات الرقمية",
+    "مواد ومستلزمات صناعة الصابون والتجميل"
+  ],
+  "recipes": [
+    {
+      "id": "rec-colon-relief",
+      "title": "تركيبة الشفاء لتهدئة القولون العصبي وطرد الغازات",
+      "target_condition": "القولون العصبي، الانتفاخ، غازات البطن، عسر الهضم بعد الوجبات",
+      "method_of_preparation": "تُخلط الأعشاب المطحونة جباً في إناء زجاجي نظيف. تؤخذ ملعقة صغيرة من الخليط وتُنقع في كوب ماء دافئ (غير مغلي) لمدة 10 دقائق، ثم يضاف الصمغ العربي ويحرك جيدا حتى يذوب تماما.",
+      "usage_dosage": "يشرب كوب واحد صباحاً على الريق وكوب ثانٍ قبل النوم بساعة.",
+      "expected_results": "ارتياح ملحوظ للقولون وزوال الانتفاخ خلال 24-48 ساعة، وتحسن حركة أمعاء منتظمة بعد 7 أيام.",
+      "contraindications": "تتجنب النساء الحوامل استخدام الكروية بجرعات عالية دون استشارة.",
+      "packages": [
+        {
+          "id": "pkg-colon-basic",
+          "name": "التركيبة الأساسية (الاقتصادية)",
+          "badge": "اقتصادية 💡",
+          "is_recommended": false,
+          "description": "المكونات الضرورية للبدء بتخفيف انتفاخ وآلام القولون بأقل تكلفة.",
+          "ingredients": [
+            {
+              "name": "الصمغ العربي الهشاب النقي",
+              "quantity": "10 غرام",
+              "store_product_id": "prod-arabic-gum",
+              "price_dzd": 950
+            },
+            {
+              "name": "ينسون نجدي مطحون طازج",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-anise",
+              "price_dzd": 450
+            }
+          ],
+          "price_dzd": 1400,
+          "discount_dzd": 0
+        },
+        {
+          "id": "pkg-colon-ideal",
+          "name": "التركيبة المثالية ⭐",
+          "badge": "الموصى بها من العطار (الأكثر مبيعاً) 🔥",
+          "is_recommended": true,
+          "description": "التركيبة العلاجية المتكاملة والأكثر فاعلية لراحة القولون وطرد الغازات.",
+          "ingredients": [
+            {
+              "name": "الصمغ العربي الهشاب النقي",
+              "quantity": "10 غرام",
+              "store_product_id": "prod-arabic-gum",
+              "price_dzd": 950
+            },
+            {
+              "name": "ينسون نجدي مطحون طازج",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-anise",
+              "price_dzd": 450
+            },
+            {
+              "name": "كروية بلدية مجففة",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-caraway",
+              "price_dzd": 400
+            },
+            {
+              "name": "أزهار البابونج المجففة",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-chamomile",
+              "price_dzd": 650
+            }
+          ],
+          "price_dzd": 2100,
+          "discount_dzd": 350
+        },
+        {
+          "id": "pkg-colon-vip",
+          "name": "الباقة الملكية الشاملة (VIP)",
+          "badge": "علاج شامل + توفير أقصى 👑",
+          "is_recommended": false,
+          "description": "التركيبة المثالية مع إضافة عسل السدر الجبلي العضوي لترميم جدار المعدة والقولون.",
+          "ingredients": [
+            {
+              "name": "الصمغ العربي الهشاب النقي",
+              "quantity": "10 غرام",
+              "store_product_id": "prod-arabic-gum",
+              "price_dzd": 950
+            },
+            {
+              "name": "ينسون نجدي مطحون طازج",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-anise",
+              "price_dzd": 450
+            },
+            {
+              "name": "كروية بلدية مجففة",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-caraway",
+              "price_dzd": 400
+            },
+            {
+              "name": "أزهار البابونج المجففة",
+              "quantity": "5 غرام",
+              "store_product_id": "prod-chamomile",
+              "price_dzd": 650
+            },
+            {
+              "name": "عسل السدر الجبلي العضوي",
+              "quantity": "250 غرام",
+              "store_product_id": "prod-sidr-honey",
+              "price_dzd": 1800
+            }
+          ],
+          "price_dzd": 3650,
+          "discount_dzd": 600
+        }
+      ]
+    },
+    {
+      "id": "rec-joint-pain-ointment",
+      "title": "تركيبة مرهم الذرو والزيوت الحرّة لآلام المفاصل والروماتيزم",
+      "target_condition": "آلام المفاصل، خشونة الركبة، آلام أسفل الظهر، الروماتيزم، وعرق النسا",
+      "method_of_preparation": "يُسخن شمع العسل في حمام مائي (Bain-Marie) حتى يذوب تماماً، ثم يرفع عن النار ويضاف إليه زيت الذرو وزيت الحبة السوداء ويحرك المزيج حتى يتجانس ويترك ليبرد ليتحول إلى مرهم ناعم.",
+      "usage_dosage": "يدلك موضع الألم بالمرهم الدافئ بحركات دائرية لمدة 5 دقائق مساءً قبل النوم ثم يغطى بقطعة قماش دافئة.",
+      "expected_results": "تخفيف الآلام وتسكين التصلب الصباحي للمفاصل من الأسبوع الأول.",
+      "contraindications": "عدم التطبيق على الجروح المفتوحة أو الحروق حديثة الظهور.",
+      "packages": [
+        {
+          "id": "pkg-joint-basic",
+          "name": "التركيبة الأساسية (الاقتصادية)",
+          "badge": "اقتصادية 💡",
+          "is_recommended": false,
+          "description": "زيت الذرو الصافي الحر لتسكين آلام المفاصل المباشرة.",
+          "ingredients": [
+            {
+              "name": "زيت الذرو العلاجي الصافي الحر",
+              "quantity": "50 مل",
+              "store_product_id": "prod-dhrow-oil",
+              "price_dzd": 3500
+            }
+          ],
+          "price_dzd": 3500,
+          "discount_dzd": 0
+        },
+        {
+          "id": "pkg-joint-ideal",
+          "name": "التركيبة المثالية ⭐",
+          "badge": "الموصى بها من العطار (الأكثر مبيعاً) 🔥",
+          "is_recommended": true,
+          "description": "مرهم الذرو والزيوت الحرة مع شمع العسل للتغلغل العميق والتسكين الممتد.",
+          "ingredients": [
+            {
+              "name": "زيت الذرو العلاجي الصافي الحر",
+              "quantity": "50 مل",
+              "store_product_id": "prod-dhrow-oil",
+              "price_dzd": 3500
+            },
+            {
+              "name": "زيت الحبة السوداء المعصور على البارد",
+              "quantity": "30 مل",
+              "store_product_id": "prod-blackseed-oil",
+              "price_dzd": 1200
+            },
+            {
+              "name": "شمع العسل الطبيعي (حبيبات)",
+              "quantity": "20 غرام",
+              "store_product_id": "prod-beeswax",
+              "price_dzd": 1500
+            }
+          ],
+          "price_dzd": 5800,
+          "discount_dzd": 400
+        },
+        {
+          "id": "pkg-joint-vip",
+          "name": "الباقة الملكية الشاملة (VIP)",
+          "badge": "علاج شامل + توفير أقصى 👑",
+          "is_recommended": false,
+          "description": "مرهم الذرو المركب + قارورة زيت سمسم مخصصة للمساج العضلي وتسكين التهابات الظهر والمفاصل.",
+          "ingredients": [
+            {
+              "name": "زيت الذرو العلاجي الصافي الحر",
+              "quantity": "50 مل",
+              "store_product_id": "prod-dhrow-oil",
+              "price_dzd": 3500
+            },
+            {
+              "name": "زيت الحبة السوداء المعصور على البارد",
+              "quantity": "30 مل",
+              "store_product_id": "prod-blackseed-oil",
+              "price_dzd": 1200
+            },
+            {
+              "name": "شمع العسل الطبيعي (حبيبات)",
+              "quantity": "20 غرام",
+              "store_product_id": "prod-beeswax",
+              "price_dzd": 1500
+            },
+            {
+              "name": "زيت السمسم النقي للمساج العضلي",
+              "quantity": "100 مل",
+              "store_product_id": "prod-sesame-oil",
+              "price_dzd": 1100
+            }
+          ],
+          "price_dzd": 6600,
+          "discount_dzd": 700
+        }
+      ]
+    },
+    {
+      "id": "rec-skin-cleansing-soap",
+      "title": "خلطة صابون العكر الفاسي والحبة السوداء لتفتيح وتنقية البشرة",
+      "target_condition": "التصبغات، آثار الحبوب، البقع الداكنة، وجفاف البشرة",
+      "method_of_preparation": "تغسل البشرة بالماء الدافئ ثم تدلك برغوة صابون العكر الفاسي لمدة دقيقتين وتشطف بالماء البارد. توضع قطرتان من زيت التين الشوكي لترطيب الوجه لليلة كاملة.",
+      "usage_dosage": "مرة واحدة يومياً قبل النوم.",
+      "expected_results": "نضارة ملحوظة، توحيد لون البشرة وتقليل التصبغات في ظرف 10 أيام.",
+      "contraindications": "يناسب جميع أنواع البشرة حتى الحساسة.",
+      "packages": [
+        {
+          "id": "pkg-skin-basic",
+          "name": "التركيبة الأساسية (الاقتصادية)",
+          "badge": "اقتصادية 💡",
+          "is_recommended": false,
+          "description": "صابون العكر الفاسي البلدي للتنظيف اليومي وإزالة الشوائب.",
+          "ingredients": [
+            {
+              "name": "صابون العكر الفاسي البلدي",
+              "quantity": "قطعة واحدة (120غ)",
+              "store_product_id": "prod-akar-fassi-soap",
+              "price_dzd": 850
+            }
+          ],
+          "price_dzd": 850,
+          "discount_dzd": 0
+        },
+        {
+          "id": "pkg-skin-ideal",
+          "name": "التركيبة المثالية ⭐",
+          "badge": "الموصى بها من العطار (الأكثر مبيعاً) 🔥",
+          "is_recommended": true,
+          "description": "صابون العكر الفاسي مع إكسير زيت التين الشوكي لتفتيح البقع وتجديد الخلايا.",
+          "ingredients": [
+            {
+              "name": "صابون العكر الفاسي البلدي",
+              "quantity": "قطعة واحدة (120غ)",
+              "store_product_id": "prod-akar-fassi-soap",
+              "price_dzd": 850
+            },
+            {
+              "name": "زيت التين شوكي البكر النقي",
+              "quantity": "5 مل (قطرات)",
+              "store_product_id": "prod-prickly-pear-oil",
+              "price_dzd": 4200
+            }
+          ],
+          "price_dzd": 4850,
+          "discount_dzd": 200
+        },
+        {
+          "id": "pkg-skin-vip",
+          "name": "الباقة الملكية الشاملة (VIP)",
+          "badge": "علاج شامل + توفير أقصى 👑",
+          "is_recommended": false,
+          "description": "صابون العكر الفاسي + زيت التين الشوكي + ماء الورد المقطر الطبيعي لإغلاق المسام.",
+          "ingredients": [
+            {
+              "name": "صابون العكر الفاسي البلدي",
+              "quantity": "قطعة واحدة (120غ)",
+              "store_product_id": "prod-akar-fassi-soap",
+              "price_dzd": 850
+            },
+            {
+              "name": "زيت التين شوكي البكر النقي",
+              "quantity": "5 مل (قطرات)",
+              "store_product_id": "prod-prickly-pear-oil",
+              "price_dzd": 4200
+            },
+            {
+              "name": "ماء ورد مقطر قطرة أولى",
+              "quantity": "100 مل",
+              "store_product_id": "prod-rose-water",
+              "price_dzd": 750
+            }
+          ],
+          "price_dzd": 5400,
+          "discount_dzd": 400
+        }
+      ]
+    }
+  ],
+  "frequently_asked_questions": [
+    {
+      "question": "هل جميع الزيوت المتوفرة في المتجر معصورة على البارد؟",
+      "answer": "نعم، جميع زيوتنا النباتية (مثل زيت الذرو، الحبة السوداء، والجلجلان) معصورة على البارد بنسبة 100% وبدون تعرض للحرارة للحفاظ على القيمة العلاجية الكاملة."
+    },
+    {
+      "question": "كيف يتم التأكد من جودة ونقاء الخل العضوي؟",
+      "answer": "خل التفاح العضوي متوفر مع 'أم الخل' (Mother of Vinegar)، غير مفلتر وغير مبستر، محضر طبيعياً من تفاح جبال الأوراس والبليدة بدون أي مواد حافظة."
+    },
+    {
+      "question": "هل تتوفر توصيل لكافة ولايات الجزائر؟",
+      "answer": "نعم، التوصيل متوفر لكافة الولايات الـ 69 للجزائر (سواء للمنزل أو لمكتب الشحن Stop Desk)، مع ميزة المعاينة قبل الدفع عند الاستلام."
+    }
+  ]
+}

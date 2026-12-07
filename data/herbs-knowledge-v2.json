@@ -1,0 +1,113 @@
+{
+  "version": "2.0.0",
+  "last_updated": "2026-11-04",
+  "store_info": {
+    "name": "الشفاء الأخضر | السنيدي لمنتجات العطارة الطبيعية",
+    "tagline": "أصالة العطارة الجزائرية ومستحضرات التداوي الطبيعية النقية 100%"
+  },
+  "recipes": [
+    {
+      "id": "rec-colon-relief",
+      "title": "تركيبة الشفاء لتهدئة القولون العصبي وطرد الغازات",
+      "target_condition": "القولون العصبي، الانتفاخ، غازات البطن، عسر الهضم بعد الوجبات",
+      "method_of_preparation": "تُخلط الأعشاب المطحونة في إناء زجاجي نظيف. تُنقع ملعقة صغيرة في كوب ماء دافئ لمدة 10 دقائق ثم يضاف الصمغ العربي ويحرك جيداً.",
+      "usage_dosage": "يشرب كوب صباحاً على الريق وكوب قبل النوم بساعة (14 يوماً متواصلاً).",
+      "packages": [
+        {
+          "id": "pkg-colon-basic",
+          "name": "التركيبة الأساسية",
+          "badge": "💡 ميزانية اقتصادية",
+          "is_recommended": false,
+          "description": "الصمغ العربي + ينسون نجدي لتهدئة التشنجات والغازات البسيطة.",
+          "ingredients": [
+            { "name": "الصمغ العربي الهشاب النقي", "quantity": "10غ", "store_product_id": "prod-arabic-gum", "price_dzd": 950 },
+            { "name": "ينسون نجدي مطحون", "quantity": "5غ", "store_product_id": "prod-anise", "price_dzd": 450 }
+          ],
+          "price_dzd": 1400,
+          "discount_dzd": 100
+        },
+        {
+          "id": "pkg-colon-ideal",
+          "name": "التركيبة المثالية ⭐",
+          "badge": "🔥 الأكثر مبيعاً",
+          "is_recommended": true,
+          "description": "الباقة المتكاملة (صمغ عربي + ينسون + كروية + بابونج) لراحة فورية ودائمة للقولون.",
+          "ingredients": [
+            { "name": "الصمغ العربي الهشاب النقي", "quantity": "10غ", "store_product_id": "prod-arabic-gum", "price_dzd": 950 },
+            { "name": "ينسون نجدي مطحون", "quantity": "5غ", "store_product_id": "prod-anise", "price_dzd": 450 },
+            { "name": "كروية بلدية مجففة", "quantity": "5غ", "store_product_id": "prod-caraway", "price_dzd": 400 },
+            { "name": "أزهار البابونج المجففة", "quantity": "5غ", "store_product_id": "prod-chamomile", "price_dzd": 650 }
+          ],
+          "price_dzd": 2100,
+          "discount_dzd": 350
+        },
+        {
+          "id": "pkg-colon-vip",
+          "name": "الباقة الملكية VIP 👑",
+          "badge": "✨ علاج شامل مكثف",
+          "is_recommended": false,
+          "description": "التركيبة المثالية + عبوة عسل سدر عضوي لترميم غشاء المعدة والأمعاء.",
+          "ingredients": [
+            { "name": "الصمغ العربي الهشاب النقي", "quantity": "10غ", "store_product_id": "prod-arabic-gum", "price_dzd": 950 },
+            { "name": "ينسون نجدي مطحون", "quantity": "5غ", "store_product_id": "prod-anise", "price_dzd": 450 },
+            { "name": "كروية بلدية مجففة", "quantity": "5غ", "store_product_id": "prod-caraway", "price_dzd": 400 },
+            { "name": "أزهار البابونج المجففة", "quantity": "5غ", "store_product_id": "prod-chamomile", "price_dzd": 650 },
+            { "name": "عسل سدر عضوي (250غ)", "quantity": "عبوة", "store_product_id": "prod-sidr-honey", "price_dzd": 2200 }
+          ],
+          "price_dzd": 4150,
+          "discount_dzd": 500
+        }
+      ]
+    },
+    {
+      "id": "rec-joint-pain-ointment",
+      "title": "تركيبة مرهم الذرو والزيوت الحرّة لآلام المفاصل والروماتيزم",
+      "target_condition": "آلام المفاصل، خشونة الركبة، آلام الظهر، والروماتيزم",
+      "method_of_preparation": "يُسخن شمع العسل ثم يضاف زيت الذرو وزيت الحبة السوداء ويخلط ليتحول لمرهم دافئ.",
+      "usage_dosage": "يدلك موضع الألم بحركات دائرية لمدة 5 دقائق مساءً قبل النوم.",
+      "packages": [
+        {
+          "id": "pkg-joint-basic",
+          "name": "التركيبة الأساسية",
+          "badge": "💡 تسكين موضعي",
+          "is_recommended": false,
+          "description": "زيت الذرو العلاجي الصافي الحر (50 مل) للدهن اليومي المباشر.",
+          "ingredients": [
+            { "name": "زيت الذرو العلاجي الصافي الحر", "quantity": "50مل", "store_product_id": "prod-dhrow-oil", "price_dzd": 3500 }
+          ],
+          "price_dzd": 3500,
+          "discount_dzd": 0
+        },
+        {
+          "id": "pkg-joint-ideal",
+          "name": "التركيبة المثالية ⭐",
+          "badge": "🔥 الأكثر مبيعاً",
+          "is_recommended": true,
+          "description": "مرهم الذرو + زيت الحبة السوداء + شمع العسل لامتصاص عميق وتسكين تدريجي.",
+          "ingredients": [
+            { "name": "زيت الذرو العلاجي الصافي الحر", "quantity": "50مل", "store_product_id": "prod-dhrow-oil", "price_dzd": 3500 },
+            { "name": "زيت الحبة السوداء البارد", "quantity": "30مل", "store_product_id": "prod-blackseed-oil", "price_dzd": 1200 },
+            { "name": "شمع العسل الطبيعي", "quantity": "20غ", "store_product_id": "prod-beeswax", "price_dzd": 1500 }
+          ],
+          "price_dzd": 5800,
+          "discount_dzd": 400
+        },
+        {
+          "id": "pkg-joint-vip",
+          "name": "الباقة الملكية VIP 👑",
+          "badge": "✨ مرهم + مساج حراري",
+          "is_recommended": false,
+          "description": "التركيبة المثالية + زيت الجلجلان الدافئ لتدليك وتنشيط الدورة الدموية بالمفاصل.",
+          "ingredients": [
+            { "name": "زيت الذرو العلاجي الصافي الحر", "quantity": "50مل", "store_product_id": "prod-dhrow-oil", "price_dzd": 3500 },
+            { "name": "زيت الحبة السوداء البارد", "quantity": "30مل", "store_product_id": "prod-blackseed-oil", "price_dzd": 1200 },
+            { "name": "شمع العسل الطبيعي", "quantity": "20غ", "store_product_id": "prod-beeswax", "price_dzd": 1500 },
+            { "name": "زيت الجلجلان الدافئ", "quantity": "50مل", "store_product_id": "prod-sesame-oil", "price_dzd": 1100 }
+          ],
+          "price_dzd": 6650,
+          "discount_dzd": 650
+        }
+      ]
+    }
+  ]
+}
