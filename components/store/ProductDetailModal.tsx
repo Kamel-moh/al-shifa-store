@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ExtendedStoreProduct } from "./store-categories-data";
+import { ExtendedStoreProduct } from "@/data/store-categories-data";
 
 interface ProductDetailModalProps {
   product: ExtendedStoreProduct | null;
