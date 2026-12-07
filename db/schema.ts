@@ -29,14 +29,14 @@ export const products = sqliteTable("products", {
   benefits: text("benefits"), // JSON array
   isFeatured: integer("is_featured", { mode: "boolean" }).default(false),
   
-  // 🌟 حقول إضافية للمنتجات الرقمية والزيوت والتركيبات
-  productType: text("product_type").default("physical"), // 'physical' أو 'digital'
-  oilType: text("oil_type"), // 'cold_pressed' أو 'macerated' أو null
+  // 🌟 حقول المنتجات الرقمية والزيوت والتركيبات
+  productType: text("product_type").default("physical"),
+  oilType: text("oil_type"),
   fileUrl: text("file_url"),
   bundledProductSlugs: text("bundled_product_slugs"),
 });
 
-// 📦 جدول الطلبات (يحتوي على كافة الخصائص لمنع أخطاء البناء)
+// 📦 جدول الطلبات (يشمل كافة الحقول لتجنب أي أخطاء في TypeScript)
 export const orders = sqliteTable("orders", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   fullName: text("full_name").notNull(),
@@ -45,8 +45,9 @@ export const orders = sqliteTable("orders", {
   wilayaName: text("wilaya_name"),
   wilaya: text("wilaya"),
   commune: text("commune").notNull(),
-  address: text("address"), // 👈 مضاف
+  address: text("address"),
   deliveryMethod: text("delivery_method").notNull(),
+  paymentMethod: text("payment_method").default("cod"), // 👈 تمت إضافة هذا السطر
   totalAmount: text("total_amount"),
   totalPrice: integer("total_price"),
   itemsSummary: text("items_summary"),
