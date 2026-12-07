@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
-import { orders, orderItems, products } from "@/db/schema";
+import { orders, products } from "@/db/schema";
 import { inArray } from "drizzle-orm";
 import { findWilaya } from "@/data/algeria";
 import type { OrderPayload } from "@/lib/types";
