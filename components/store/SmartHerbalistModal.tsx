@@ -308,7 +308,39 @@ export interface ConsultationPreset {
   clinicalNotes?: string;
   pulseAndTongueDiagnosis?: string;
 }
+export interface HerbDetail {
+  name: string;
+  benefit: string;
+}
 
+export interface ConsultationPreset {
+  id: string;
+  title: string;
+  icon: string;
+  symptom: string;
+  recommendedProductName: string;
+  recommendedProductPrice: number;
+  consultationFee: number;
+  protocolType: "full_protocol" | "single_formula";
+  keywords: string[];
+  temperament: string;
+  dosage: string;
+  safety: string;
+  explanation: string;
+  recipeDetails?: string;
+  preparationMethod?: string;
+  protocolStages?: string[];
+  externalTreatments?: {
+    washSolution?: string;
+    ointment?: string;
+  };
+  clinicalManual?: string; // 👈 هذا هو السطر المطلوب لحل المشكلة
+  dietaryAllowed?: string[];
+  dietaryForbidden?: string[];
+  herbalItems?: HerbDetail[];
+  clinicalNotes?: string;
+  pulseAndTongueDiagnosis?: string;
+}
 export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
 {
   "id": "hair_removal_whitening",
