@@ -33,3 +33,27 @@ export const products = sqliteTable("products", {
   fileUrl: text("file_url"), // رابط تحميل الـ PDF للمنتجات الرقمية
   bundledProductSlugs: text("bundled_product_slugs"), // قائمة slugs المكونات الفيزيائية المطلوبة للتركيبة (JSON)
 });
+
+// 📦 جدول الطلبات
+export const orders = sqliteTable("orders", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  fullName: text("full_name").notNull(),
+  phone: text("phone").notNull(),
+  wilayaCode: text("wilaya_code").notNull(),
+  commune: text("commune").notNull(),
+  deliveryMethod: text("delivery_method").notNull(),
+  totalAmount: text("total_amount"),
+  status: text("status").default("pending"),
+  createdAt: text("created_at"),
+});
+
+// 🛒 جدول عناصر الطلب
+export const orderItems = sqliteTable("order_items", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  orderId: integer("order_id").references(() => orders.id),
+  productId: integer("product_id").references(() => products.id),
+  productName: text("product_name").notNull(),
+  unitPrice: text("unit_price").notNull(),
+  quantity: integer("quantity").notNull(),
+  lineTotal: text("line_total").notNull(),
+});
