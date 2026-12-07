@@ -1,12 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ALGERIA_WILAYAS } from "@/lib/algeria-data";
 import type { DeliveryMethod, PaymentMethod, OrderResponse } from "@/lib/types";
-import { useCart } from "./CartContext1";
+import { useCart } from "./CartContext";
 
 export default function CheckoutModal() {
-  const { isCheckoutOpen, closeCheckout, lines, subtotal, clearCart } = useCart();
+  const {
+    isCartOpen: isCheckoutOpen, // 👈 ربط حالة فتح النافذة
+    closeCart: closeCheckout,    // 👈 ربط دالة الإغلاق
+    cart: lines,                 // 👈 ربط مصفوفة المنتجات
+    subtotal,
+    clearCart,
+  } = useCart();
+
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [wilayaCode, setWilayaCode] = useState("");
@@ -19,365 +26,266 @@ export default function CheckoutModal() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<OrderResponse | null>(null);
 
-  // جلب بيانات الولاية المختارة
+  // حساب تكلفة الشحن والمجموع النهائي بناءً على الولاية وطريقة التوصيل
   const selectedWilaya = useMemo(
-    () => ALGERIA_WILAYAS.find((w) => w.code === wilayaCode),
+    () => ALGERIA_WILAYAS.find((w) => String(w.code) === String(wilayaCode)),
     [wilayaCode]
   );
 
-  // قائمة بلديات الولاية المختارة
-  const availableCommunes = useMemo(
-    () => (selectedWilaya ? selectedWilaya.communes : []),
-    [selectedWilaya]
+  const shippingCost = useMemo(() => {
+    if (!selectedWilaya) return 0;
+    return deliveryMethod === "home"
+      ? selectedWilaya.homeFee || 600
+      : selectedWilaya.deskFee || 400;
+  }, [selectedWilaya, deliveryMethod]);
+
+  const totalAmount = useMemo(
+    () => (subtotal || 0) + shippingCost,
+    [subtotal, shippingCost]
   );
-
-  // حساب أسعار التوصيل (افتراضي 600 دج للمنزل و 400 دج للمكتب في حال عدم تحديد أسعار مخصصة)
-  const shippingCost = selectedWilaya
-    ? deliveryMethod === "home"
-      ? (selectedWilaya as any).homePrice ?? 600
-      : (selectedWilaya as any).deskPrice ?? 400
-    : 0;
-
-  const total = subtotal + shippingCost;
 
   if (!isCheckoutOpen) return null;
 
-  const handleClose = () => {
-    closeCheckout();
-    if (result) {
-      setResult(null);
-      setFullName("");
-      setPhone("");
-      setWilayaCode("");
-      setCommune("");
-      setAddress("");
-      setNotes("");
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  // إرسال الطلب إلى API
+  const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (lines.length === 0) {
-      setError("سلتك فارغة");
-      return;
-    }
-    if (!wilayaCode) {
-      setError("يرجى اختيار الولاية");
-      return;
-    }
-    if (!commune) {
-      setError("يرجى اختيار البلدية");
+    if (!fullName.trim() || !phone.trim() || !wilayaCode || !commune.trim()) {
+      setError("يرجى ملء جميع الحقول الإضافية المطلوبة (الاسم، الهاتف، الولاية، والبلدية).");
       return;
     }
 
     setSubmitting(true);
+
     try {
-      const res = await fetch("/api/orders", {
+      const response = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName,
           phone,
           wilayaCode,
+          wilayaName: selectedWilaya?.name,
           commune,
           address,
           deliveryMethod,
           paymentMethod,
           notes,
-          items: lines.map((l) => ({
-            productId: l.product.id,
-            quantity: l.quantity,
+          items: lines.map((line) => ({
+            productId: line.product.id,
+            productName: line.product.name,
+            unitPrice: line.product.price,
+            quantity: line.quantity,
+            lineTotal: Number(line.product.price) * line.quantity,
           })),
+          subtotal: subtotal || 0,
+          shippingCost,
+          total: totalAmount,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "حدث خطأ، حاول مرة أخرى");
-        return;
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "حدث خطأ أثناء تقديم الطلب");
       }
+
       setResult(data);
       clearCart();
-    } catch {
-      setError("تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت");
+    } catch (err: any) {
+      setError(err.message || "عذراً، متعذر الاتصال بالخادم. يرجى المحاولة لاحقاً.");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center">
-      <div className="absolute inset-0 bg-black/50 animate-fade-in" onClick={handleClose} />
-      <div className="animate-fade-in relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl">
-        <div className="mb-4 flex items-center justify-between border-b pb-3">
-          <h2 className="text-lg font-extrabold text-[var(--color-text)]">
-            {result ? "تم استلام طلبك ✅" : "إتمام الشراء - الدفع عند الاستلام"}
-          </h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* خلفية شبه شفافة */}
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
+        onClick={closeCheckout}
+      />
+
+      {/* النافذة المنبثقة */}
+      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl max-h-[90vh] flex flex-col">
+        {/* الهيدر */}
+        <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 bg-gray-50">
+          <h2 className="text-xl font-bold text-gray-900">إتمام طلب الشراء 📝</h2>
           <button
-            onClick={handleClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-[var(--color-bg)] font-bold text-gray-500"
+            onClick={closeCheckout}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-200 hover:text-gray-600 transition-colors"
           >
             ✕
           </button>
         </div>
 
+        {/* محتوى الشاشة عند نجاح الطلب */}
         {result ? (
-          <div className="flex flex-col items-center gap-4 py-6 text-center">
-            <span className="text-6xl">🎉</span>
-            <p className="text-lg font-bold text-[var(--color-text)]">
-              شكراً لك! تم تسجيل طلبك رقم #{result.id}
+          <div className="p-6 text-center space-y-4">
+            <div className="text-6xl">🎉</div>
+            <h3 className="text-2xl font-black text-emerald-600">
+              تم إرسال طلبك بنجاح!
+            </h3>
+            <p className="text-sm text-gray-600">
+              شكراً لك، سنتصل بك على الرقم{" "}
+              <strong className="text-gray-900">{phone}</strong> لتأكيد الطلب والشحن.
             </p>
-            <p className="text-sm text-[var(--color-muted)]">
-              سيتصل بك فريقنا قريباً لتأكيد الطلب. الدفع سيكون عند الاستلام.
-            </p>
-            <div className="w-full rounded-2xl bg-[var(--color-bg)] p-4 text-sm">
-              <div className="flex justify-between py-1">
-                <span>المجموع الفرعي</span>
-                <span>{result.subtotal.toLocaleString("ar-DZ")} دج</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span>التوصيل</span>
-                <span>{result.shippingCost.toLocaleString("ar-DZ")} دج</span>
-              </div>
-              <div className="mt-1 flex justify-between border-t border-[var(--color-border)] pt-2 text-base font-extrabold text-[var(--color-primary)]">
-                <span>الإجمالي</span>
-                <span>{result.total.toLocaleString("ar-DZ")} دج</span>
-              </div>
+            <div className="rounded-xl bg-emerald-50 p-4 text-emerald-800 text-sm font-semibold">
+              رقم الطلب: #{result.id || result.orderId || "OK"}
             </div>
             <button
-              onClick={handleClose}
-              className="w-full rounded-xl bg-[var(--color-primary)] py-3 text-base font-bold text-white hover:bg-[var(--color-primary-dark)]"
+              onClick={() => {
+                setResult(null);
+                closeCheckout();
+              }}
+              className="w-full rounded-xl bg-emerald-600 py-3 font-bold text-white hover:bg-emerald-700 transition-colors"
             >
-              متابعة التسوق
+              العودة للمتجر
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          /* نموذج إدخال البيانات */
+          <form onSubmit={handleSubmitOrder} className="flex-1 overflow-y-auto p-6 space-y-4">
             {error && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700">
-                {error}
-              </p>
+              <div className="rounded-xl bg-red-50 p-3 text-sm text-red-600 font-medium">
+                ⚠️ {error}
+              </div>
             )}
 
-            {/* ملخص المنتجات في السلة */}
-            <div className="rounded-2xl bg-[var(--color-bg)] p-3 text-sm">
-              {lines.map((l) => (
-                <div key={l.product.id} className="flex justify-between py-1">
-                  <span className="line-clamp-1">
-                    {l.product.name} × {l.quantity}
-                  </span>
-                  <span className="font-semibold">
-                    {(Number(l.product.price) * l.quantity).toLocaleString("ar-DZ")} دج
-                  </span>
-                </div>
-              ))}
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">
+                الاسم الكامل *
+              </label>
+              <input
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="مثال: محمد الأمين"
+                className="w-full rounded-xl border border-gray-200 p-3 text-sm focus:border-emerald-500 focus:outline-none"
+              />
             </div>
 
-            {/* الاسم ورقم الهاتف */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1">
-                <label className="text-sm font-semibold text-[var(--color-text)]">
-                  الاسم الكامل *
-                </label>
-                <input
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="مثال: أحمد بن علي"
-                  className="rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-sm font-semibold text-[var(--color-text)]">
-                  رقم الهاتف *
-                </label>
-                <input
-                  required
-                  dir="ltr"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="0551234567"
-                  className="rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
-                />
-              </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">
+                رقم الهاتف *
+              </label>
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="06XX XX XX XX"
+                className="w-full rounded-xl border border-gray-200 p-3 text-sm focus:border-emerald-500 focus:outline-none"
+              />
             </div>
 
-            {/* 🇩🇿 القوائم المنسدلة للولايات الـ 69 والبلديات */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {/* قائمة الولايات */}
-              <div className="flex flex-col gap-1">
-                <label className="text-sm font-semibold text-[var(--color-text)]">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
                   الولاية *
                 </label>
                 <select
                   required
                   value={wilayaCode}
-                  onChange={(e) => {
-                    setWilayaCode(e.target.value);
-                    setCommune(""); // مسح اختيار البلدية السابق عند تغيير الولاية
-                  }}
-                  className="rounded-xl border border-[var(--color-border)] bg-white px-4 py-2.5 text-sm outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
+                  onChange={(e) => setWilayaCode(e.target.value)}
+                  className="w-full rounded-xl border border-gray-200 p-3 text-sm focus:border-emerald-500 focus:outline-none bg-white"
                 >
                   <option value="">اختر الولاية</option>
                   {ALGERIA_WILAYAS.map((w) => (
                     <option key={w.code} value={w.code}>
-                      {w.arabicName || `${w.code} - ${w.name}`}
+                      {w.code} - {w.name}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* قائمة البلديات المنسدلة المتغيرة */}
-              <div className="flex flex-col gap-1">
-                <label className="text-sm font-semibold text-[var(--color-text)]">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
                   البلدية *
                 </label>
-                <select
+                <input
+                  type="text"
                   required
-                  disabled={!wilayaCode}
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  className="rounded-xl border border-[var(--color-border)] bg-white px-4 py-2.5 text-sm outline-none disabled:bg-gray-100 disabled:cursor-not-allowed focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
-                >
-                  <option value="">
-                    {wilayaCode ? "اختر البلدية" : "اختر الولاية أولاً"}
-                  </option>
-                  {availableCommunes.map((c, idx) => (
-                    <option key={idx} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
+                  placeholder="اسم البلدية"
+                  className="w-full rounded-xl border border-gray-200 p-3 text-sm focus:border-emerald-500 focus:outline-none"
+                />
               </div>
             </div>
 
-            {/* العنوان بالتفصيل */}
-            <div className="flex flex-col gap-1">
-              <label className="text-sm font-semibold text-[var(--color-text)]">
-                العنوان بالتفصيل (اختياري)
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">
+                العنوان التفصيلي
               </label>
               <input
+                type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="الحي، الشارع، رقم المنزل..."
-                className="rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
+                placeholder="الحي، الشارع، أو الحي السكني"
+                className="w-full rounded-xl border border-gray-200 p-3 text-sm focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
-            {/* طريقة التوصيل */}
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-[var(--color-text)]">
-                طريقة التوصيل *
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">
+                طريقة التوصيل
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setDeliveryMethod("home")}
-                  className={`rounded-xl border-2 p-3 text-center text-sm font-bold transition ${
+                  className={`rounded-xl border p-3 text-xs font-bold transition-all ${
                     deliveryMethod === "home"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5 text-[var(--color-primary)]"
-                      : "border-[var(--color-border)] text-[var(--color-muted)]"
+                      ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                      : "border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
-                  🏠 توصيل للمنزل
-                  {selectedWilaya && (
-                    <p className="mt-1 text-xs font-semibold">
-                      {((selectedWilaya as any).homePrice ?? 600).toLocaleString("ar-DZ")} دج
-                    </p>
-                  )}
+                  🏠 للبيت ({selectedWilaya?.homeFee || 600} دج)
                 </button>
                 <button
                   type="button"
                   onClick={() => setDeliveryMethod("desk")}
-                  className={`rounded-xl border-2 p-3 text-center text-sm font-bold transition ${
+                  className={`rounded-xl border p-3 text-xs font-bold transition-all ${
                     deliveryMethod === "desk"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5 text-[var(--color-primary)]"
-                      : "border-[var(--color-border)] text-[var(--color-muted)]"
+                      ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                      : "border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
-                  🏢 مكتب التوصيل (Stop Desk)
-                  {selectedWilaya && (
-                    <p className="mt-1 text-xs font-semibold">
-                      {((selectedWilaya as any).deskPrice ?? 400).toLocaleString("ar-DZ")} دج
-                    </p>
-                  )}
+                  🏢 للمكتب ({selectedWilaya?.deskFee || 400} دج)
                 </button>
               </div>
             </div>
 
-            {/* طريقة الدفع */}
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-[var(--color-text)]">
-                طريقة الدفع *
-              </label>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod("cod")}
-                  className={`rounded-xl border-2 p-3 text-center text-sm font-bold transition ${
-                    paymentMethod === "cod"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5 text-[var(--color-primary)]"
-                      : "border-[var(--color-border)] text-[var(--color-muted)]"
-                  }`}
-                >
-                  💵 الدفع عند الاستلام
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod("cib")}
-                  className={`rounded-xl border-2 p-3 text-center text-sm font-bold transition ${
-                    paymentMethod === "cib"
-                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/5 text-[var(--color-primary)]"
-                      : "border-[var(--color-border)] text-[var(--color-muted)]"
-                  }`}
-                >
-                  💳 البطاقة الذهبية / CIB
-                </button>
-              </div>
-            </div>
-
-            {/* ملاحظات إضافية */}
-            <div className="flex flex-col gap-1">
-              <label className="text-sm font-semibold text-[var(--color-text)]">
-                ملاحظات إضافية (اختياري)
-              </label>
-              <textarea
-                rows={2}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="أي تعليمات للموصّل..."
-                className="rounded-xl border border-[var(--color-border)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20"
-              />
-            </div>
-
-            {/* المجموع والإجمالي */}
-            <div className="rounded-2xl bg-[var(--color-bg)] p-4 text-sm">
-              <div className="flex justify-between py-1 text-[var(--color-muted)]">
-                <span>المجموع الفرعي</span>
-                <span>{subtotal.toLocaleString("ar-DZ")} دج</span>
-              </div>
-              <div className="flex justify-between py-1 text-[var(--color-muted)]">
-                <span>التوصيل</span>
-                <span>
-                  {selectedWilaya
-                    ? `${shippingCost.toLocaleString("ar-DZ")} دج`
-                    : "حدد الولاية"}
+            {/* ملخص الحساب */}
+            <div className="rounded-xl bg-gray-50 p-4 space-y-2 text-sm">
+              <div className="flex justify-between text-gray-600">
+                <span>المجموع الفرعي:</span>
+                <span className="font-bold">
+                  {(subtotal || 0).toLocaleString("ar-DZ")} دج
                 </span>
               </div>
-              <div className="mt-2 flex justify-between border-t border-[var(--color-border)] pt-2 text-base font-extrabold text-[var(--color-primary)]">
-                <span>الإجمالي</span>
-                <span>{total.toLocaleString("ar-DZ")} دج</span>
+              <div className="flex justify-between text-gray-600">
+                <span>مصاريف الشحن:</span>
+                <span className="font-bold">
+                  {shippingCost.toLocaleString("ar-DZ")} دج
+                </span>
+              </div>
+              <div className="flex justify-between border-t pt-2 text-base font-extrabold text-emerald-700">
+                <span>المبلغ الإجمالي:</span>
+                <span>{totalAmount.toLocaleString("ar-DZ")} دج</span>
               </div>
             </div>
 
-            {/* زر تأكيد الطلب */}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-[var(--color-primary)] py-3 text-base font-bold text-white hover:bg-[var(--color-primary-dark)] disabled:opacity-50 transition shadow-md"
+              className="w-full rounded-xl bg-emerald-600 py-3.5 font-bold text-white shadow-lg hover:bg-emerald-700 active:scale-98 transition-all disabled:opacity-50"
             >
-              {submitting ? "جاري تسجيل الطلب..." : "تأكيد الطلب"}
+              {submitting ? "جاري إرسال الطلب..." : "تأكيد الطلب النهائي 🚀"}
             </button>
           </form>
         )}
