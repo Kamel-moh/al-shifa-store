@@ -1,5 +1,6 @@
 import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
 
+// 🏷️ جدول التصنيفات
 export const categories = sqliteTable("categories", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
@@ -9,6 +10,7 @@ export const categories = sqliteTable("categories", {
   sortOrder: integer("sort_order").default(0),
 });
 
+// 🌿 جدول المنتجات
 export const products = sqliteTable("products", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
@@ -27,24 +29,30 @@ export const products = sqliteTable("products", {
   benefits: text("benefits"), // JSON array
   isFeatured: integer("is_featured", { mode: "boolean" }).default(false),
   
-  // 🌟 الحقول الجديدة للتطوير
+  // 🌟 حقول إضافية للمنتجات الرقمية والزيوت والتركيبات
   productType: text("product_type").default("physical"), // 'physical' أو 'digital'
-  oilType: text("oil_type"), // 'cold_pressed' (معصور) أو 'macerated' (منقوع) أو null
-  fileUrl: text("file_url"), // رابط تحميل الـ PDF للمنتجات الرقمية
-  bundledProductSlugs: text("bundled_product_slugs"), // قائمة slugs المكونات الفيزيائية المطلوبة للتركيبة (JSON)
+  oilType: text("oil_type"), // 'cold_pressed' أو 'macerated' أو null
+  fileUrl: text("file_url"),
+  bundledProductSlugs: text("bundled_product_slugs"),
 });
 
-// 📦 جدول الطلبات
+// 📦 جدول الطلبات (يحتوي على كافة الخصائص لمنع أخطاء البناء)
 export const orders = sqliteTable("orders", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   fullName: text("full_name").notNull(),
   phone: text("phone").notNull(),
   wilayaCode: text("wilaya_code").notNull(),
-  wilayaName: text("wilaya_name"), // 👈 تمت إضافة هذا السطر لمنع خطأ Vercel
+  wilayaName: text("wilaya_name"),
+  wilaya: text("wilaya"),
   commune: text("commune").notNull(),
+  address: text("address"), // 👈 مضاف
   deliveryMethod: text("delivery_method").notNull(),
   totalAmount: text("total_amount"),
+  totalPrice: integer("total_price"),
+  itemsSummary: text("items_summary"),
+  customerName: text("customer_name"),
   status: text("status").default("pending"),
+  notes: text("notes"),
   createdAt: text("created_at"),
 });
 
