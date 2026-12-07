@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCart } from "./CartContext1";
+import { useCart } from "./CartContext";
 
 export default function CartDrawer() {
   const {
