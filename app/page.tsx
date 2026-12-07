@@ -1,4 +1,5 @@
 import StoreApp from "@/components/store/StoreApp";
+import { CartProvider } from "@/components/store/CartContext";
 import {
   STORE_CATEGORIES,
   ALL_STORE_PRODUCTS,
@@ -10,5 +11,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export default function Page() {
-  return <StoreApp />;
+  return (
+    <CartProvider>
+      <StoreApp />
+    </CartProvider>
+  );
 }
