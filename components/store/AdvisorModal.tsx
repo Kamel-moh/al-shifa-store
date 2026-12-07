@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import herbsKnowledge from "@/data/herbs-knowledge-v2.json";
-import { useCart } from "./CartContext1";
+import { useCart } from "./CartContext";
 
 interface Ingredient {
   name: string;
