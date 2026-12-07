@@ -23,12 +23,12 @@ async function fixOintmentsAndSoaps() {
       sortOrder: 4,
     });
   } else {
-    console.log("✅ القسم موجود بالفعل في جدول الفئات:", existingCategory[0].name);
+    console.log("✅ القسم موجود بالفعل في جدول الفئات:", existingCategory[0]?.name || TARGET_SLUG);
   }
 
   // 2. تحديث أي منتجات قد تكون مرصودة بـ slugs قديمة إلى "ointments-soaps"
   const oldSlugs = ["cosmetics", "ointments", "soaps", "ointments-and-soaps"];
-  
+
   for (const oldSlug of oldSlugs) {
     const affectedProducts = await db
       .select()
@@ -53,8 +53,8 @@ async function fixOintmentsAndSoaps() {
       shortDescription: "مرهم طبيعي لعلاج الآم المفاصل وحروق الجلد والتسلخات",
       description: "مرهم تقليدي مصنوع من زيت الذرو الحر وشمع العسل الطبيعي ومستخلص الأعشاب الجبلية للتئام الجروح وتهدئة الجلد.",
       image: "/images/products/dhrow-ointment.jpg",
-      price: 1500,
-      compareAtPrice: 1800,
+      price: "1500",
+      compareAtPrice: "1800",
       rating: "5.0",
       reviewsCount: 28,
       stock: 35,
@@ -63,7 +63,7 @@ async function fixOintmentsAndSoaps() {
       benefits: JSON.stringify([
         "ترميم وحروق الجلد والتسلخات بسرعة",
         "تهدئة الآم المفاصل والعضلات",
-        "مكونات طبيعية 100% بدون مسببات حساسية"
+        "مكونات طبيعية 100% بدون مسببات حساسية",
       ]),
       isFeatured: true,
     },
@@ -74,8 +74,8 @@ async function fixOintmentsAndSoaps() {
       shortDescription: "صابون معصور على البارد لتطهير البشرة وحب الشباب",
       description: "صابون طبيعي مصنع يدوياً بزيت الحبة السوداء النقي، ينظف البشرة بعمق، يزيل الدهون الزائدة ويقضي على البكتيريا.",
       image: "/images/products/black-seed-soap.jpg",
-      price: 600,
-      compareAtPrice: 800,
+      price: "600",
+      compareAtPrice: "800",
       rating: "4.9",
       reviewsCount: 19,
       stock: 60,
@@ -84,7 +84,7 @@ async function fixOintmentsAndSoaps() {
       benefits: JSON.stringify([
         "علاج وتنقية البشرة من حب الشباب",
         "تطهير مسام الوجه ومنع التراكمات الدهنية",
-        "يناسب البشرة الدهنية والمختلطة"
+        "يناسب البشرة الدهنية والمختلطة",
       ]),
       isFeatured: true,
     },
@@ -95,8 +95,8 @@ async function fixOintmentsAndSoaps() {
       shortDescription: "صابون تقليدي مطري ومغذٍ للبشرة الحساسة والشعر",
       description: "صابون حلب زيتي طبيعي 100% غني بزيت الزيتون وزيت الغار النقي، مرطب ممتاز للبشرة الجافة ولتقوية فروة الرأس.",
       image: "/images/products/laurel-soap.jpg",
-      price: 700,
-      compareAtPrice: null,
+      price: "700",
+      compareAtPrice: "0",
       rating: "4.8",
       reviewsCount: 15,
       stock: 50,
@@ -105,7 +105,7 @@ async function fixOintmentsAndSoaps() {
       benefits: JSON.stringify([
         "ترطيب فائق للبشرة الجافة والحساسة",
         "تغذية فروة الرأس والتخفيف من القشرة",
-        "خالٍ تماماً من المواد الكيميائية والمعطرات"
+        "خالٍ تماماً من المواد الكيميائية والمعطرات",
       ]),
       isFeatured: false,
     },
@@ -116,8 +116,8 @@ async function fixOintmentsAndSoaps() {
       shortDescription: "صابون طبيعي لتفتيح البشرة وتوحيد لونها",
       description: "تركيبة فريدة تجمع بين العكر الفاسي الأصلي ومسحوق الودع الطبيعي وزيت اللوز لتوحيد لون البشرة وإعطائها نضارة وردية.",
       image: "/images/products/aker-fassi-soap.jpg",
-      price: 850,
-      compareAtPrice: 1000,
+      price: "850",
+      compareAtPrice: "1000",
       rating: "5.0",
       reviewsCount: 32,
       stock: 40,
@@ -126,10 +126,10 @@ async function fixOintmentsAndSoaps() {
       benefits: JSON.stringify([
         "توحيد لون البشرة والتخلص من البقع",
         "إعطاء النضارة والإشراقة الوردي",
-        "تنظيف وتنعيم ملمس الجلد"
+        "تنظيف وتنعيم ملمس الجلد",
       ]),
       isFeatured: true,
-    }
+    },
   ];
 
   for (const prod of ointmentProducts) {
@@ -144,9 +144,9 @@ async function fixOintmentsAndSoaps() {
     } else {
       await db
         .update(products)
-        .set({ categorySlug: TARGET_SLUG })
+        .set(prod)
         .where(eq(products.slug, prod.slug));
-      console.log(`  ✓ تم تحديث ربط المنتج '${prod.name}' بـ categorySlug='${TARGET_SLUG}'`);
+      console.log(`  ✓ تم تحديث المنتج: ${prod.name}`);
     }
   }
 
@@ -158,10 +158,15 @@ async function fixOintmentsAndSoaps() {
     .where(eq(products.categorySlug, TARGET_SLUG));
 
   console.log("\n📋 جميع الفئات المسجلة في قاعدة البيانات حالياً:");
-  allCategoryRows.forEach(c => console.log(`  - [slug: '${c.slug}'] -> ${c.name}`));
+  allCategoryRows.forEach((c) => console.log(`  - [slug: '${c.slug}'] -> ${c.name}`));
 
   console.log(`\n📦 إجمالي المنتجات المربوطة بـ '${TARGET_SLUG}': ${matchingProducts.length} منتجات.`);
   console.log("🎉 اكتملت عملية الإصلاح والربط بنجاح!");
 }
 
-fixOintmentsAndSoaps();
+fixOintmentsAndSoaps()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error("❌ حدث خطأ:", err);
+    process.exit(1);
+  });
