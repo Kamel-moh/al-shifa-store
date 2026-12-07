@@ -7,9 +7,9 @@ import { useCart } from "./CartContext";
 
 export default function CheckoutModal() {
   const {
-    isCartOpen: isCheckoutOpen, // 👈 ربط حالة فتح النافذة
-    closeCart: closeCheckout,    // 👈 ربط دالة الإغلاق
-    cart: lines,                 // 👈 ربط مصفوفة المنتجات
+    isCartOpen: isCheckoutOpen,
+    closeCart: closeCheckout,
+    cart: lines,
     subtotal,
     clearCart,
   } = useCart();
@@ -28,15 +28,18 @@ export default function CheckoutModal() {
 
   // حساب تكلفة الشحن والمجموع النهائي بناءً على الولاية وطريقة التوصيل
   const selectedWilaya = useMemo(
-    () => ALGERIA_WILAYAS.find((w) => String(w.code) === String(wilayaCode)),
+    () => ALGERIA_WILAYAS.find((w: any) => String(w.code) === String(wilayaCode)),
     [wilayaCode]
   );
 
   const shippingCost = useMemo(() => {
     if (!selectedWilaya) return 0;
-    return deliveryMethod === "home"
-      ? selectedWilaya.homeFee || 600
-      : selectedWilaya.deskFee || 400;
+    const w = selectedWilaya as any;
+    const fee =
+      deliveryMethod === "home"
+        ? (w.homeFee ?? w.homePrice ?? w.deliveryFeeHome ?? 600)
+        : (w.deskFee ?? w.deskPrice ?? w.deliveryFeeDesk ?? 400);
+    return Number(fee) || (deliveryMethod === "home" ? 600 : 400);
   }, [selectedWilaya, deliveryMethod]);
 
   const totalAmount = useMemo(
@@ -66,13 +69,13 @@ export default function CheckoutModal() {
           fullName,
           phone,
           wilayaCode,
-          wilayaName: selectedWilaya?.name,
+          wilayaName: (selectedWilaya as any)?.name || (selectedWilaya as any)?.ar_name,
           commune,
           address,
           deliveryMethod,
           paymentMethod,
           notes,
-          items: lines.map((line) => ({
+          items: (lines || []).map((line: any) => ({
             productId: line.product.id,
             productName: line.product.name,
             unitPrice: line.product.price,
@@ -194,9 +197,9 @@ export default function CheckoutModal() {
                   className="w-full rounded-xl border border-gray-200 p-3 text-sm focus:border-emerald-500 focus:outline-none bg-white"
                 >
                   <option value="">اختر الولاية</option>
-                  {ALGERIA_WILAYAS.map((w) => (
+                  {ALGERIA_WILAYAS.map((w: any) => (
                     <option key={w.code} value={w.code}>
-                      {w.code} - {w.name}
+                      {w.code} - {w.name || w.ar_name}
                     </option>
                   ))}
                 </select>
@@ -244,7 +247,7 @@ export default function CheckoutModal() {
                       : "border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
-                  🏠 للبيت ({selectedWilaya?.homeFee || 600} دج)
+                  🏠 للبيت ({(selectedWilaya as any)?.homeFee ?? (selectedWilaya as any)?.homePrice ?? 600} دج)
                 </button>
                 <button
                   type="button"
@@ -255,7 +258,7 @@ export default function CheckoutModal() {
                       : "border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
-                  🏢 للمكتب ({selectedWilaya?.deskFee || 400} دج)
+                  🏢 للمكتب ({(selectedWilaya as any)?.deskFee ?? (selectedWilaya as any)?.deskPrice ?? 400} دج)
                 </button>
               </div>
             </div>
