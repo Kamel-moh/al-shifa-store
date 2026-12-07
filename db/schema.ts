@@ -40,6 +40,7 @@ export const orders = sqliteTable("orders", {
   fullName: text("full_name").notNull(),
   phone: text("phone").notNull(),
   wilayaCode: text("wilaya_code").notNull(),
+  wilayaName: text("wilaya_name"), // 👈 تمت إضافة هذا السطر لمنع خطأ Vercel
   commune: text("commune").notNull(),
   deliveryMethod: text("delivery_method").notNull(),
   totalAmount: text("total_amount"),
