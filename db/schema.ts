@@ -50,7 +50,8 @@ export const orders = sqliteTable("orders", {
   paymentMethod: text("payment_method").default("cod"),
   subtotal: text("subtotal"),
   shippingFee: text("shipping_fee"),
-  shippingCost: text("shipping_cost"), // 👈 تمت إضافة تكلفة الشحن
+  shippingCost: text("shipping_cost"),
+  total: text("total"), // 👈 تمت إضافة هذا العمود
   totalAmount: text("total_amount"),
   totalPrice: integer("total_price"),
   itemsSummary: text("items_summary"),
