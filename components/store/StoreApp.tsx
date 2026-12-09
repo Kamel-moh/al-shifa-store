@@ -21,114 +21,15 @@ import {
 } from "../../data/hero-images";
 
 import SmartHerbalistModal from "./SmartHerbalistModal";
+import SimpleRecipesModal from "./SimpleRecipesModal";
 import ProductDetailModal from "./ProductDetailModal";
 import Footer from "./Footer";
 import ProductCard from "./ProductCard";
 import Navbar from "./Navbar";
-import SimpleRecipesModal from "./SimpleRecipesModal";
 
 /* ============================================================================
    1. ALGERIA 69 WILAYAS CONSTANT ARRAY (التغطية الشاملة لولايات الجزائر الـ 69)
    ============================================================================ */
-
-export interface WilayaItem {
-  code: string;
-  name: string;
-  homeFee: number;
-  deskFee: number;
-  communes: string[];
-}
-
-export const ALGERIA_WILAYAS_DATA: WilayaItem[] = [
-  { "code": "01", "name": "أدرار", "homeFee": 1000, "deskFee": 600, "communes": ["أدرار المركز", "تمنطيط", "أولف", "رقان", "زاوية كوشام", "تسابيت", "فنوغيل", "بودا", "أسبع", "تامست"] },
-  { "code": "02", "name": "الشلف", "homeFee": 600, "deskFee": 400, "communes": ["الشلف المركز", "تنس", "وادي الفضية", "بوقادير", "المرسى", "أولاد فارس", "عين مران", "الشطية", "بنايرية", "سيدي عكاشة", "تاوقريت"] },
-  { "code": "03", "name": "الأغواط", "homeFee": 700, "deskFee": 500, "communes": ["الأغواط المركز", "أفلو", "حاسي الرمل", "قصر الحيران", "عين ماضي", "تاجموت", "سيدي مخلوف"] },
-  { "code": "04", "name": "أم البواقي", "homeFee": 600, "deskFee": 400, "communes": ["أم البواقي المركز", "عين بيضاء", "عين مليلة", "عين كرشة", "مسكيانة", "سوق نعمان"] },
-  { "code": "05", "name": "باتنة", "homeFee": 600, "deskFee": 400, "communes": ["باتنة المركز", "بريكة", "عين توتة", "أريس", "مروانة", "المعذر", "تيمقاد", "رأس العيون", "نقاوس"] },
-  { "code": "06", "name": "بجاية", "homeFee": 600, "deskFee": 400, "communes": ["بجاية المركز", "أقبو", "القصر", "خراطة", "سيدي عيش", "أميزور", "تيشي", "أوقاس", "درقينة"] },
-  { "code": "07", "name": "بسكرة", "homeFee": 700, "deskFee": 500, "communes": ["بسكرة المركز", "أولاد جلال", "سيدي عقبة", "طولقة", "زريبة الوادي", "القنطرة", "فوغالة"] },
-  { "code": "08", "name": "بشار", "homeFee": 900, "deskFee": 600, "communes": ["بشار المركز", "القنادسة", "تاغيت", "العبادلة", "بني عباس", "كرزاز"] },
-  { "code": "09", "name": "البليدة", "homeFee": 500, "deskFee": 350, "communes": ["البليدة المركز", "بوفاريك", "العفرون", "موزاية", "أولاد يعيش", "الصومعة", "الشبلي", "بوينان"] },
-  { "code": "10", "name": "البويرة", "homeFee": 600, "deskFee": 400, "communes": ["البويرة المركز", "الخضرية", "سور الغزلان", "عين بسام", "بشلول", "أمشدالة", "قاديرية"] },
-  { "code": "11", "name": "تمنراست", "homeFee": 1200, "deskFee": 800, "communes": ["تمنراست المركز", "عين صالح", "عين قزام", "أبالسة", "تاظروك"] },
-  { "code": "12", "name": "تبسة", "homeFee": 700, "deskFee": 450, "communes": ["تبسة المركز", "الشاريع", "العوينات", "الونزة", "بئر العاتر", "مرسط", "الكويف"] },
-  { "code": "13", "name": "تلمسان", "homeFee": 600, "deskFee": 400, "communes": ["تلمسان المركز", "سبدو", "مغنية", "الغزوات", "الرمشي", "الحناية", "سيدي بلعباس الشرفاء", "منصورة"] },
-  { "code": "14", "name": "تيارت", "homeFee": 600, "deskFee": 400, "communes": ["تيارت المركز", "السوقر", "فرندة", "قصر الشلالة", "مشرع الصفا", "رحوية", "مهدية"] },
-  { "code": "15", "name": "تيزي وزو", "homeFee": 600, "deskFee": 400, "communes": ["تيزي وزو المركز", "أزازقة", "ذراع الميزان", "تغزوت", "واضية", "عزازقة", "بوغني", "عين الحمام", "التقزيرت"] },
-  { "code": "16", "name": "الجزائر", "homeFee": 400, "deskFee": 300, "communes": ["الجزائر الوسطى", "باب الوادي", "سيدي امحمد", "المرادية", "القبة", "الحراش", "بئر خادم", "الشراقة", "درارية", "الزرالدة", "رويبة", "الدار البيضاء", "عين البنيان", "بوزريعة", "دالي إبراهيم", "الأبيار", "بن عكنون", "حيدرة"] },
-  { "code": "17", "name": "الجلفة", "homeFee": 700, "deskFee": 500, "communes": ["الجلفة المركز", "حاسي بحبح", "عين وسارة", "مسعد", "الشارف", "إدريسية", "دار الشيوخ"] },
-  { "code": "18", "name": "جيجل", "homeFee": 600, "deskFee": 400, "communes": ["جيجل المركز", "الطاهير", "الميلية", "العوانة", "زيامة منصورية", "الشحنة", "العنصر"] },
-  { "code": "19", "name": "سطيف", "homeFee": 500, "deskFee": 350, "communes": ["سطيف المركز", "العلمة", "عين أرنات", "عين ولمان", "بوقاعة", "عين الكبيرة", "جميلة", "صالح باي"] },
-  { "code": "20", "name": "سعيدة", "homeFee": 650, "deskFee": 450, "communes": ["سعيدة المركز", "عين الحجر", "يوب", "الحساسنة", "سيدي بوبكر"] },
-  { "code": "21", "name": "سكيكدة", "homeFee": 600, "deskFee": 400, "communes": ["سكيكدة المركز", "الحروش", "عزابة", "القليعة", "تمالوس", "أم الطوب", "بن عزوز"] },
-  { "code": "22", "name": "سيدي بلعباس", "homeFee": 600, "deskFee": 400, "communes": ["سيدي بلعباس المركز", "سفيزف", "بن باديس", "تلاغ", "تسالة", "عين البرد"] },
-  { "code": "23", "name": "عنابة", "homeFee": 500, "deskFee": 350, "communes": ["عنابة المركز", "البوني", "الحجار", "برحال", "عين الباردة", "سرايدي"] },
-  { "code": "24", "name": "قالمة", "homeFee": 600, "deskFee": 400, "communes": ["قالمة المركز", "وادي الزناتي", "بوشقوف", "هليوبوليس", "عين مخلوف", "خزارة"] },
-  { "code": "25", "name": "قسنطينة", "homeFee": 500, "deskFee": 350, "communes": ["قسنطينة المركز", "الخروب", "عين سمارة", "زيغود يوسف", "حامة بوزيان", "ابن باديس", "ديدوش مراد"] },
-  { "code": "26", "name": "المدية", "homeFee": 600, "deskFee": 400, "communes": ["المدية المركز", "البرواقية", "قصر البخاري", "تابلاط", "عزيز", "سغوان", "الوزرة"] },
-  { "code": "27", "name": "مستغانم", "homeFee": 600, "deskFee": 400, "communes": ["مستغانم المركز", "عين تادلس", "سيدي علي", "حاسي ماماش", "مازغران", "عشعاشة"] },
-  { "code": "28", "name": "المسيلة", "homeFee": 600, "deskFee": 400, "communes": ["المسيلة المركز", "بوسعادة", "سيدي عيسى", "مقرة", "أولاد دراج", "عين الملح", "حمام الضلعة"] },
-  { "code": "29", "name": "معسكر", "homeFee": 600, "deskFee": 400, "communes": ["معسكر المركز", "سيق", "تغنيف", "محمدية", "غريس", "بوحنيفية"] },
-  { "code": "30", "name": "ورقلة", "homeFee": 800, "deskFee": 500, "communes": ["ورقلة المركز", "تقرت", "حاسي مسعود", "الرويسات", "الطيبات", "تماسين"] },
-  { "code": "31", "name": "وهران", "homeFee": 450, "deskFee": 300, "communes": ["وهران المركز", "السانية", "بئر الجير", "أرزيو", "عين الترك", "قديل", "وادي تليلات", "بوتليليس"] },
-  { "code": "32", "name": "البيض", "homeFee": 800, "deskFee": 550, "communes": ["البيض المركز", "الأبيض سيدي الشيخ", "بوقطب", "بريزينة", "رأس المائة"] },
-  { "code": "33", "name": "إليزي", "homeFee": 1200, "deskFee": 800, "communes": ["إليزي المركز", "جانت", "إن أميناس", "برج الحواس"] },
-  { "code": "34", "name": "برج بوعريريج", "homeFee": 550, "deskFee": 350, "communes": ["برج بوعريريج المركز", "رأس الوادي", "برج غدير", "المنصورة", "اليشير", "مجاز الصفا"] },
-  { "code": "35", "name": "بومرداس", "homeFee": 500, "deskFee": 350, "communes": ["بومرداس المركز", "برج منايل", "خميس الخشنة", "بودواو", "دلس", "اليسر", "الثنية", "بغلية"] },
-  { "code": "36", "name": "الطارف", "homeFee": 600, "deskFee": 400, "communes": ["الطارف المركز", "القالة", "بوثلجة", "بن مهيدي", "ذرعان", "بوحجار"] },
-  { "code": "37", "name": "تندوف", "homeFee": 1200, "deskFee": 800, "communes": ["تندوف المركز", "أم العسل"] },
-  { "code": "38", "name": "تيسمسيلت", "homeFee": 650, "deskFee": 450, "communes": ["تيسمسيلت المركز", "ثنية الحد", "برج بونعامة", "خميستي", "لارباع"] },
-  { "code": "39", "name": "الوادي", "homeFee": 800, "deskFee": 550, "communes": ["الوادي المركز", "جامعة", "المغير", "قمار", "الدبيلة", "حاسي خليفة", "البياضة"] },
-  { "code": "40", "name": "خنشلة", "homeFee": 650, "deskFee": 450, "communes": ["خنشلة المركز", "ششار", "قايس", "المحمل", "أولاد رشاش", "طامزة"] },
-  { "code": "41", "name": "سوق أهراس", "homeFee": 650, "deskFee": 450, "communes": ["سوق أهراس المركز", "سدراتة", "تاورة", "مداوروش", "المشروحة", "عين زانة"] },
-  { "code": "42", "name": "تيبازة", "homeFee": 500, "deskFee": 350, "communes": ["تيبازة المركز", "القليعة", "شرشال", "بوسماعيل", "فوكة", "أحمر العين", "حجوط", "داموس"] },
-  { "code": "43", "name": "ميلة", "homeFee": 600, "deskFee": 400, "communes": ["ميلة المركز", "شلغوم العيد", "تاجنانت", "فرجيوة", "قرارم قوقة", "سيدي مروان"] },
-  { "code": "44", "name": "عين الدفلى", "homeFee": 550, "deskFee": 350, "communes": ["عين الدفلى المركز", "خميس مليانة", "مليانة", "العطاف", "بومدفع", "جليدة", "جندل"] },
-  { "code": "45", "name": "النعامة", "homeFee": 800, "deskFee": 550, "communes": ["النعامة المركز", "مشرية", "عين الصفراء", "عسلة", "صفيصيفة"] },
-  { "code": "46", "name": "عين تموشنت", "homeFee": 600, "deskFee": 400, "communes": ["عين تموشنت المركز", "بني صاف", "حمام بوحجر", "المالح", "ولهاصة"] },
-  { "code": "47", "name": "غرداية", "homeFee": 800, "deskFee": 500, "communes": ["غرداية المركز", "القرارة", "متليلي", "بني يزقن", "بريان", "المنيعة", "زلفانة"] },
-  { "code": "48", "name": "غليزان", "homeFee": 600, "deskFee": 400, "communes": ["غليزان المركز", "وادي ارهيو", "مازونة", "زمورة", "يلل", "عمي موسى"] },
-  { "code": "49", "name": "تيميمون", "homeFee": 1000, "deskFee": 650, "communes": ["تيميمون المركز", "أوقروت", "شروين", "دلدول", "طالمين"] },
-  { "code": "50", "name": "برج باجي مختار", "homeFee": 1300, "deskFee": 900, "communes": ["برج باجي مختار المركز", "تيمياوين"] },
-  { "code": "51", "name": "أولاد جلال", "homeFee": 750, "deskFee": 500, "communes": ["أولاد جلال المركز", "سيدي خالد", "البسكرة", "رأس الميعاد"] },
-  { "code": "52", "name": "بني عباس", "homeFee": 1000, "deskFee": 650, "communes": ["بني عباس المركز", "إقلي", "الواتة", "تابلبالة", "قصابي"] },
-  { "code": "53", "name": "عين صالح", "homeFee": 1100, "deskFee": 700, "communes": ["عين صالح المركز", "فقارة الزوية", "إينغر"] },
-  { "code": "54", "name": "عين قزام", "homeFee": 1300, "deskFee": 900, "communes": ["عين قزام المركز", "تنيزولين"] },
-  { "code": "55", "name": "تقرت", "homeFee": 800, "deskFee": 500, "communes": ["تقرت المركز", "نزلة", "تبسبست", "تماسين", "بلدة عمر", "المقارين"] },
-  { "code": "56", "name": "جانت", "homeFee": 1300, "deskFee": 900, "communes": ["جانت المركز", "برج الحواس"] },
-  { "code": "57", "name": "المغير", "homeFee": 800, "deskFee": 500, "communes": ["المغير المركز", "جامعة", "أوملي", "سيدي خليل"] },
-  { "code": "58", "name": "المنيعة", "homeFee": 850, "deskFee": 550, "communes": ["المنيعة المركز", "حاسي القارة", "حاسي الفحل"] },
-  { "code": "59", "name": "أفلو", "homeFee": 750, "deskFee": 500, "communes": ["أفلو", "قلتة سيدي سعد", "عين سيدي علي", "البيضاء", "بريدة", "الغيشة", "الحاج مشري", "سبقاق", "تاويالة", "وادي مرة", "وادي مزي", "سيدي بوزيد"] },
-  { "code": "60", "name": "بريكة", "homeFee": 650, "deskFee": 450, "communes": ["بريكة", "بيطام", "عزيل عبد القادر", "تيلاطو", "سقانة", "الجزار", "إمدوكل", "أولاد عمار"] },
-  { "code": "61", "name": "القنطرة", "homeFee": 750, "deskFee": 500, "communes": ["القنطرة", "عين زعطوط", "برانيس", "الوطاية", "جمورة"] },
-  { "code": "62", "name": "بئر العاتر", "homeFee": 800, "deskFee": 550, "communes": ["بئر العاتر", "نقرين", "العقلة المالحة", "فركان"] },
-  { "code": "63", "name": "العريشة", "homeFee": 700, "deskFee": 500, "communes": ["العريشة", "القور", "سيدي الجيلالي", "البويهي"] },
-  { "code": "64", "name": "قصر الشلالة", "homeFee": 650, "deskFee": 450, "communes": ["قصر الشلالة", "زمالة الأمير عبد القادر", "الرشايقة", "حمادية", "سرغين", "بوقرة"] },
-  { "code": "65", "name": "عين وسارة", "homeFee": 700, "deskFee": 500, "communes": ["عين وسارة", "بيرين", "بويرة الأحداب", "الخميس", "سيدي لعجال", "حد الصحاري", "قرنيني", "بنهار", "حاسي فدول", "عين فقه"] },
-  { "code": "66", "name": "مسعد", "homeFee": 750, "deskFee": 500, "communes": ["مسعد", "سد الرحال", "فيض البطمة", "قطارة", "سلمانة", "أم العظام", "دلدول", "عمورة"] },
-  { "code": "67", "name": "قصر البخاري", "homeFee": 650, "deskFee": 450, "communes": ["قصر البخاري", "أولاد امعرف", "عين بوسيف", "دراق", "بوعيش", "الكاف الاخضر", "شلالة العذاورة", "أولاد هلال", "تفراوت", "بوغار", "سيدي دامد", "عزيز", "الشهبونية", "شنيقل", "عين اقصير", "أم الجليل", "مفاتحة", "بوغزول", "العوينات", "أولاد عنتر", "السانق"] },
-  { "code": "68", "name": "بوسعادة", "homeFee": 650, "deskFee": 450, "communes": ["بوسعادة", "خبانة", "مسيف", "أولاد سيدي ابراهيم", "سيدي عامر", "تامسة", "بن سرور", "أولاد سليمان", "الحوامد", "الهامل", "زرزور", "محمد بوضياف", "بن زوه", "بئر فضة", "عين فارس", "سيدي امحمد", "مناعة", "عين الملح", "امجدل", "سليم", "عين الريش", "ولتام", "جبل مساعد"] },
-  { "code": "69", "name": "الأبيض سيدي الشيخ", "homeFee": 850, "deskFee": 600, "communes": ["الأبيض سيدي الشيخ", "عين العراك", "اربوات", "بوسمغون", "شلالة", "البنود", "المحرة"] }
-];
-
-export function getCommunesForWilaya(wilayaInput: string): string[] {
-  if (!wilayaInput) return ["المركز", "بلدية وسط المدينة"];
-  const code = wilayaInput.trim().slice(0, 2);
-  const found = ALGERIA_WILAYAS_DATA.find((w) => w.code === code || wilayaInput.includes(w.name));
-  if (found && found.communes && found.communes.length > 0) {
-    return found.communes;
-  }
-  return ["المركز", "بلدية وسط المدينة"];
-}
-
-export function getShippingFee(wilayaInput: string, deliveryType: 'home' | 'desk' = 'home'): number {
-  if (!wilayaInput) return deliveryType === 'home' ? 600 : 400;
-  const code = wilayaInput.trim().slice(0, 2);
-  const found = ALGERIA_WILAYAS_DATA.find((w) => w.code === code || wilayaInput.includes(w.name));
-  if (!found) return deliveryType === 'home' ? 600 : 400;
-  return deliveryType === 'home' ? found.homeFee : found.deskFee;
-}
-
 export const ALGERIA_69_WILAYAS = [
   "01 أدرار", "02 الشلف", "03 الأغواط", "04 أم البواقي", "05 باتنة", "06 بجاية", "07 بسكرة", "08 بشار", "09 البليدة", "10 البويرة",
   "11 تمنراست", "12 تبسة", "13 تلمسان", "14 تيارت", "15 تيزي وزو", "16 الجزائر", "17 الجلفة", "18 جيجل", "19 سطيف", "20 سعيدة",
@@ -230,29 +131,77 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     id: "heart_blood",
     name: "القلب والدم والأوعية",
     icon: "🫀",
-    desc: "ضغط الدم، التجلط، الدوالي، تصلب الشرايين، الكوليسترول، والأنيميا",
+    desc: "ضغط الدم، التجلط، الدوالي، تصلب الشرايين، والكوليسترول",
     diseases: [
-      { id: "htn", title: "ضغط الدم المرتفع وتصلب الشرايين", humoralNote: "حار يابس يربك الأوعية الدموية ويحبس السموم", queryKeywords: ["ضغط", "شرايين", "دورة دموية"] },
-      { id: "hypotension", title: "هبوط الضغط وضعف التروية الدموية", humoralNote: "بارد رطب يسبب الخمول والتعب وضيق التروية", queryKeywords: ["ضغط", "تروية", "ضعف"] },
-      { id: "varicose", title: "الدوالي وتجلط الأوردة والساقين", humoralNote: "انسداد سوداوي وجمود في حركة الدم الوريدي", queryKeywords: ["دوالي", "أوردة", "ساقين"] },
-      { id: "cholesterol", title: "ارتفاع الكوليسترول والدهون الثلاثية", humoralNote: "بلغم لزج يضيق مجاري الدم ويترسب بالدورة", queryKeywords: ["كوليسترول", "دهون", "دم"] },
-      { id: "heart_weakness", title: "ضعف عضلة القلب والخفقان والتروية", humoralNote: "ضعف حرارة غريزية وتراكم سوداء على القلب", queryKeywords: ["قلب", "خفقان", "تقوية"] },
-      { id: "anemia", title: "فقر الدم والأنيميا وضعف خضاب الدم", humoralNote: "برودة في الكبد ونقص توليد الدم النقي", queryKeywords: ["فقر", "دم", "أنيميا"] }
-    ]
+      {
+        id: "htn",
+        title: "ضغط الدم المرتفع وتصلب الشرايين",
+        humoralNote: "حار يابس يربك الأوعية الدموية ويحبس السموم",
+        queryKeywords: ["ضغط", "شرايين", "دورة دموية"]
+      },
+      {
+        id: "hypotension",
+        title: "هبوط الضغط وضعف التروية الدموية",
+        humoralNote: "بارد رطب يسبب الخمول والتعب وضيق التروية",
+        queryKeywords: ["ضغط", "تروية", "ضعف"]
+      },
+      {
+        id: "varicose",
+        title: "الدوالي وتجلط الأوردة والساقين",
+        humoralNote: "انسداد سوداوي وجمود في حركة الدم الوريدي",
+        queryKeywords: ["دوالي", "أوردة", "ساقين"]
+      },
+      {
+        id: "cholesterol",
+        title: "ارتفاع الكوليسترول والدهون الثلاثية",
+        humoralNote: "بلغم لزج يضيق مجاري الدم ويترسب بالدورة",
+        queryKeywords: ["كوليسترول", "دهون", "دم"]
+      },
+      {
+        id: "heart_weakness",
+        title: "ضعف عضلة القلب والخفقان والتروية",
+        humoralNote: "ضعف حرارة غريزية وتراكم سوداء على القلب",
+        queryKeywords: ["قلب", "خفقان", "تقوية"]
+      },
+    ],
   },
   {
     id: "digestive_colon",
     name: "الهضم والقولون والمعدة",
     icon: "🫁",
-    desc: "القولون العصبي، جرثومة المعدة، حموضة الكبد، الإمساك، والبواسير",
+    desc: "القولون العصبي، جرثومة المعدة، حموضة الكبد، والإمساك",
     diseases: [
-      { id: "ibs", title: "القولون العصبي والانتفاخ والغازات", humoralNote: "رياح سوداوية وتشنج معوي حار يمنع الهضم", queryKeywords: ["قولون", "غازات", "انتفاخ"] },
-      { id: "hpylori", title: "جرثومة المعدة (إتش بيلوري) والحرقة", humoralNote: "عفونة صفراوية وخلل في جدار المخاطية", queryKeywords: ["جرثومة", "معدة", "حموضة"] },
-      { id: "ulcer", title: "قرحة المعدة والارتجاع المريئي المزمن", humoralNote: "حدة صفراوية تآكلية في الجدار المخاطي", queryKeywords: ["قرحة", "ارتجاع", "معدة"] },
-      { id: "fatty_liver", title: "دهون الكبد واليرقان وتنقية السموم", humoralNote: "انسداد كبدي بلغمي دهني يثقل الكبد", queryKeywords: ["كبد", "ترياق", "تنقية"] },
-      { id: "constipation", title: "الإمساك المزمن وكسل حركة الأمعاء", humoralNote: "يبوسة سوداوية وبرودة في حركة القولون", queryKeywords: ["إمساك", "أمعاء", "ملين"] },
-      { id: "hemorrhoids", title: "البواسير والشروخ الشرجية والنزيف", humoralNote: "رسوبات سوداوية تضغط أوردة المقعدة", queryKeywords: ["بواسير", "شرخ", "نزيف"] }
-    ]
+      {
+        id: "ibs",
+        title: "القولون العصبي والانتفاخ والغازات",
+        humoralNote: "رياح سوداوية وتشنج معوي حار يمنع الهضم",
+        queryKeywords: ["قولون", "غازات", "انتفاخ"]
+      },
+      {
+        id: "hpylori",
+        title: "جرثومة المعدة (إتش بيلوري) والحرقة",
+        humoralNote: "عفونة صفراوية وخلل في جدار المخاطية",
+        queryKeywords: ["جرثومة", "معدة", "حموضة"]
+      },
+      {
+        id: "ulcer",
+        title: "قرحة المعدة والارتجاع المريئي المزمن",
+        humoralNote: "حدة صفراوية تآكلية في الجدار المخاطي",
+        queryKeywords: ["قرحة", "ارتجاع", "معدة"]
+      },
+      {
+        id: "fatty_liver",
+        title: "دهون الكبد واليرقان وتنقية السموم",
+        humoralNote: "انسداد كبدي بلغمي دهني يثقل الكبد",
+        queryKeywords: ["كبد", "ترياق", "تنقية"]
+      },
+      {
+        id: "constipation",
+        title: "الإمساك المزمن وكسل حركة الأمعاء",
+        humoralNote: "يبوسة سوداوية وبرودة في حركة القولون",
+        queryKeywords: ["إمساك", "أمعاء", "ملين"]
+      },
+    ],
   },
   {
     id: "nervous_eye",
@@ -260,13 +209,37 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🧠",
     desc: "الشقيقة، ضعف النظر، الأرق، التوتر، والذاكرة",
     diseases: [
-      { id: "migraine", title: "الشقيقة والصداع النصفي المزمن", humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب", queryKeywords: ["صداع", "شقيقة", "رأس"] },
-      { id: "eye_strain", title: "ضعف النظر وإجهاد العين والماء الأبيض", humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري", queryKeywords: ["عين", "نظر", "رؤية"] },
-      { id: "insomnia", title: "الأرق واضطراب النوم والتوتر", humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة", queryKeywords: ["نوم", "أرق", "توتر"] },
-      { id: "anxiety", title: "الوسواس والقولون العصبي النفسي", humoralNote: "احتراق سوداوي في مراكز الدماغ والمعدة", queryKeywords: ["وسواس", "نفسي", "أعصاب"] },
-      { id: "memory", title: "ضعف الذاكرة والنسيان وقلة التركيز", humoralNote: "برودة وبلغم يغطي تلافيف خلايا الدماغ", queryKeywords: ["ذاكرة", "نسيان", "تركيز"] },
-      { id: "stroke_neuro", title: "الجلطات الدماغية واعتلال الأعصاب المحيطية", humoralNote: "انسداد بلغمي سوداوي بمجاري روح الدماغ", queryKeywords: ["جلطة", "أعصاب", "دماغ"] }
-    ]
+      {
+        id: "migraine",
+        title: "الشقيقة والصداع النصفي المزمن",
+        humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب",
+        queryKeywords: ["صداع", "شقيقة", "رأس"]
+      },
+      {
+        id: "eye_strain",
+        title: "ضعف النظر وإجهاد العين والماء الأبيض",
+        humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري",
+        queryKeywords: ["عين", "نظر", "رؤية"]
+      },
+      {
+        id: "insomnia",
+        title: "الأرق واضطراب النوم والتوتر",
+        humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة",
+        queryKeywords: ["نوم", "أرق", "توتر"]
+      },
+      {
+        id: "anxiety",
+        title: "الوسواس والقولون العصبي النفسي",
+        humoralNote: "احتراق سوداوي في مراكز الدماغ والمعدة",
+        queryKeywords: ["وسواس", "نفسي", "أعصاب"]
+      },
+      {
+        id: "memory",
+        title: "ضعف الذاكرة والنسيان وقلة التركيز",
+        humoralNote: "برودة وبلغم يغطي تلافيف خلايا الدماغ",
+        queryKeywords: ["ذاكرة", "نسيان", "تركيز"]
+      },
+    ],
   },
   {
     id: "endocrine_tumors",
@@ -274,13 +247,57 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🦋",
     desc: "الدرقية، السكري، تكيس المبايض، وتوازن الهرمونات",
     diseases: [
-      { id: "hypothyroid", title: "خمول الغدة الدرقية وزيادة الوزن", humoralNote: "برودة بلغمية تبطئ الأيض وحرق السعرات", queryKeywords: ["درقية", "غدة", "خمول"] },
-      { id: "hyperthyroid", title: "نشاط الغدة الدرقية والجحوظ والتأثر", humoralNote: "حرارة صفراوية مفرطة تحرق البدن", queryKeywords: ["نشاط", "درقية", "جحوظ"] },
-      { id: "diabetes", title: "مرض السكري وتنظيم جلوكوز الدم", humoralNote: "يبوسة في البنكرياس وتغير في خلط الدم", queryKeywords: ["سكري", "أنسولين", "دم"] },
-      { id: "tumors_cysts", title: "الأورام والسرطانات والتكيسات الصلبة", humoralNote: "عفونة سوداوية جامدة بالأنسجة", queryKeywords: ["أورام", "سرطان", "تيكس"] },
-      { id: "leukemia", title: "سرطان الدم والليمفوما وضعف الكريات", humoralNote: "فساد في توليد الدم بنخاع العظام", queryKeywords: ["ليمفوما", "دم", "كريات"] },
-      { id: "fibroids", title: "ألياف الرحم والأورام الحميدة", humoralNote: "تراكم بلغمي سوداوي بعضلات الرحم", queryKeywords: ["ألياف", "رحم", "أورام"] }
-    ]
+      {
+        id: "hypothyroid",
+        title: "خمول الغدة الدرقية وزيادة الوزن",
+        humoralNote: "برودة بلغمية تبطئ الأيض وحرق السعرات",
+        queryKeywords: ["درقية", "غدة", "خمول"]
+      },
+      {
+        id: "hyperthyroid",
+        title: "نشاط الغدة الدرقية والجحوظ والتأثر",
+        humoralNote: "حدة صفراوية مسرعة للنبض وحرق الدهون",
+        queryKeywords: ["درقية", "نشاط", "غدة"]
+      },
+      {
+        id: "diabetes",
+        title: "مرض السكري وتنظيم جلوكوز الدم",
+        humoralNote: "يبوسة كبدية بنكرياسية تحرق رطوبات الجسم",
+        queryKeywords: ["سكر", "سكري", "بنكرياس"]
+      },
+      {
+        id: "pcos",
+        title: "تكيس المبايض واضطراب الهرمونات",
+        humoralNote: "بلغم غليظ يتحجر على مبيض الأنثى",
+        queryKeywords: ["تكيس", "مبايض", "هرمونات"]
+      },
+    ],
+  },
+  {
+    id: "fertility_care",
+    name: "الخصوبة والعقم والعناية",
+    icon: "👶",
+    desc: "العقم، الحركة، ضعف التبويض، والدورة الشهرية",
+    diseases: [
+      {
+        id: "male_infertility",
+        title: "ضعف الخصوبة وقلة حركة النطاف",
+        humoralNote: "برودة في المني ونقص الحرارة الغريزية",
+        queryKeywords: ["عقم", "خصوبة", "نطاف"]
+      },
+      {
+        id: "pms_period",
+        title: "آلام واضطرابات الدورة الشهرية والرحم",
+        humoralNote: "انحباس دموي ورياح باردة ببطانة الرحم",
+        queryKeywords: ["دورة", "رحم", "طمث"]
+      },
+      {
+        id: "ovulation_weakness",
+        title: "ضعف التبويض وصغر حجم البويضة",
+        humoralNote: "ضعف تروية رحيمية وبلغم مائي معطل",
+        queryKeywords: ["تبويض", "رحم", "بويضة"]
+      },
+    ],
   },
   {
     id: "kidneys_urinary",
@@ -288,13 +305,25 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🫘",
     desc: "القصور الكلوي، الكرياتينين، الحصى، والبروستاتا",
     diseases: [
-      { id: "kidney_failure", title: "القصور الكلوي وارتفاع الكرياتينين", humoralNote: "يبوسة كلوية واحتراق في الفلاتر العصبية", queryKeywords: ["كلوي", "قصور", "كرياتينين"] },
-      { id: "stones", title: "حصى الكلى والمثانة والمجاري البولية", humoralNote: "ترسبات ملحية سوداوية جيرية متراكمة", queryKeywords: ["حصى", "كلى", "مثانة"] },
-      { id: "prostate", title: "تضخم البروستاتا وصعوبة التبول", humoralNote: "ورم بلغمي بولي يحبس السوائل بالمثانة", queryKeywords: ["بروستاتا", "تبول", "مثانة"] },
-      { id: "cystitis", title: "حصر البول والتهاب المثانة المزمن", humoralNote: "حرارة وصفراء بمجرى البول والمثانة", queryKeywords: ["حصر", "بول", "التهاب"] },
-      { id: "incontinence", title: "السلس البولي والتبول اللارادي", humoralNote: "استرخاء وبرودة بالماسكة البولية", queryKeywords: ["سلس", "تبول", "مثانة"] },
-      { id: "tinnitus_kidney", title: "طنين الأذن واحتبياس السوائل بالكلية", humoralNote: "أبخرة ريحية تصعد من الكلى للأذن", queryKeywords: ["طنين", "أذن", "كلى"] }
-    ]
+      {
+        id: "kidney_failure",
+        title: "القصور الكلوي وارتفاع الكرياتينين",
+        humoralNote: "يبوسة كلوية واحتراق في الفلاتر العصبية",
+        queryKeywords: ["كلوي", "قصور", "كرياتينين"]
+      },
+      {
+        id: "stones",
+        title: "حصى الكلى والمثانة والمجاري البولية",
+        humoralNote: "ترسبات ملحية سوداوية جيرية متراكمة",
+        queryKeywords: ["حصى", "كلى", "مثانة"]
+      },
+      {
+        id: "prostate",
+        title: "تضخم البروستاتا وصعوبة التبول",
+        humoralNote: "ورم بلغمي بولي يحبس السوائل بالمثانة",
+        queryKeywords: ["بروستاتا", "تبول", "مثانة"]
+      },
+    ],
   },
   {
     id: "joints_bones",
@@ -302,13 +331,31 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🦶",
     desc: "خشونة الركبة، الروماتيزم، الدسك، وآلام الظهر",
     diseases: [
-      { id: "knee_osteo", title: "خشونة وتآكل غضاريف الركبة", humoralNote: "جفاف السائل المفصلي الملين للركبتين", queryKeywords: ["خشونة", "ركبة", "مفاصل"] },
-      { id: "rheumatism", title: "الروماتيزم والروماتويد والتهاب الأعصاب", humoralNote: "خلط بارد رطب يترسب بين المفاصل", queryKeywords: ["روماتيزم", "أعصاب", "مفاصل"] },
-      { id: "disc_back", title: "آلام الظهر والدسك والانزلاق الغضروفي", humoralNote: "تشنج عضلي سوداوي يضغط الفقرات", queryKeywords: ["دسك", "ظهر", "فقرات"] },
-      { id: "gout", title: "داء النقرس وارتفاع حمض البوليك", humoralNote: "ترسب صفراوي حاد في أصابع القدمين", queryKeywords: ["نقرس", "مفاصل", "قدم"] },
-      { id: "osteoporosis", title: "هشاشة العظام ونقص الكالسيوم", humoralNote: "ضعف القوة الجاذبة والمغذية للعظام", queryKeywords: ["هشاشة", "عظام", "كالسيوم"] },
-      { id: "sciatica", title: "عرق النسا وآلام العصب الوركي", humoralNote: "تشنج ريحي سوداوي بمجرى العصب", queryKeywords: ["عرق النسا", "وركي", "عصب"] }
-    ]
+      {
+        id: "knee_osteo",
+        title: "خشونة وتآكل غضاريف الركبة",
+        humoralNote: "جفاف السائل المفصلي الملين للركبتين",
+        queryKeywords: ["خشونة", "ركبة", "مفاصل"]
+      },
+      {
+        id: "rheumatism",
+        title: "الروماتيزم والروماتويد والتهاب الأعصاب",
+        humoralNote: "خلط بارد رطب يترسب بين المفاصل",
+        queryKeywords: ["روماتيزم", "أعصاب", "مفاصل"]
+      },
+      {
+        id: "disc_back",
+        title: "آلام الظهر والدسك والانزلاق الغضروفي",
+        humoralNote: "تشنج عضلي سوداوي يضغط الفقرات",
+        queryKeywords: ["دسك", "ظهر", "فقرات"]
+      },
+      {
+        id: "gout",
+        title: "داء النقرس وارتفاع حمض البوليك",
+        humoralNote: "ترسب صفراوي حاد في أصابع القدمين",
+        queryKeywords: ["نقرس", "مفاصل", "قدم"]
+      },
+    ],
   },
   {
     id: "skin_hair",
@@ -316,13 +363,31 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🌿",
     desc: "الصدفية، الأكزيما، تساقط الشعر، الكلف، وإزالة الشعر",
     diseases: [
-      { id: "psoriasis", title: "الصدفية المزمنة والأكزيما والحكة", humoralNote: "سوداء احتراقية تخرج إلى ظاهر الجلد", queryKeywords: ["صدفية", "أكزيما", "جلد"] },
-      { id: "hair_loss", title: "تساقط الشعر والثعلبة وتقوية البصيلات", humoralNote: "ضعف التروية الجلدية وجفاف البصيلة", queryKeywords: ["شعر", "تساقط", "ثعلبة"] },
-      { id: "chloasma", title: "الكلف والتصبغات والبقع الداكنة", humoralNote: "رسوبات كبدية سوداوية تظهر بالبشرة", queryKeywords: ["كلف", "تصبغات", "بشرة"] },
-      { id: "unwanted_hair", title: "إزالة الشعر غير المرغوب وتبييض الجلد", humoralNote: "قتل جذور الشعر وتثبيط إنباته التدريجي", queryKeywords: ["شعر", "إزالة", "نشادر"] },
-      { id: "vitiligo", title: "البهاق واضطراب صبغة الميلانين", humoralNote: "بلغم محترق يمنع وصول الدم للجلد", queryKeywords: ["بهاق", "جلد", "صبغة"] },
-      { id: "fungus_acne", title: "الفطريات وحب الشباب وآثار الجروح", humoralNote: "رطوبة عفنة تحت مسام البشرة", queryKeywords: ["فطريات", "حب الشباب", "جروح"] }
-    ]
+      {
+        id: "psoriasis",
+        title: "الصدفية المزمنة والأكزيما والحكة",
+        humoralNote: "سوداء احتراقية تخرج إلى ظاهر الجلد",
+        queryKeywords: ["صدفية", "أكزيما", "جلد"]
+      },
+      {
+        id: "hair_loss",
+        title: "تساقط الشعر والثعلبة وتقوية البصيلات",
+        humoralNote: "ضعف التروية الجلدية وجفاف البصيلة",
+        queryKeywords: ["شعر", "تساقط", "ثعلبة"]
+      },
+      {
+        id: "chloasma",
+        title: "الكلف والتصبغات والبقع الداكنة",
+        humoralNote: "رسوبات كبدية سوداوية تظهر بالبشرة",
+        queryKeywords: ["كلف", "تصبغات", "بشرة"]
+      },
+      {
+        id: "unwanted_hair",
+        title: "إزالة الشعر غير المرغوب وتبييض الجلد",
+        humoralNote: "قتل جذور الشعر وتثبيط إنباته التدريجي",
+        queryKeywords: ["شعر", "إزالة", "نشادر"]
+      },
+    ],
   },
   {
     id: "immunity_kids",
@@ -330,28 +395,26 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🛡️",
     desc: "ضعف المناعة، الربو، الحساسية، والتغذية للأطفال",
     diseases: [
-      { id: "low_immunity", title: "ضعف المناعة والإرهاق والتعب المزمن", humoralNote: "انخفاض الحرارة الغريزية وطاقة البدن", queryKeywords: ["مناعة", "طاقة", "تعب"] },
-      { id: "asthma_allergy", title: "حساسية الصدر والربو والسعال المزمن", humoralNote: "بلغم لزج يضيق الشعب الهوائية بالرئتين", queryKeywords: ["ربو", "صدر", "حساسية"] },
-      { id: "kids_nutrition", title: "النحافة وفتح الشهية وتغذية الأطفال", humoralNote: "برودة المعدة وعدم امتصاص الغذائيات", queryKeywords: ["تغذية", "نحافة", "أطفال"] },
-      { id: "kids_worms", title: "ديدان الأمعاء وطفيليات البطن للأطفال", humoralNote: "عفونة بلغمية باردة بأمعاء الطفل", queryKeywords: ["ديدان", "أطفال", "بطن"] },
-      { id: "sinusitis", title: "التهاب الجيوب الأنفية واللحمية", humoralNote: "نزلة بلغمية باردة بالمسالك التنفسية", queryKeywords: ["جيوب", "أنف", "لحمية"] },
-      { id: "allergic_rhinitis", title: "حساسية الأنف الموسمية والرشح", humoralNote: "حدة صفراوية بتهيج الأغشية المخاطية", queryKeywords: ["حساسية", "أنف", "رشح"] }
-    ]
+      {
+        id: "low_immunity",
+        title: "ضعف المناعة والإرهاق والتعب المزمن",
+        humoralNote: "انخفاض الحرارة الغريزية وطاقة البدن",
+        queryKeywords: ["مناعة", "طاقة", "تعب"]
+      },
+      {
+        id: "asthma_allergy",
+        title: "حساسية الصدر والربو والسعال المزمن",
+        humoralNote: "بلغم لزج يضيق الشعب الهوائية بالرئتين",
+        queryKeywords: ["ربو", "صدر", "حساسية"]
+      },
+      {
+        id: "kids_nutrition",
+        title: "النحافة وفتح الشهية وتغذية الأطفال",
+        humoralNote: "برودة المعدة وعدم امتصاص الغذائيات",
+        queryKeywords: ["تغذية", "نحافة", "أطفال"]
+      },
+    ],
   },
-  {
-    id: "women_fertility",
-    name: "الرحم والخصوبة والعناية",
-    icon: "🌸",
-    desc: "تكيس المبايض، الخصوبة، آلام الدورة، والتبويض",
-    diseases: [
-      { id: "pcos_women", title: "تكيس المبايض واضطراب الهرمونات", humoralNote: "بلغم لزج يحيط ببيئة المبيض", queryKeywords: ["تكيس", "مبايض", "هرمونات"] },
-      { id: "male_fertility", title: "ضعف الخصوبة وقلة حركة النطاف", humoralNote: "برودة ورطوبة في مني الرجال", queryKeywords: ["عقم", "خصوبة", "نطاف"] },
-      { id: "pms_period", title: "آلام واضطرابات الدورة الشهرية والرحم", humoralNote: "انحباس دموي ورياح باردة ببطانة الرحم", queryKeywords: ["دورة", "رحم", "طمث"] },
-      { id: "ovulation_weakness", title: "ضعف التبويض وصغر حجم البويضة", humoralNote: "ضعف تروية رحيمية وبلغم مائي معطل", queryKeywords: ["تبويض", "رحم", "بويضة"] },
-      { id: "breast_ovary_cysts", title: "أورام الثدي والمبايض والحويصلات", humoralNote: "تصلب سوداوي بأنسجة الغدد اللبنية", queryKeywords: ["ثدي", "مبايض", "حويصلات"] },
-      { id: "uterine_infections", title: "الإفرازات والتهابات الرحم المزمنة", humoralNote: "عفونة رطبة جارية بمسالك الرحم", queryKeywords: ["إفرازات", "التهابات", "رحم"] }
-    ]
-  }
 ];
 
 /* ============================================================================
@@ -395,24 +458,7 @@ export default function StoreApp() {
   const [customerPhonePrimary, setCustomerPhonePrimary] = useState<string>("");
   const [customerPhoneSecondary, setCustomerPhoneSecondary] = useState<string>("");
   const [customerWilaya, setCustomerWilaya] = useState<string>("16 الجزائر");
-  
-  // Dynamic communes calculation based on selected wilaya
-  const availableCommunes = useMemo(() => {
-    return getCommunesForWilaya(customerWilaya);
-  }, [customerWilaya]);
-
-  const [customerCommune, setCustomerCommune] = useState<string>(() => {
-    const list = getCommunesForWilaya("16 الجزائر");
-    return list[0] || "";
-  });
-
-  // Automatically update selected commune when wilaya changes
-  useEffect(() => {
-    const list = getCommunesForWilaya(customerWilaya);
-    if (list.length > 0 && !list.includes(customerCommune)) {
-      setCustomerCommune(list[0]);
-    }
-  }, [customerWilaya]);
+  const [customerCommune, setCustomerCommune] = useState<string>("");
   const [customerAddress, setCustomerAddress] = useState<string>("");
   const [shippingType, setShippingType] = useState<"home" | "desk">("home");
   const [couponCode, setCouponCode] = useState<string>("");
@@ -422,8 +468,6 @@ export default function StoreApp() {
   const [isSmartModalOpen, setIsSmartModalOpen] = useState<boolean>(false);
   const [smartInitialQuery, setSmartInitialQuery] = useState<string>("");
   const [selectedProduct, setSelectedProduct] = useState<ExtendedStoreProduct | null>(null);
-  const [isSimpleRecipesOpen, setIsSimpleRecipesOpen] = useState<boolean>(false);
-  const [selectedProductTab, setSelectedProductTab] = useState<"info" | "pricing">("info");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Reviews State
@@ -470,26 +514,43 @@ export default function StoreApp() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  const handleAddToCart = (product: ExtendedStoreProduct, selectedWeight?: string, priceOverride?: number) => {
+  const handleAddToCart = (
+    product: ExtendedStoreProduct,
+    selectedWeight?: string,
+    priceOverride?: number,
+    quantity: number = 1
+  ) => {
     const finalPrice = priceOverride || product.priceDZD || product.price || 0;
     const finalWeight = selectedWeight || product.unit || "قياسي";
+    const addQty = typeof quantity === "number" && quantity > 0 ? quantity : 1;
 
     setCart((prev) => {
       const idx = prev.findIndex((item) => item.product.id === product.id && item.selectedWeight === finalWeight);
       if (idx > -1) {
         const updated = [...prev];
-        updated[idx].quantity += 1;
+        updated[idx].quantity += addQty;
         return updated;
       }
-      return [...prev, { product, quantity: 1, selectedWeight: finalWeight, priceOverride: finalPrice }];
+      return [...prev, { product, quantity: addQty, selectedWeight: finalWeight, priceOverride: finalPrice }];
     });
     showToast("🛒 تم إضافة " + product.name + " إلى سلة المشتريات بنجاح!");
   };
 
-  const handleQuickOrder = (product: ExtendedStoreProduct, weight?: string, price?: number) => {
+  const handleQuickOrder = (
+    product: ExtendedStoreProduct,
+    weight?: string,
+    price?: number,
+    quantity: number = 1
+  ) => {
     const finalPrice = price || product.priceDZD || product.price || 0;
     const finalWeight = weight ? " (" + weight + ")" : "";
-    const msgText = "السلام عليكم ورحمة الله، أرغب في طلب المنتج الطبيعي:\n- الاسم: " + product.name + finalWeight + "\n- السعر: " + finalPrice.toLocaleString() + " د.ج\n- الشحن: معاينة وفحص قبل الدفع لـ 69 ولاية.\nيرجى تأكيد الاستلام والتوصيل.";
+    const qtyStr = quantity > 1 ? ` (الكمية: ${quantity})` : "";
+    const totalPrice = finalPrice * (quantity || 1);
+    const msgText = "السلام عليكم ورحمة الله، أرغب في طلب المنتج الطبيعي:
+- الاسم: " + product.name + finalWeight + qtyStr + "
+- السعر الإجمالي: " + totalPrice.toLocaleString() + " د.ج
+- الشحن: معاينة وفحص قبل الدفع لـ 69 ولاية.
+يرجى تأكيد الاستلام والتوصيل.";
     window.open("https://wa.me/213658414949?text=" + encodeURIComponent(msgText), "_blank");
   };
 
@@ -622,32 +683,6 @@ export default function StoreApp() {
       showToast("⚠️ يرجى إدخال الاسم ورقم الهاتف الرئيسي لإتمام الطلب");
       return;
     }
-
-    // Save Order to LocalStorage for Admin Dashboard Integration
-    try {
-      const existingOrders = JSON.parse(localStorage.getItem("al_shifa_orders") || "[]");
-      const newOrder = {
-        id: "ORD-2026-" + Math.floor(1000 + Math.random() * 9000),
-        customerName,
-        customerPhonePrimary,
-        customerPhoneSecondary,
-        customerWilaya,
-        customerCommune,
-        customerAddress,
-        shippingType,
-        itemsSummary: cart.map(i => i.product.name + (i.selectedWeight ? " (" + i.selectedWeight + ")" : "") + " × " + i.quantity).join(" ، "),
-        cart: [...cart],
-        shippingCost,
-        finalTotalPrice,
-        createdAt: new Date().toISOString(),
-        status: "جديد 🆕"
-      };
-      existingOrders.unshift(newOrder);
-      localStorage.setItem("al_shifa_orders", JSON.stringify(existingOrders));
-    } catch (err) {
-      console.error("Error saving order locally:", err);
-    }
-
     let itemsText = "";
     cart.forEach((item, idx) => {
       const p = item.product;
@@ -660,12 +695,11 @@ export default function StoreApp() {
       "👤 الزبون: " + customerName + "\n" +
       "📱 الهاتف: " + customerPhonePrimary + (customerPhoneSecondary ? " / " + customerPhoneSecondary : "") + "\n" +
       "📍 العنوان: " + customerWilaya + " - " + (customerCommune || "البلدية") + " - " + (customerAddress || "العنوان") + "\n" +
-      "🚚 الشحن عبر DHD: " + (shippingType === "home" ? "توصيل للمنزل (À Domicile)" : "استلام من المكتب (Stop Desk)") + "\n\n" +
+      "🚚 الشحن: " + (shippingType === "home" ? "توصيل للمنزل (À Domicile)" : "استلام من المكتب (Stop Desk)") + "\n\n" +
       "📦 المنتجات المطلوبة:\n" + itemsText + "\n" +
       "💵 المبلغ الكلي عند الاستلام: " + finalTotalPrice.toLocaleString() + " د.ج\n" +
       "يرجى تأكيد التوصيل مع معاينة الطلب قبل السداد.";
 
-    showToast("✅ تم تسجيل الطلب وتحويلك للواتساب للتأكيد!");
     window.open("https://wa.me/213658414949?text=" + encodeURIComponent(msgText), "_blank");
   };
 
@@ -711,6 +745,7 @@ export default function StoreApp() {
         }}
         onOpenConsultation={(q) => openSmartConsultation(q || "")}
         onOpenSimpleRecipes={() => setIsSimpleRecipesOpen(true)}
+        onOpenRecipes={() => setIsSimpleRecipesOpen(true)}
         totalProductsCount={ALL_STORE_PRODUCTS.length}
       />
 
@@ -744,7 +779,7 @@ export default function StoreApp() {
                 <div className="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-inner h-48 bg-slate-950">
                   <img
                     src={HERO_SMART_HERBALIST_IMAGE}
-                    alt="خدمة الطب العربي والعطارة الحمادية الذكية"
+                    alt="خدمة الطب العربي والعطارة الذكية"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
@@ -758,21 +793,22 @@ export default function StoreApp() {
                     <span className="text-2xl p-2 bg-amber-950/80 rounded-xl border border-amber-500/40">🩺</span>
                     <div>
                       <h2 className="text-lg sm:text-xl font-black text-amber-300">
-                        🧙‍♂️  خدمة الطب العربي والعطارة الحمادية الذكية                   </h2>
+                        🧙‍♂️ خدمة الطب العربي والعطارة الذكية
+                      </h2>
                       <span className="text-xs text-amber-400/90 font-bold block mt-0.5">
                         إشراف المنهج السريري للأستاذ بلال حمادي 2026 📜
                       </span>
                     </div>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed font-medium pt-2">
-                    فرز سريري وتشخيص أخلاطي لـ 40 تخصصاً مرضياً مع استخراج كراسة الشفاء A4 الموثقة بالجرعات والوصفات.
+                    فرز سريري وتشخيص أخلاطي لـ 54 تخصصاً مرضياً مع استخراج كراسة الشفاء A4 الموثقة بالجرعات والوصفات.
                   </p>
                 </div>
 
                 <ul className="space-y-2 text-xs text-slate-300 font-medium pt-1">
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>تشخيص سريري مبسط لـ <strong>40 تخصصاً علاجيّاً</strong></span>
+                    <span>تشخيص سريري مبسط لـ <strong>54 تخصصاً علاجيّاً</strong></span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
@@ -790,7 +826,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (40 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (54 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
@@ -1170,16 +1206,10 @@ export default function StoreApp() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      onAddToCart={(p) => {
-                        setSelectedProduct(p);
-                        setSelectedProductTab("pricing");
-                      }}
+                      onAddToCart={handleAddToCart}
                       onQuickOrder={(p) => handleQuickOrder(p)}
                       onOpenProtocol={(pName) => openSmartConsultation(pName)}
-                      onSelectProduct={(p, initialTab) => {
-                        setSelectedProduct(p);
-                        setSelectedProductTab(initialTab || "info");
-                      }}
+                      onSelectProduct={(p) => setSelectedProduct(p)}
                     />
                   ))}
                 </div>
@@ -1533,16 +1563,14 @@ export default function StoreApp() {
                       </select>
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-slate-300 font-bold">البلدية (اختر من القائمة):</label>
-                      <select
+                      <label className="block text-slate-300 font-bold">البلدية:</label>
+                      <input
+                        type="text"
+                        placeholder="اسم البلدية..."
                         value={customerCommune}
                         onChange={(e) => setCustomerCommune(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400 font-bold"
-                      >
-                        {availableCommunes.map((c, idx) => (
-                          <option key={idx} value={c}>{c}</option>
-                        ))}
-                      </select>
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400"
+                      />
                     </div>
                   </div>
 
@@ -1637,6 +1665,26 @@ export default function StoreApp() {
         </div>
       )}
 
+            {/* Simple Recipes & First Aid Modal */}
+      <SimpleRecipesModal
+        isOpen={isSimpleRecipesOpen}
+        onClose={() => setIsSimpleRecipesOpen(false)}
+        onAddProductsToCart={(queries) => {
+          if (queries && queries.length > 0) {
+            setSearchQuery(queries[0]);
+            if (productsGridRef.current) {
+              productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        }}
+        onSelectStoreSearch={(q) => {
+          setSearchQuery(q);
+          if (productsGridRef.current) {
+            productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+          }
+        }}
+      />
+
       {/* Smart Hammadiyya Consultation Modal */}
       <SmartHerbalistModal
         isOpen={isSmartModalOpen}
@@ -1649,7 +1697,6 @@ export default function StoreApp() {
         <ProductDetailModal
           product={selectedProduct}
           isOpen={Boolean(selectedProduct)}
-          initialTab={selectedProductTab}
           onClose={() => setSelectedProduct(null)}
           onAddToCart={(p, weight, price, qty) => {
             handleAddToCart(p, weight, price, qty);
@@ -1666,22 +1713,8 @@ export default function StoreApp() {
         />
       )}
 
-      {/* Simple Recipes Modal Component */}
-      <SimpleRecipesModal
-        isOpen={isSimpleRecipesOpen}
-        onClose={() => setIsSimpleRecipesOpen(false)}
-        onAddProductsToCart={(queries) => {
-          showToast();
-        }}
-        onSelectStoreSearch={(q) => {
-          setSearchQuery(q);
-          const el = document.getElementById(catalog-section);
-          if (el) el.scrollIntoView({ behavior: smooth });
-        }}
-      />
-
       {/* Rich Icon-Based Footer Component */}
-      <Footer isCartOpen={isCartOpen} />
+      <Footer />
     </div>
   );
 }
