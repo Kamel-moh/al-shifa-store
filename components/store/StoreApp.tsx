@@ -466,6 +466,7 @@ export default function StoreApp() {
 
   // Modals & Toast State
   const [isSmartModalOpen, setIsSmartModalOpen] = useState<boolean>(false);
+  const [isSimpleRecipesOpen, setIsSimpleRecipesOpen] = useState<boolean>(false);
   const [smartInitialQuery, setSmartInitialQuery] = useState<string>("");
   const [selectedProduct, setSelectedProduct] = useState<ExtendedStoreProduct | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -514,7 +515,7 @@ export default function StoreApp() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  const handleAddToCart = (product: ExtendedStoreProduct, selectedWeight?: string, priceOverride?: number, quantity: number = 1) => {
+  const handleAddToCart = (product: ExtendedStoreProduct, selectedWeight?: string, priceOverride?: number) => {
     const finalPrice = priceOverride || product.priceDZD || product.price || 0;
     const finalWeight = selectedWeight || product.unit || "قياسي";
 
@@ -530,12 +531,10 @@ export default function StoreApp() {
     showToast("🛒 تم إضافة " + product.name + " إلى سلة المشتريات بنجاح!");
   };
 
-  const handleQuickOrder = (product: ExtendedStoreProduct, weight?: string, price?: number, quantity: number = 1) => {
+  const handleQuickOrder = (product: ExtendedStoreProduct, weight?: string, price?: number) => {
     const finalPrice = price || product.priceDZD || product.price || 0;
     const finalWeight = weight ? " (" + weight + ")" : "";
-    const qtyStr = quantity > 1 ? " (الكمية: " + quantity + ")" : "";
-    const totalPrice = finalPrice * (quantity || 1);
-    const msgText = "السلام عليكم ورحمة الله، أرغب في طلب المنتج الطبيعي:\n- الاسم: " + product.name + finalWeight + qtyStr + "\n- السعر الإجمالي: " + totalPrice.toLocaleString() + " د.ج\n- الشحن: معاينة وفحص قبل الدفع لـ 69 ولاية.\nيرجى تأكيد الاستلام والتوصيل.";
+    const msgText = "السلام عليكم ورحمة الله، أرغب في طلب المنتج الطبيعي:\n- الاسم: " + product.name + finalWeight + "\n- السعر: " + finalPrice.toLocaleString() + " د.ج\n- الشحن: معاينة وفحص قبل الدفع لـ 69 ولاية.\nيرجى تأكيد الاستلام والتوصيل.";
     window.open("https://wa.me/213658414949?text=" + encodeURIComponent(msgText), "_blank");
   };
 
@@ -1683,12 +1682,12 @@ export default function StoreApp() {
           product={selectedProduct}
           isOpen={Boolean(selectedProduct)}
           onClose={() => setSelectedProduct(null)}
-          onAddToCart={(p, w, pr, qty) => {
-            handleAddToCart(p, w, pr, qty);
+          onAddToCart={(p) => {
+            handleAddToCart(p);
             setSelectedProduct(null);
           }}
-          onQuickOrder={(p, w, pr, qty) => {
-            handleQuickOrder(p, w, pr, qty);
+          onQuickOrder={(p, w, pr) => {
+            handleQuickOrder(p, w, pr);
             setSelectedProduct(null);
           }}
           onOpenProtocol={(pName) => {
