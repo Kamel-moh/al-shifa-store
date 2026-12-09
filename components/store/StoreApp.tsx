@@ -514,43 +514,28 @@ export default function StoreApp() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  const handleAddToCart = (
-    product: ExtendedStoreProduct,
-    selectedWeight?: string,
-    priceOverride?: number,
-    quantity: number = 1
-  ) => {
+  const handleAddToCart = (product: ExtendedStoreProduct, selectedWeight?: string, priceOverride?: number, quantity: number = 1) => {
     const finalPrice = priceOverride || product.priceDZD || product.price || 0;
     const finalWeight = selectedWeight || product.unit || "قياسي";
-    const addQty = typeof quantity === "number" && quantity > 0 ? quantity : 1;
 
     setCart((prev) => {
       const idx = prev.findIndex((item) => item.product.id === product.id && item.selectedWeight === finalWeight);
       if (idx > -1) {
         const updated = [...prev];
-        updated[idx].quantity += addQty;
+        updated[idx].quantity += 1;
         return updated;
       }
-      return [...prev, { product, quantity: addQty, selectedWeight: finalWeight, priceOverride: finalPrice }];
+      return [...prev, { product, quantity: 1, selectedWeight: finalWeight, priceOverride: finalPrice }];
     });
     showToast("🛒 تم إضافة " + product.name + " إلى سلة المشتريات بنجاح!");
   };
 
-  const handleQuickOrder = (
-    product: ExtendedStoreProduct,
-    weight?: string,
-    price?: number,
-    quantity: number = 1
-  ) => {
+  const handleQuickOrder = (product: ExtendedStoreProduct, weight?: string, price?: number, quantity: number = 1) => {
     const finalPrice = price || product.priceDZD || product.price || 0;
     const finalWeight = weight ? " (" + weight + ")" : "";
-    const qtyStr = quantity > 1 ? ` (الكمية: ${quantity})` : "";
+    const qtyStr = quantity > 1 ? " (الكمية: " + quantity + ")" : "";
     const totalPrice = finalPrice * (quantity || 1);
-    const msgText = "السلام عليكم ورحمة الله، أرغب في طلب المنتج الطبيعي:
-- الاسم: " + product.name + finalWeight + qtyStr + "
-- السعر الإجمالي: " + totalPrice.toLocaleString() + " د.ج
-- الشحن: معاينة وفحص قبل الدفع لـ 69 ولاية.
-يرجى تأكيد الاستلام والتوصيل.";
+    const msgText = "السلام عليكم ورحمة الله، أرغب في طلب المنتج الطبيعي:\n- الاسم: " + product.name + finalWeight + qtyStr + "\n- السعر الإجمالي: " + totalPrice.toLocaleString() + " د.ج\n- الشحن: معاينة وفحص قبل الدفع لـ 69 ولاية.\nيرجى تأكيد الاستلام والتوصيل.";
     window.open("https://wa.me/213658414949?text=" + encodeURIComponent(msgText), "_blank");
   };
 
@@ -1698,8 +1683,8 @@ export default function StoreApp() {
           product={selectedProduct}
           isOpen={Boolean(selectedProduct)}
           onClose={() => setSelectedProduct(null)}
-          onAddToCart={(p, weight, price, qty) => {
-            handleAddToCart(p, weight, price, qty);
+          onAddToCart={(p, w, pr, qty) => {
+            handleAddToCart(p, w, pr, qty);
             setSelectedProduct(null);
           }}
           onQuickOrder={(p, w, pr, qty) => {
