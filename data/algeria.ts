@@ -7,6 +7,8 @@ export interface WilayaData {
   name: string;
   homeFee: number;
   deskFee: number;
+  homePrice?: number;
+  deskPrice?: number;
   communes: string[];
 }
 
@@ -16,6 +18,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "أدرار",
     "homeFee": 1000,
     "deskFee": 600,
+    "homePrice": 1000,
+    "deskPrice": 600,
     "communes": [
       "أدرار المركز",
       "تمنطيط",
@@ -34,6 +38,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الشلف",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "الشلف المركز",
       "تنس",
@@ -53,6 +59,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الأغواط",
     "homeFee": 750,
     "deskFee": 450,
+    "homePrice": 750,
+    "deskPrice": 450,
     "communes": [
       "الأغواط المركز",
       "أفلو",
@@ -70,6 +78,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "أم البواقي",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "أم البواقي المركز",
       "عين البيضاء",
@@ -87,6 +97,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "باتنة",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "باتنة المركز",
       "عين توتة",
@@ -106,6 +118,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بجاية",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "بجاية المركز",
       "أقبو",
@@ -124,6 +138,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بسكرة",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "بسكرة المركز",
       "طولقة",
@@ -142,6 +158,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بشار",
     "homeFee": 900,
     "deskFee": 550,
+    "homePrice": 900,
+    "deskPrice": 550,
     "communes": [
       "بشار المركز",
       "القنادسة",
@@ -159,6 +177,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "البليدة",
     "homeFee": 500,
     "deskFee": 300,
+    "homePrice": 500,
+    "deskPrice": 300,
     "communes": [
       "البليدة المركز",
       "بوفاريك",
@@ -179,6 +199,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "البويرة",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "البويرة المركز",
       "الأخضرية",
@@ -197,6 +219,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تمنراست",
     "homeFee": 1200,
     "deskFee": 750,
+    "homePrice": 1200,
+    "deskPrice": 750,
     "communes": [
       "تمنراست المركز",
       "عين أملل",
@@ -212,6 +236,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تبسة",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "تبسة المركز",
       "بئر العاتر",
@@ -229,6 +255,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تلمسان",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "تلمسان المركز",
       "منصورة",
@@ -249,6 +277,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تيارت",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "تيارت المركز",
       "السوقر",
@@ -267,6 +297,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تيزي وزو",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "تيزي وزو المركز",
       "أزازقة",
@@ -286,6 +318,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الجزائر",
     "homeFee": 400,
     "deskFee": 250,
+    "homePrice": 400,
+    "deskPrice": 250,
     "communes": [
       "الجزائر الوسطى",
       "باب الوادي",
@@ -334,6 +368,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الجلفة",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "الجلفة المركز",
       "عين وسارة",
@@ -352,6 +388,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "جيجل",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "جيجل المركز",
       "الطاهير",
@@ -370,6 +408,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "سطيف",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "سطيف المركز",
       "العلمة",
@@ -391,6 +431,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "سعيدة",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "سعيدة المركز",
       "عين الحجر",
@@ -407,6 +449,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "سكيكدة",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "سكيكدة المركز",
       "الحروش",
@@ -426,6 +470,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "سيدي بلعباس",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "سيدي بلعباس المركز",
       "سفيزف",
@@ -444,6 +490,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "عنابة",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "عنابة المركز",
       "الحجار",
@@ -461,6 +509,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "قالمة",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "قالمة المركز",
       "وادي الزناتي",
@@ -478,6 +528,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "قسنطينة",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "قسنطينة المركز",
       "الخروب",
@@ -496,6 +548,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "المدية",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "المدية المركز",
       "قصر البخاري",
@@ -516,6 +570,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "مستغانم",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "مستغانم المركز",
       "عين تادلس",
@@ -534,6 +590,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "المسيلة",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "المسيلة المركز",
       "بوسعادة",
@@ -553,6 +611,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "معسكر",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "معسكر المركز",
       "سيق",
@@ -572,6 +632,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "ورقلة",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "ورقلة المركز",
       "تقرت",
@@ -590,6 +652,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "وهران",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "وهران المركز",
       "إيسطو",
@@ -613,6 +677,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "البيض",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "البيض المركز",
       "الأبيض سيدي الشيخ",
@@ -630,6 +696,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "إيليزي",
     "homeFee": 1200,
     "deskFee": 750,
+    "homePrice": 1200,
+    "deskPrice": 750,
     "communes": [
       "إيليزي المركز",
       "جانت",
@@ -643,6 +711,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "برج بوعريريج",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "برج بوعريريج المركز",
       "رأس الوادي",
@@ -661,6 +731,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بومرداس",
     "homeFee": 500,
     "deskFee": 300,
+    "homePrice": 500,
+    "deskPrice": 300,
     "communes": [
       "بومرداس المركز",
       "برج منايل",
@@ -681,6 +753,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الطارف",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "الطارف المركز",
       "القالة",
@@ -699,6 +773,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تندوف",
     "homeFee": 1200,
     "deskFee": 750,
+    "homePrice": 1200,
+    "deskPrice": 750,
     "communes": [
       "تندوف المركز",
       "أم العسل"
@@ -709,6 +785,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تيسمسيلت",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "تيسمسيلت المركز",
       "ثنية الحد",
@@ -726,6 +804,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الوادي",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "الوادي المركز",
       "جامعة",
@@ -745,6 +825,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "خنشلة",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "خنشلة المركز",
       "قايس",
@@ -763,6 +845,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "سوق أهراس",
     "homeFee": 650,
     "deskFee": 400,
+    "homePrice": 650,
+    "deskPrice": 400,
     "communes": [
       "سوق أهراس المركز",
       "سدراتة",
@@ -781,6 +865,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تيبازة",
     "homeFee": 500,
     "deskFee": 300,
+    "homePrice": 500,
+    "deskPrice": 300,
     "communes": [
       "تيبازة المركز",
       "شرشال",
@@ -801,6 +887,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "ميلة",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "ميلة المركز",
       "شلغوم العيد",
@@ -819,6 +907,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "عين الدفلى",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "عين الدفلى المركز",
       "خميس مليانة",
@@ -838,6 +928,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "النعامة",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "النعامة المركز",
       "مشرية",
@@ -855,6 +947,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "عين تموشنت",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "عين تموشنت المركز",
       "بني صاف",
@@ -872,6 +966,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "غرداية",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "غرداية المركز",
       "العطف",
@@ -890,6 +986,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "غليزان",
     "homeFee": 600,
     "deskFee": 400,
+    "homePrice": 600,
+    "deskPrice": 400,
     "communes": [
       "غليزان المركز",
       "وادي ارهيو",
@@ -909,6 +1007,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "تيميمون",
     "homeFee": 1000,
     "deskFee": 650,
+    "homePrice": 1000,
+    "deskPrice": 650,
     "communes": [
       "تيميمون المركز",
       "أوقروت",
@@ -925,6 +1025,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "برج باجي مختار",
     "homeFee": 1300,
     "deskFee": 800,
+    "homePrice": 1300,
+    "deskPrice": 800,
     "communes": [
       "برج باجي مختار المركز",
       "تيمياوين"
@@ -935,6 +1037,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "أولاد جلال",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "أولاد جلال المركز",
       "سيدي خالد",
@@ -949,6 +1053,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بني عباس",
     "homeFee": 1000,
     "deskFee": 650,
+    "homePrice": 1000,
+    "deskPrice": 650,
     "communes": [
       "بني عباس المركز",
       "إقلي",
@@ -965,6 +1071,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "عين صالح",
     "homeFee": 1200,
     "deskFee": 750,
+    "homePrice": 1200,
+    "deskPrice": 750,
     "communes": [
       "عين صالح المركز",
       "إن غار",
@@ -976,6 +1084,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "عين قزام",
     "homeFee": 1300,
     "deskFee": 800,
+    "homePrice": 1300,
+    "deskPrice": 800,
     "communes": [
       "عين قزام المركز",
       "تين زواتين"
@@ -986,6 +1096,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "توقرت",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "توقرت المركز",
       "تماسين",
@@ -1004,6 +1116,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "جانت",
     "homeFee": 1300,
     "deskFee": 800,
+    "homePrice": 1300,
+    "deskPrice": 800,
     "communes": [
       "جانت المركز",
       "برج الحواس"
@@ -1014,6 +1128,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "المغير",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "المغير المركز",
       "جامعة",
@@ -1029,6 +1145,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "المنيعة",
     "homeFee": 850,
     "deskFee": 550,
+    "homePrice": 850,
+    "deskPrice": 550,
     "communes": [
       "المنيعة المركز",
       "حاسي الفحل",
@@ -1040,6 +1158,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "أفلو",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "أفلو",
       "قلتة سيدي سعد",
@@ -1060,6 +1180,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بريكة",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "بريكة",
       "بيطام",
@@ -1076,6 +1198,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "القنطرة",
     "homeFee": 750,
     "deskFee": 450,
+    "homePrice": 750,
+    "deskPrice": 450,
     "communes": [
       "القنطرة",
       "عين زعطوط",
@@ -1089,6 +1213,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بئر العاتر",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "بئر العاتر",
       "نقرين",
@@ -1101,6 +1227,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "العريشة",
     "homeFee": 750,
     "deskFee": 450,
+    "homePrice": 750,
+    "deskPrice": 450,
     "communes": [
       "العريشة",
       "القور",
@@ -1113,6 +1241,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "قصر الشلالة",
     "homeFee": 750,
     "deskFee": 450,
+    "homePrice": 750,
+    "deskPrice": 450,
     "communes": [
       "قصر الشلالة",
       "زمالة الأمير عبد القادر",
@@ -1127,6 +1257,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "عين وسارة",
     "homeFee": 750,
     "deskFee": 450,
+    "homePrice": 750,
+    "deskPrice": 450,
     "communes": [
       "عين وسارة",
       "بيرين",
@@ -1145,6 +1277,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "مسعد",
     "homeFee": 800,
     "deskFee": 500,
+    "homePrice": 800,
+    "deskPrice": 500,
     "communes": [
       "مسعد",
       "سد الرحال",
@@ -1161,6 +1295,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "قصر البخاري",
     "homeFee": 700,
     "deskFee": 450,
+    "homePrice": 700,
+    "deskPrice": 450,
     "communes": [
       "قصر البخاري",
       "أولاد امعرف",
@@ -1190,6 +1326,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "بوسعادة",
     "homeFee": 750,
     "deskFee": 450,
+    "homePrice": 750,
+    "deskPrice": 450,
     "communes": [
       "بوسعادة",
       "خبانة",
@@ -1221,6 +1359,8 @@ export const ALGERIA_WILAYAS_69: WilayaData[] = [
     "name": "الأبيض سيدي الشيخ",
     "homeFee": 850,
     "deskFee": 550,
+    "homePrice": 850,
+    "deskPrice": 550,
     "communes": [
       "الأبيض سيدي الشيخ",
       "عين العراك",
@@ -1252,7 +1392,6 @@ export function getShippingFee(wilayaCode: string, deliveryMethod: 'home' | 'des
   if (!w) return deliveryMethod === 'home' ? 600 : 400;
   return deliveryMethod === 'home' ? w.homeFee : w.deskFee;
 }
-
 
 export function findWilaya(codeOrName: string): WilayaData | undefined {
   if (!codeOrName) return undefined;
