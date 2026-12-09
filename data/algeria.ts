@@ -1252,3 +1252,13 @@ export function getShippingFee(wilayaCode: string, deliveryMethod: 'home' | 'des
   if (!w) return deliveryMethod === 'home' ? 600 : 400;
   return deliveryMethod === 'home' ? w.homeFee : w.deskFee;
 }
+
+
+export function findWilaya(codeOrName: string): WilayaData | undefined {
+  if (!codeOrName) return undefined;
+  const clean = codeOrName.trim();
+  const cleanCode = clean.padStart(2, '0');
+  return ALGERIA_WILAYAS_69.find(
+    (w) => w.code === cleanCode || w.code === clean || w.name === clean || w.name.includes(clean)
+  );
+}
