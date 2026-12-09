@@ -3,6 +3,10 @@ export interface WeightVariant {
   price: number;
 }
 
+export type ExtendedStoreProduct = StoreProduct & {
+  [key: string]: any;
+};
+
 export interface StoreProduct {
   id: string;
   name: string;
