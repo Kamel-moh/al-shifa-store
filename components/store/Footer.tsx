@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-export default function Footer() {
+export default function Footer({ isCartOpen = false }: { isCartOpen?: boolean }) {
   const [activePolicyModal, setActivePolicyModal] = useState<string | null>(null);
 
   return (
@@ -286,7 +286,8 @@ export default function Footer() {
       </div>
 
       {/* 4. زر الواتساب العائم (Floating WhatsApp Button) */}
-      <a
+      {!isCartOpen && (
+        <a
         href="https://wa.me/213658414949"
         target="_blank"
         rel="noreferrer"
@@ -300,6 +301,7 @@ export default function Footer() {
           طلب واستفسار 0658414949
         </span>
       </a>
+      )}
 
       {/* 5. النافذة المنبثقة للسياسات الرسمية (Policy Modal) */}
       {activePolicyModal && (

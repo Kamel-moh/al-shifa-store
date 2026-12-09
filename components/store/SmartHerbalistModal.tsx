@@ -10,8 +10,7 @@ const STOP_WORDS = new Set([
 ]);
 
 const FILLER_DISEASE_WORDS = new Set([
-  "مرض", "مرضه", "أمراض", "امراض", "جهاز", "أجهزة", "جهزة", "مشكلة", "مشاكل", "علاج", "دواء", "اعراض", "أعراض", "اصابة", "إصابة", "حالة", "برنامج", "مركب", "تخصص",
-  "البكر", "المعصور", "المغربي", "البلدي", "مطحون", "مطحونة", "طازج", "نقي", "صافي", "عضوي", "خام", "الصافية", "الفاخر", "الملكي", "الملكية", "شجرة", "الحياة", "لقطع", "التدخين", "الريحان", "الجبلي", "شاي", "مسحوق", "عشبة", "أوراق", "اوراق", "جذور", "لحاء", "ثمار", "بذور", "زهور", "زيت", "مرهم", "سفوف", "معجون", "مقطر", "شراب", "صابون", "خل", "زبدة", "قاعدة", "باك", "باقة", "للخارج", "فقط", "بديل", "الأسبرين", "الاسبرين", "خالي", "العسل", "زنجران"
+  "مرض", "مرضه", "أمراض", "امراض", "جهاز", "أجهزة", "جهزة", "مشكلة", "مشاكل", "علاج", "دواء", "اعراض", "أعراض", "اصابة", "إصابة", "حالة", "برنامج", "مركب", "تخصص"
 ]);
 
 const ORGAN_SYNONYM_MAP: Record<string, string[]> = {
@@ -120,75 +119,167 @@ const ORGAN_SYNONYM_MAP: Record<string, string[]> = {
   "الشعر": ["hair_loss", "alopecia", "hair_removal_whitening"],
   "صلع": ["hair_loss", "alopecia"],
   "ثعلبة": ["alopecia"],
-  "تبييض": ["hair_removal_whitening"],
-
-  // التغطية السريرية المكتملة لخامات الكتالوج الـ 162
+    // الأعشاب والخامات العشبية الشاملة للكتالوج الـ 162
   "دفلة": ["joint_pain", "skin_eczema", "psoriasis"],
   "الدفلة": ["joint_pain", "skin_eczema", "psoriasis"],
-  "دفله": ["joint_pain", "skin_eczema", "psoriasis"],
-  "الدفله": ["joint_pain", "skin_eczema", "psoriasis"],
-  "قطلب": ["kidney", "kidney_failure"],
-  "القطلب": ["kidney", "kidney_failure"],
-  "خلنج": ["kidney"],
-  "الخلنج": ["kidney"],
-  "صفصاف": ["joint_pain"],
-  "الصفصاف": ["joint_pain"],
-  "دردار": ["stomach_germ", "colon"],
-  "الدردار": ["stomach_germ", "colon"],
-  "حشيشة": ["asthma_respiratory", "sinusitis"],
-  "حشيشه": ["asthma_respiratory", "sinusitis"],
+  "قطلب": ["kidney", "urinary_incontinence"],
+  "القطلب": ["kidney", "urinary_incontinence"],
+  "صفصاف": ["joint_pain", "gout"],
+  "الصفصاف": ["joint_pain", "gout"],
+  "دردار": ["stomach_germ", "colon", "ibs_diarrhea"],
+  "الدردار": ["stomach_germ", "colon", "ibs_diarrhea"],
+  "خلنج": ["kidney", "urinary_incontinence"],
+  "الخلنج": ["kidney", "urinary_incontinence"],
+  "كاليبتوس": ["asthma_respiratory", "sinusitis"],
+  "الكاليبتوس": ["asthma_respiratory", "sinusitis"],
+  "كينا": ["asthma_respiratory", "sinusitis"],
+  "الكينا": ["asthma_respiratory", "sinusitis"],
+  "هندباء": ["fatty_liver", "kidney", "master_formula"],
+  "الهندباء": ["fatty_liver", "kidney", "master_formula"],
+  "شكوريا": ["fatty_liver", "kidney"],
+  "الشكوريا": ["fatty_liver", "kidney"],
+  "خلة": ["kidney", "vitiligo"],
+  "الخلة": ["kidney", "vitiligo"],
+  "زاز": ["hair_loss", "alopecia"],
+  "الزاز": ["hair_loss", "alopecia"],
+  "تين": ["diabetes", "asthma_respiratory"],
+  "التين": ["diabetes", "asthma_respiratory"],
+  "شاهترج": ["fatty_liver", "skin_eczema"],
+  "بقلة الملك": ["fatty_liver", "skin_eczema"],
+  "بلوط": ["ibs_diarrhea", "haemorrhoids"],
+  "البلوط": ["ibs_diarrhea", "haemorrhoids"],
+  "داد": ["skin_eczema", "hair_removal_whitening"],
+  "الداد": ["skin_eczema", "hair_removal_whitening"],
+  "سرو": ["varicose_veins", "haemorrhoids"],
+  "السرو": ["varicose_veins", "haemorrhoids"],
+  "حماض": ["cancer_tumors", "fatty_liver"],
+  "الحماض": ["cancer_tumors", "fatty_liver"],
+  "لسان الثور": ["insomnia_anxiety", "heart_valves"],
+  "حمحم": ["insomnia_anxiety", "heart_valves"],
+  "الحمحم": ["insomnia_anxiety", "heart_valves"],
+  "افسنتين": ["fatty_liver", "stomach_germ"],
+  "الأفسنتين": ["fatty_liver", "stomach_germ"],
+  "دمسيسة": ["fatty_liver", "stomach_germ"],
+  "الدمسيسة": ["fatty_liver", "stomach_germ"],
+  "شيبة": ["fatty_liver", "stomach_germ"],
+  "الشيبة": ["fatty_liver", "stomach_germ"],
+  "فوة": ["anemia", "kidney"],
+  "الفوّة": ["anemia", "kidney"],
+  "الفوة": ["anemia", "kidney"],
+  "بطم": ["stomach_germ", "joint_pain"],
+  "البطم": ["stomach_germ", "joint_pain"],
+  "ضرو": ["stomach_germ", "joint_pain", "colon"],
+  "الضرو": ["stomach_germ", "joint_pain", "colon"],
+  "اهليلج": ["colon", "memory_loss"],
+  "الإهليلج": ["colon", "memory_loss"],
+  "هليلج": ["colon", "memory_loss"],
+  "املج": ["hair_loss", "fatty_liver"],
+  "الأملج": ["hair_loss", "fatty_liver"],
+  "اشق": ["cancer_tumors", "joint_pain"],
+  "الأشق": ["cancer_tumors", "joint_pain"],
+  "مقل": ["haemorrhoids", "joint_pain"],
+  "المقل": ["haemorrhoids", "joint_pain"],
+  "عنزروت": ["stomach_germ", "eye_weakness"],
+  "العنزروت": ["stomach_germ", "eye_weakness"],
+  "عود الصليب": ["insomnia_anxiety", "stroke_brain"],
+  "فوانيا": ["insomnia_anxiety", "stroke_brain"],
+  "الفوانيا": ["insomnia_anxiety", "stroke_brain"],
+  "سعد": ["hair_removal_whitening", "memory_loss"],
+  "السعد": ["hair_removal_whitening", "memory_loss"],
+  "ذيل الحصان": ["hair_loss", "kidney"],
+  "ذنب الخيل": ["hair_loss", "kidney"],
+  "الماسة": ["kidney"],
+  "الألماسة": ["kidney"],
+  "رجل الحمام": ["kidney"],
+  "حرمل": ["joint_pain", "insomnia_anxiety"],
+  "الحرمل": ["joint_pain", "insomnia_anxiety"],
+  "قديسين": ["insomnia_anxiety"],
+  "القديسين": ["insomnia_anxiety"],
+  "هيوفارقيون": ["insomnia_anxiety"],
+  "بوصير": ["asthma_respiratory", "haemorrhoids"],
+  "البوصير": ["asthma_respiratory", "haemorrhoids"],
+  "اذريون": ["skin_eczema", "stomach_germ"],
+  "الأذريون": ["skin_eczema", "stomach_germ"],
+  "كاليندولا": ["skin_eczema", "stomach_germ"],
+  "دم الاخوين": ["haemorrhoids", "stomach_germ"],
+  "دم الأخوين": ["haemorrhoids", "stomach_germ"],
+  "ورس": ["skin_eczema", "vitiligo"],
+  "الورس": ["skin_eczema", "vitiligo"],
+  "اخيليا": ["infertility_women", "stomach_germ"],
+  "الأخيليا": ["infertility_women", "stomach_germ"],
+  "ام الالف": ["infertility_women", "stomach_germ"],
+  "افتيمون": ["insomnia_anxiety", "cancer_tumors"],
+  "الأفتيمون": ["insomnia_anxiety", "cancer_tumors"],
+  "نعناع": ["colon", "migraine"],
+  "النعناع": ["colon", "migraine"],
+  "عرق سوس": ["skin_eczema", "psoriasis", "stomach_germ"],
+  "عرق السوس": ["skin_eczema", "psoriasis", "stomach_germ"],
+  "ارغان": ["hair_loss", "skin_eczema"],
+  "الأرغان": ["hair_loss", "skin_eczema"],
+  "أرغان": ["hair_loss", "skin_eczema"],
+  "حبة سوداء": ["asthma_respiratory", "children_immunity"],
+  "الحبة السوداء": ["asthma_respiratory", "children_immunity"],
+  "سانوج": ["asthma_respiratory", "children_immunity"],
+  "كولاجين": ["skin_eczema", "joint_pain"],
+  "الكولاجين": ["skin_eczema", "joint_pain"],
+  "غولة": ["joint_pain", "stroke_brain"],
+  "الغولة": ["joint_pain", "stroke_brain"],
+  "ورد": ["insomnia_anxiety", "skin_eczema"],
+  "الورد": ["insomnia_anxiety", "skin_eczema"],
+  "زعفران": ["insomnia_anxiety", "skin_eczema"],
+  "الزعفران": ["insomnia_anxiety", "skin_eczema"],
+  "اكليل الجبل": ["hair_loss", "memory_loss"],
+  "إكليل الجبل": ["hair_loss", "memory_loss"],
+  "روزماري": ["hair_loss", "memory_loss"],
+  "لبان": ["asthma_respiratory", "stomach_germ", "skin_eczema", "memory_loss"],
+  "اللبان": ["asthma_respiratory", "stomach_germ", "skin_eczema", "memory_loss"],
+  "صمغ": ["stomach_germ", "asthma_respiratory", "kidney"],
+  "الصمغ": ["stomach_germ", "asthma_respiratory", "kidney"],
+  "خل": ["fatty_liver", "diabetes"],
+  "الخل": ["fatty_liver", "diabetes"],
+  "سكنجبين": ["master_formula", "fatty_liver", "asthma_respiratory"],
+  "عنصل": ["master_formula", "asthma_respiratory"],
+  "تلبينة": ["colon", "insomnia_anxiety"],
+  "التلبينة": ["colon", "insomnia_anxiety"],
+  "شعير": ["colon", "insomnia_anxiety"],
+  "اثمد": ["eye_weakness"],
+  "الأثمد": ["eye_weakness"],
+  "كحل": ["eye_weakness"],
+  "موميان": ["joint_pain", "infertility_men"],
+  "الموميان": ["joint_pain", "infertility_men"],
+  "شيلاجيت": ["joint_pain", "infertility_men"],
+  "جلسرين": ["skin_eczema"],
+  "شيا": ["skin_eczema"],
+  "كاكاو": ["skin_eczema"],
+  "خاوة": ["skin_eczema"],
+  "شمع": ["skin_eczema"],
   "سعال": ["asthma_respiratory", "sinusitis"],
   "السعال": ["asthma_respiratory", "sinusitis"],
-  "تدخين": ["asthma_respiratory", "sinusitis"],
-  "التدخين": ["asthma_respiratory", "sinusitis"],
-  "لبان": ["stomach_germ", "asthma_respiratory", "kidney", "memory_loss"],
-  "اللبان": ["stomach_germ", "asthma_respiratory", "kidney", "memory_loss"],
-  "صمغ": ["stomach_germ", "asthma_respiratory", "kidney", "memory_loss"],
-  "الصمغ": ["stomach_germ", "asthma_respiratory", "kidney", "memory_loss"],
-  "ارغان": ["hair_loss", "skin_eczema", "vitiligo"],
-  "الارغان": ["hair_loss", "skin_eczema", "vitiligo"],
-  "أرغان": ["hair_loss", "skin_eczema", "vitiligo"],
-  "الأرغان": ["hair_loss", "skin_eczema", "vitiligo"],
-  "مورينغا": ["children_immunity", "chronic_fatigue", "master_formula"],
-  "المورينغا": ["children_immunity", "chronic_fatigue", "master_formula"],
-  "مورينجا": ["children_immunity", "chronic_fatigue", "master_formula"],
-  "ضمور": ["joint_pain", "chronic_fatigue", "stroke_brain", "master_formula"],
-  "الضمور": ["joint_pain", "chronic_fatigue", "stroke_brain", "master_formula"],
+  "تدخين": ["asthma_respiratory"],
+  "التدخين": ["asthma_respiratory"],
+  "اس": ["colon", "hair_loss", "skin_eczema"],
+  "الاس": ["colon", "hair_loss", "skin_eczema"],
+  "ريحان": ["colon", "hair_loss", "skin_eczema"],
+  "الريحان": ["colon", "hair_loss", "skin_eczema"],
+  "مشاط": ["hair_loss", "alopecia"],
+  "المشاط": ["hair_loss", "alopecia"],
+  "مورينغا": ["chronic_fatigue", "children_immunity"],
+  "المورينغا": ["chronic_fatigue", "children_immunity"],
+  "مستكة": ["stomach_germ", "colon"],
+  "المستكة": ["stomach_germ", "colon"],
+  "ماتشا": ["chronic_fatigue", "fatty_liver"],
+  "الماتشا": ["chronic_fatigue", "fatty_liver"],
+  "نيلة": ["skin_eczema", "vitiligo", "hair_removal_whitening"],
+  "النيلة": ["skin_eczema", "vitiligo", "hair_removal_whitening"],
+  "رمان": ["stomach_germ", "colon", "haemorrhoids"],
+  "الرمان": ["stomach_germ", "colon", "haemorrhoids"],
+  "قشور": ["stomach_germ", "colon", "haemorrhoids"],
+  "ضمور": ["chronic_fatigue", "joint_pain", "stroke_brain", "master_formula"],
+  "الضمور": ["chronic_fatigue", "joint_pain", "stroke_brain", "master_formula"],
   "عضلي": ["joint_pain", "chronic_fatigue", "stroke_brain"],
   "العضلي": ["joint_pain", "chronic_fatigue", "stroke_brain"],
   "وهن": ["joint_pain", "chronic_fatigue", "master_formula"],
-  "الوهن": ["joint_pain", "chronic_fatigue", "master_formula"],
-  "اس": ["colon", "hair_loss", "skin_eczema", "haemorrhoids"],
-  "الاس": ["colon", "hair_loss", "skin_eczema", "haemorrhoids"],
-  "آس": ["colon", "hair_loss", "skin_eczema", "haemorrhoids"],
-  "الآس": ["colon", "hair_loss", "skin_eczema", "haemorrhoids"],
-  "ريحان": ["colon", "hair_loss", "skin_eczema"],
-  "الريحان": ["colon", "hair_loss", "skin_eczema"],
-  "رمان": ["stomach_germ", "colon", "haemorrhoids", "ibs_diarrhea"],
-  "الرمان": ["stomach_germ", "colon", "haemorrhoids", "ibs_diarrhea"],
-  "ضرو": ["joint_pain", "stomach_germ", "colon", "skin_eczema"],
-  "الضرو": ["joint_pain", "stomach_germ", "colon", "skin_eczema"],
-  "عفص": ["haemorrhoids", "joint_pain", "skin_eczema"],
-  "العفص": ["haemorrhoids", "joint_pain", "skin_eczema"],
-  "مستكة": ["stomach_germ", "colon", "children_immunity"],
-  "المستكة": ["stomach_germ", "colon", "children_immunity"],
-  "عكبر": ["stomach_germ", "colon", "children_immunity"],
-  "العكبر": ["stomach_germ", "colon", "children_immunity"],
-  "عقبر": ["stomach_germ", "colon", "children_immunity"],
-  "قسط": ["thyroid_hypo", "thyroid_hyper", "infertility_women", "asthma_respiratory"],
-  "القسط": ["thyroid_hypo", "thyroid_hyper", "infertility_women", "asthma_respiratory"],
-  "سنا": ["colon", "stomach_germ"],
-  "السنا": ["colon", "stomach_germ"],
-  "شيلاجيت": ["chronic_fatigue", "joint_pain", "infertility_men"],
-  "موميان": ["chronic_fatigue", "joint_pain", "infertility_men"],
-  "اثمد": ["eye_weakness"],
-  "الأثمد": ["eye_weakness"],
-  "سدر": ["hair_loss", "alopecia", "skin_eczema"],
-  "السدر": ["hair_loss", "alopecia", "skin_eczema"],
-  "نيلة": ["skin_eczema", "vitiligo", "hair_removal_whitening"],
-  "النيلة": ["skin_eczema", "vitiligo", "hair_removal_whitening"],
-  "تلبينة": ["stomach_germ", "colon", "insomnia_anxiety"],
-  "التلبينة": ["stomach_germ", "colon", "insomnia_anxiety"]
+  "الوهن": ["joint_pain", "chronic_fatigue", "master_formula"]
 };
 
 const GENERIC_MODIFIERS = new Set([
@@ -198,17 +289,19 @@ const GENERIC_MODIFIERS = new Set([
 export function normalizeAr(str: string): string {
   if (!str) return "";
   let s = str.toLowerCase();
+  s = s.replace(/[\(\)\[\]\{\}\-\+\/\,\.\:\;\!\؟\?\"\'\`\_]/g, " ");
   s = s.replace(/[ً-ْ]/g, "");
   s = s.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
   s = s.replace(/لنفاوي/g, "لمفاوي");
-  s = s.replace(/[()\[\]{}//\\+\-\*\"'`«»]/g, " ");
+  s = s.replace(/\b(البكر|المعصور|المغربي|البلدي|مطحون|مطحونة|عضوي|خام|نقي|صافي|طازج|ملكي|الملكي|فاخر|الفاخر|للخارج|فقط|بديل|الاسبرين|الاصلية|الاصيل|الجبلية|الجبلي|الاصلي|لقطع)\b/g, " ");
   const words = s.split(/\s+/).filter(Boolean);
-  const cleaned = words.map((w) => {
+  const cleaned = [];
+  for (const w of words) {
     if (w.startsWith("ال") && w.length > 3) {
-      return w.slice(2);
+      cleaned.push(w.slice(2));
     }
-    return w;
-  });
+    cleaned.push(w);
+  }
   return cleaned.join(" ");
 }
 
@@ -308,40 +401,64 @@ export interface ConsultationPreset {
   clinicalNotes?: string;
   pulseAndTongueDiagnosis?: string;
 }
-export interface HerbDetail {
-  name: string;
-  benefit: string;
-}
 
-export interface ConsultationPreset {
-  id: string;
-  title: string;
-  icon: string;
-  symptom: string;
-  recommendedProductName: string;
-  recommendedProductPrice: number;
-  consultationFee: number;
-  protocolType: "full_protocol" | "single_formula";
-  keywords: string[];
-  temperament: string;
-  dosage: string;
-  safety: string;
-  explanation: string;
-  recipeDetails?: string;
-  preparationMethod?: string;
-  protocolStages?: string[];
-  externalTreatments?: {
-    washSolution?: string;
-    ointment?: string;
-  };
-  clinicalManual?: string; // 👈 هذا هو السطر المطلوب لحل المشكلة
-  dietaryAllowed?: string[];
-  dietaryForbidden?: string[];
-  herbalItems?: HerbDetail[];
-  clinicalNotes?: string;
-  pulseAndTongueDiagnosis?: string;
-}
 export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
+{
+  "id": "skin_peeling_whitening_mask",
+  "title": "قناع سكر النبات وقشور الفواكه للتقشير والتفتيح والترطيب",
+  "icon": "✨",
+  "symptom": "الكلف، تصبغات الوجه، اسوداد البشرة، الخلايا الميتة، وجفاف الجلد",
+  "recommendedProductName": "قناع سكر النبات وقشور الفواكه للتقشير والتفتيح",
+  "recommendedProductPrice": 2200,
+  "consultationFee": 0,
+  "protocolType": "full_protocol",
+  "keywords": ["قناع", "مقشر", "تفتيح", "تبييض", "بشرة", "كلف", "تصبغات", "سكر نبات", "ليمون", "تفاح", "فجل", "بابونج", "ماسك"],
+  "temperament": "معتدل مرطب ومجفف للتصبغات ومجدد للبشرة",
+  "dosage": "عجن كمية بماء مغلي دافئ، تدليك لطيف 3 دقائق، ترك الماسك 30 دقيقة على الوجه، ثم الغسل بالماء (3 مرات أسبوعياً).",
+  "safety": "طبيعي 100% بدون أي أعراض جانبية. يصلح لجميع أنواع البشرة (حليب كامل الدسم للعادية / قليل الدسم للدهنية).",
+  "explanation": "تركيبة تجميلية سريرية تجمع 100غ سكر نبات أصفر، 10غ قشر تفاح مجفف، 10غ قشر ليمون مجفف، 10غ نشاء، 10غ بذور فجل أحمر، 5غ بابونج، و5غ بودرة حليب.",
+  "recipeDetails": "100غ سكر نبات أصفر مطحون + 10غ قشر تفاح مجفف + 10غ قشر ليمون مجفف + 10غ نشاء + 10غ بذور الفجل الأحمر + 5غ بابونج + 5غ بودرة حليب.",
+  "preparationMethod": "طحن وغربلة المكونات ناعما، العجن بماء مغلي دافئ، التدليك 3 دقائق، والترك 30 دقيقة على الوجه قبل الغسل.",
+  "protocolStages": [
+    "الأسبوع 1 و2: تقشير الخلايا الميتة وتفتيح التصبغات السطحية وتغذية البشرة.",
+    "الأسبوع 3: نتائج مذهلة في توحيد لون البشرة وزوال الكلف والتصبغات العميقة."
+  ],
+  "externalTreatments": {
+    "washSolution": "غسل الوجه بماء دافئ وصابون العكر الفاسي أو صابون اللبان.",
+    "ointment": "دهن خفيف بزيت اللوز الحلو الطبيعي أو كريم مرطب بعد غسل الماسك."
+  },
+  "clinicalManual": "دليل العطار السريري المعتمد للأستاذ بلال حمادي 2026: قناع سريري للتقشير والتفتيح والتغذية دون أعراض جانبية.",
+  "dietaryAllowed": ["الماء الكافي", "الفواكه الطازجة الغنية بفيتامين C", "العصائر المنقية"],
+  "dietaryForbidden": ["التعرض للشمس المباشرة بدون واقي", "المستحضرات الكيميائية القاسية"]
+},
+{
+  "id": "jamia_lemon_propolis_tonsils",
+  "title": "التركيبة الجامعة بالليمون واللبان والعكبر لعلاج اللوزتين والالتهابات والمناعة",
+  "icon": "🍯",
+  "symptom": "التهاب اللوزتين المزمن لدى الأطفال والكبار، تكرار الصديد، فطريات الفم والأمعاء (الهربس)، تكيس المبايض، واضطراب هرمون الحليب (البرولاكتين)",
+  "recommendedProductName": "شراب ومعجون التركيبة الجامعة بالليمون واللبان والعكبر الشافي",
+  "recommendedProductPrice": 3500,
+  "consultationFee": 0,
+  "protocolType": "full_protocol",
+  "keywords": ["جامعة", "ليمون", "لبان", "عكبر", "لوزتين", "التهاب", "صديد", "هربس", "فطريات", "برولاكتين", "مبايض", "ذاكرة", "مناعة"],
+  "temperament": "حار يابس قاطع للبلغم الرئوي والدماغي، ترياقي قاتل للفطريات ومذيب لسدد الحوض والمبايض",
+  "dosage": "دون السنة: 3 نقاط مرتين يوميا | فوق السنة: 5 نقاط 3 مرات يوميا | من 5 سنوات: ملعقة وسط 3 مرات يوميا | الكبار: ملعقة طعام 4 مرات يوميا قبل الطعام بنصف ساعة.",
+  "safety": "آمن تماما لجميع الأعمار للأطفال والكبار. لمرضى السكري يحضر المزيج بدون سكر النبات وبمربى خالي من السكر.",
+  "explanation": "التركيبة الجامعة السريرية المعتمدة للأستاذ بلال حمادي، تجمع بين عصير الليمون الحامض، اللبان الذكر الحوجري، صمغ العكبر الجبلي، مربى التوت، وعسل السدر البلدي لتجفيف رطوبات اللوزتين والمبايض ورفع المناعة.",
+  "recipeDetails": "500غ عصير ليمون حامض + 30غ لبان ذكر مطحون + 100غ عكبر مطحون + 200غ مربى توت/فراولة + 200غ عسل سدر + 2 ملعقة سكر نبات أصفر مطحون (اختياري للأطفال).",
+  "preparationMethod": "1. نقع اللبان الذكر المطحون في عصير الليمون لليوم التالي أو تذويبه على نار هادئة 2. خلط العكبر والمربى والعسل وسكر النبات جيدا 3. التعبئة في قطارات 30مل للأطفال وعبوات 100مل للكبار.",
+  "protocolStages": [
+    "المرحلة 1 (الأسبوع 1): الشروع بالجرعة المحددة حسب العمر لتجفيف رطوبات اللوزتين وقطع صديد الحلق.",
+    "المرحلة 2 (الأسبوع 2 و3): تصفية فطريات الفم والأمعاء وموازنة هرمون الحليب وتكيس المبايض وتدعيم المناعة والذاكرة."
+  ],
+  "externalTreatments": {
+    "washSolution": "مضمضة وغرغرة دافئة بماء البابونج أو مغلي قشور الرمان قبل تناول الجرعة.",
+    "ointment": "ماسك تجميلي خارجي على الوجه لتفتيح التصبغات وتصفيته."
+  },
+  "clinicalManual": "دليل العطار السريري المعتمد للأستاذ بلال حمادي 2026: مركب ترياقي شامل لعلاج التهاب اللوزتين المزمن بدون جراحة وتطهير الفطريات وضبط الهرمونات.",
+  "dietaryAllowed": ["العصائر الطبيعية المنقية", "المشروبات الدافئة بالبابونج والزعتر", "الأغذية الخفيفة سهلة البلع"],
+  "dietaryForbidden": ["المشروبات الغازية والباردة جدا", "المقليات والزيوت المهدرجة", "السكريات الاصطناعية"]
+},
 {
   "id": "hair_removal_whitening",
   "title": "مركب النشادر وزيت السعد لإزالة الشعر وتبييض البشرة",
@@ -380,7 +497,7 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "washSolution": "غسل المنطقة بماء دافئ وصابون الأكار الفاسي أو العطاري قبل الدهن.",
     "ointment": "دهن خفيف جداً بمركب النشادر وزيت السعد والترمس لمدة 5 أيام متتالية بعد النزع."
   },
-  "clinicalNotes": "دليل العطار السريري المعتمد للأستاذ بلال حمادي 2026: مركب تجميلي وعلاجي رمضاني بامتياز لحرق بصيلات الشعر وتفتيح البشرة وآمن للحوامل والمرضعات.",
+  "clinicalManual": "دليل العطار السريري المعتمد للأستاذ بلال حمادي 2026: مركب تجميلي وعلاجي رمضاني بامتياز لحرق بصيلات الشعر وتفتيح البشرة وآمن للحوامل والمرضعات.",
   "dietaryAllowed": [
     "العصائر الطبيعية المنقية",
     "الخضار الطازجة",
@@ -404,9 +521,10 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
       "benefit": "تفتيح التصبغات، اختراق المسام، وحرق الجذر الفعال"
     }
   ],
+  "clinicalNotes": "يُفضل رج القارورة جيداً قبل كل استعمال والتأكد من دهن الجلد فور عملية النزع التقليدية.",
   "pulseAndTongueDiagnosis": "مناسب لجميع الطبائع والأخلاط، خفيف وموضعي الاستعمال."
 },
-{
+  {
     "id": "cancer_tumors",
     "title": "الأورام والسرطانات والتكيسات الصلبة",
     "icon": "🎗️",
@@ -2867,44 +2985,15 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
   const [addedToCart, setAddedToCart] = useState<boolean>(false);
 
   useEffect(() => {
-    if (isOpen) {
-      if (initialQuery && initialQuery.trim()) {
-        const normQ = initialQuery.trim();
-        setSearchQuery(normQ);
-        setSelectedCategory("all");
-        setActiveStep(1);
-        setAddedToCart(false);
-
-        const scored = MASTER_DISEASE_PRESETS.map((p) => ({
-          preset: p,
-          score: calculatePresetScore(p, normQ),
-        })).filter((item) => item.score > 0);
-
-        scored.sort((a, b) => b.score - a.score);
-
-        if (scored.length > 0) {
-          setSelectedPresetId(scored[0].preset.id);
-          setHasExplicitSelection(true);
-        } else {
-          setSelectedPresetId("");
-          setHasExplicitSelection(false);
-        }
-      } else {
-        setSearchQuery("");
-        setSelectedCategory("all");
-        setSelectedPresetId("");
-        setHasExplicitSelection(false);
-        setActiveStep(1);
-        setAddedToCart(false);
-      }
+    if (initialQuery && initialQuery.trim()) {
+      setSearchQuery(initialQuery);
     }
-  }, [isOpen, initialQuery]);
+  }, [initialQuery]);
 
   useEffect(() => {
     const q = searchQuery.trim();
     if (!q) {
-      setSelectedPresetId("");
-      setHasExplicitSelection(false);
+      setHasExplicitSelection(true);
       return;
     }
 
@@ -2919,8 +3008,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       setSelectedPresetId(scored[0].preset.id);
       setHasExplicitSelection(true);
     } else {
-      setSelectedPresetId("");
-      setHasExplicitSelection(false);
+      setHasExplicitSelection(true);
     }
   }, [searchQuery]);
 
@@ -2994,6 +3082,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       `📋 التخصص والعلاج: ${exactDisplayTitle}\n` +
       `👤 فئة المريض: ${genderStr} | السن: ${patientAge || "غير محدد"} سنة | الوزن: ${patientWeight || "غير محدد"} كغ\n` +
       `💩 حركة القولون: ${bowelStr}\n` +
+      `📜 رابط كراسة الشفاء الرقمية (PDF): https://al-shifa-al-akhdar.dz/guides/${activePreset.id}.pdf\n` +
       `💰 السعر الإجمالي للباقة: ${finalTotalPrice} د.ج\n` +
       `يرجى التأكيد والتجهيز طازجاً.`;
 

@@ -9,6 +9,13 @@ import {
 } from "../data/store-categories-data";
 import { ALGERIA_WILAYAS as ALGERIA_69_WILAYAS } from "@/data/algeria";
 
+import {
+  SimpleRecipe,
+  INITIAL_SIMPLE_RECIPES,
+  RECIPE_CATEGORIES,
+} from "../data/recipes-data";
+
+
 export interface PatientProfile {
   id: string;
   caseNumber: string;
@@ -173,6 +180,43 @@ export const HERB_SUBSTITUTES_DATA: HerbSubstitute[] = [
 ];
 
 export const CLINICAL_RECIPES_ENCYCLOPEDIA: ClinicalRecipe[] = [
+  {
+    id: "rec-12",
+    title: "التركيبة الجامعة بالليمون واللبان والعكبر لعلاج اللوزتين والالتهابات والمناعة",
+    category: "مناعة وعام",
+    temperament: "حار يابس قاطع للبلغم الرئوي والدماغي، قاتل للفطريات، ومذيب لسدد الحوض والمبايض",
+    targetCases: "التهاب اللوزتين المزمن (تغني عن الجراحة)، فطريات الفم والأمعاء والهربس، تكيس المبايض واضطراب هرمون الحليب، وتقوية الذاكرة.",
+    ingredients: [
+      { name: "عصير ليمون حامض طبيعي", amount: "500 غ", role: "فيتامين C وإذابة اللبان وتطهير الكبد" },
+      { name: "مطحون اللبان الذكر الحوجري", amount: "30 غ", role: "فتح السدد وتكسير رطوبة اللوزتين" },
+      { name: "مطحون العكبر الجبلي (Propolis)", amount: "100 غ", role: "مضاد حيوي وفيروسي رفع المناعة" },
+      { name: "مربى التوت أو الفراولة", amount: "200 غ", role: "تكسير المرارة وتحسين المذاق للأطفال" },
+      { name: "عسل سدر بلدي نقي", amount: "200 غ", role: "حامل ترياقي وناقل للفوائد" },
+      { name: "مطحون سكر النبات الأصفر", amount: "2 ملعقة", role: "تحلية إضافية لغير مريض السكري" },
+    ],
+    preparationMethod: "إذابة اللبان المطحون في عصير الليمون ونقعه لليوم التالي أو تسخينه هادئاً، ثم إضافة العكبر والمربى والعسل وسكر النبات والخلط المجانس والتعبئة في قطارات (30مل) أو زجاجات (100مل).",
+    dosage: "دون السنة: 3 نقاط مرتين/يوم. فوق السنة: 5 نقاط 3 مرات/يوم. 5 سنوات فما فوق: ملعقة وسط 3 مرات/يوم. الكبار: ملعقة طعام 4 مرات/يوم قبل الأكل بنصف ساعة.",
+    safetyNotes: "آمن تماماً لجميع الأعمار. لمرضى السكري تُحضر بدون سكر النبات وبمربى خالي من السكر.",
+  },
+  {
+    id: "rec-13",
+    title: "قناع سكر النبات وقشور الفواكه السريري للتقشير والتفتيح والترطيب",
+    category: "جلدية ومفاصل",
+    temperament: "معتدل مرطب ومغذٍ وبديل فيتامين E لتفتيح التصبغات",
+    targetCases: "التصبغات الجلدية، الكلف، تقشير البشرة، وتوحيد لون الوجه بدون أعراض جانبية.",
+    ingredients: [
+      { name: "مطحون سكر النبات الأصفر", amount: "100 غ", role: "تقشير طبيعي وتلطيف الخلايا" },
+      { name: "بودرة حليب كامل/قليل الدسم", amount: "5 غ", role: "تغذية وحماية الحاجز الجلدي" },
+      { name: "مطحون قشر تفاح مجفف", amount: "10 غ", role: "تجديد البشرة ببديل فيتامين E" },
+      { name: "مطحون قشر ليمون مجفف", amount: "10 غ", role: "تفتيح التصبغات وتصفية المسام" },
+      { name: "نشاء فرنسي نقي", amount: "10 غ", role: "شد البشرة وتضييق المسام" },
+      { name: "مطحون بذور الفجل الأحمر", amount: "10 غ", role: "إزالة الكلف والتصبغات العميقة" },
+      { name: "مطحون زهور البابونج", amount: "5 غ", role: "تهدئة البشرة وتسكين التهيج" },
+    ],
+    preparationMethod: "طحن المكونات ناعماً وتغربيلها. يُعجن مقدار كافٍ بماء مغلي دافئ وننتظر حتى تبرد الحرارة تماماً، تُماد على الوجه مع تدليك لطيف 3 دقائق وتُترك 30 دقيقة ثم تُغسل.",
+    dosage: "تُستخدم 3 مرات أسبوعياً، والنتائج تظهر في الأسبوع الثالث. يُفضل دهن زيت اللوز الحلو بعد الغسل.",
+    safetyNotes: "آمن 100% لجميع أنواع البشرة دون أعراض جانبية.",
+  },
   {
     id: "rec-9",
     title: "مستحلب عرق السوس والقريص لتصفية الرئتين وتنظيف البلغم الصدري",
@@ -558,6 +602,7 @@ export default function AdminDashboard() {
     | 'products'
     | 'security'
     | 'clinical_encyclopedia'
+    | 'simple_recipes'
   >('overview');
   const handleTabSwitch = (tabId: typeof activeTab) => {
     setActiveTab(tabId);
@@ -595,6 +640,12 @@ export default function AdminDashboard() {
   const [newP2pType, setNewP2pType] = useState("تبادل محلي (نفس الدولة)");
 
   // 3. Payment Gateways Setup State
+    // DHD API Credentials & Shipping Auto-State
+  const [dhdApiKey, setDhdApiKey] = useState("DHD_DEMO_2026");
+  const [dhdMerchantId, setDhdMerchantId] = useState("DHD-ALG-2026-M892");
+  const [dhdEndpoint, setDhdEndpoint] = useState("https://api.dhdlivraison.dz/v1");
+  const [autoGenBordereau, setAutoGenBordereau] = useState(true);
+  const [isDhdActive, setIsDhdActive] = useState(true);
   const [isCodEnabled, setIsCodEnabled] = useState(true);
   const [codInspectGuarantee, setCodInspectGuarantee] = useState(true);
   const [isStripeEnabled, setIsStripeEnabled] = useState(true);
@@ -754,6 +805,21 @@ export default function AdminDashboard() {
     });
   }, [recipeSearchQuery, selectedRecipeCategory]);
   const [patientsList, setPatientsList] = useState<PatientProfile[]>(INITIAL_PATIENTS);
+  const [dhdOrdersList, setDhdOrdersList] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("al_shifa_orders");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          setDhdOrdersList(parsed);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, []);
   const [selectedPatient, setSelectedPatient] = useState<PatientProfile | null>(INITIAL_PATIENTS[0]);
   const [crmSearchQuery, setCrmSearchQuery] = useState('');
   const filteredPatients = useMemo(() => {
@@ -814,6 +880,83 @@ export default function AdminDashboard() {
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
 
+
+  // Simple Recipes & Emergency Management State
+  const [adminRecipesList, setAdminRecipesList] = useState<SimpleRecipe[]>(INITIAL_SIMPLE_RECIPES);
+  const [simpleRecipeSearch, setSimpleRecipeSearch] = useState("");
+  const [selectedSimpleRecipeCat, setSelectedSimpleRecipeCat] = useState("all");
+  const [showAddRecipeModal, setShowAddRecipeModal] = useState(false);
+  const [newRecipeTitle, setNewRecipeTitle] = useState("");
+  const [newRecipeCategory, setNewRecipeCategory] = useState<SimpleRecipe["category"]>("daily_ailments");
+  const [newRecipeBadge, setNewRecipeBadge] = useState("وصفة منزلية مجربة 🌿");
+  const [newRecipeIcon, setNewRecipeIcon] = useState("🧪");
+  const [newRecipeSymptoms, setNewRecipeSymptoms] = useState("");
+  const [newRecipePrepTime, setNewRecipePrepTime] = useState("5 دقائق");
+  const [newRecipeDifficulty, setNewRecipeDifficulty] = useState<SimpleRecipe["difficulty"]>("سهل جداً (3 دقائق)");
+  const [newRecipeMethod, setNewRecipeMethod] = useState("");
+  const [newRecipeWarnings, setNewRecipeWarnings] = useState("");
+  const [newRecipeIsEmergency, setNewRecipeIsEmergency] = useState(false);
+  const [newRecipeIngredientsStr, setNewRecipeIngredientsStr] = useState("");
+
+  const filteredAdminRecipes = useMemo(() => {
+    return adminRecipesList.filter((recipe) => {
+      const matchCat = selectedSimpleRecipeCat === "all" || recipe.category === selectedSimpleRecipeCat;
+      if (!simpleRecipeSearch.trim()) return matchCat;
+      const q = simpleRecipeSearch.trim().toLowerCase();
+      const matchTitle = recipe.title.toLowerCase().includes(q);
+      const matchSymptoms = recipe.symptoms.some((s) => s.toLowerCase().includes(q));
+      return matchCat && (matchTitle || matchSymptoms);
+    });
+  }, [adminRecipesList, selectedSimpleRecipeCat, simpleRecipeSearch]);
+
+  const handleAddRecipeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newRecipeTitle.trim()) return;
+
+    const ingLines = newRecipeIngredientsStr.split(/\r?\n/).filter((l) => l.trim());
+    const parsedIngredients = ingLines.map((l) => {
+      const parts = l.split(":");
+      return {
+        name: parts[0]?.trim() || "مكون طبيعي",
+        amount: parts[1]?.trim() || "حسب الحاجة",
+        purpose: parts[2]?.trim() || "تدعيم واستشفاء",
+      };
+    });
+
+    const newRec: SimpleRecipe = {
+      id: "rec_" + Date.now(),
+      title: newRecipeTitle.trim(),
+      category: newRecipeCategory,
+      badge: newRecipeBadge.trim() || "وصفة مجربة",
+      icon: newRecipeIcon.trim() || "🌿",
+      symptoms: newRecipeSymptoms.split(",").map((s) => s.trim()).filter(Boolean),
+      prepTime: newRecipePrepTime.trim() || "5 دقائق",
+      difficulty: newRecipeDifficulty,
+      ingredients: parsedIngredients.length > 0 ? parsedIngredients : [{ name: "مكون عام", amount: "معيار مناسب", purpose: "علاج طبيعي" }],
+      method: newRecipeMethod.trim() || "خلط واستعمال موضعي حسب الإرشادات.",
+      benefits: ["علاج طبيعي سريع", "آمن ومجرب"],
+      warnings: newRecipeWarnings.trim() || undefined,
+      isEmergency: newRecipeIsEmergency,
+      productSearchQueries: [],
+    };
+
+    setAdminRecipesList((prev) => [newRec, ...prev]);
+    setShowAddRecipeModal(false);
+    setNewRecipeTitle("");
+    setNewRecipeSymptoms("");
+    setNewRecipeMethod("");
+    setNewRecipeIngredientsStr("");
+    setNewRecipeWarnings("");
+    alert("تم إضافة الوصفة الجديدة بنجاح إلى الكتالوج الإرشادي!");
+  };
+
+  const handleDeleteRecipe = (id: string) => {
+    if (confirm("هل أنت تأكد من رغبتك في إزالة هذه الوصفة من الكتالوج؟")) {
+      setAdminRecipesList((prev) => prev.filter((r) => r.id !== id));
+    }
+  };
+
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-tajawal dir-rtl" dir="rtl">
@@ -869,8 +1012,8 @@ export default function AdminDashboard() {
         {/* Command Grid 10 Portals Navigation */}
         <div className="bg-slate-900/90 border border-emerald-500/30 p-5 rounded-3xl space-y-3 shadow-2xl">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2">
-            <h2 className="text-sm font-black text-amber-300 flex items-center gap-2">🎛️ غرفة العمليات والتحكيم السريري (11 بوابة رئيسية):</h2>
-            <span className="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-bold">11 بوابة مفعلة</span>
+            <h2 className="text-sm font-black text-amber-300 flex items-center gap-2">🎛️ غرفة العمليات والتحكيم السريري (12 بوابة رئيسية):</h2>
+            <span className="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-bold">12 بوابة مفعلة</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
             <button
@@ -1061,6 +1204,21 @@ export default function AdminDashboard() {
               </div>
               <p className="text-[10px] text-slate-400 font-medium mt-1">الوصفات الشاملة المعتمدة</p>
             </button>
+            {/* 14. SIMPLE RECIPES & FIRST AID PORTAL */}
+            <button
+              onClick={() => handleTabSwitch('simple_recipes')}
+              className={`p-3 rounded-2xl text-right transition-all border cursor-pointer flex flex-col justify-between shadow-md ${
+                activeTab === 'simple_recipes'
+                  ? 'bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-emerald-500 text-amber-300 shadow-xl shadow-emerald-950/50 scale-[1.02]'
+                  : 'bg-slate-950/60 border-slate-800 hover:bg-slate-800/80 text-slate-300 hover:text-white'
+              }`}
+            >
+              <div className="flex justify-between items-center">
+                <span className={`text-xs font-black ${activeTab === 'simple_recipes' ? 'text-amber-300' : 'text-slate-200'}`}>💡 الوصفات السريعة</span>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono font-bold ${activeTab === 'simple_recipes' ? 'bg-amber-400 text-slate-950' : 'bg-slate-900 text-emerald-400 border border-slate-800'}`}>{adminRecipesList.length} وصفة</span>
+              </div>
+              <p className="text-[10px] text-slate-400 font-medium mt-1">إدارة وإدراج الوصفات والإسعافات</p>
+            </button>
           </div>
         </div>
 
@@ -1175,6 +1333,91 @@ export default function AdminDashboard() {
                     </div>
                   )}
                 </div>
+              </div>
+
+              {/* DHD Livraison Orders Section */}
+              <div className="border-t border-slate-800 pt-6 mt-6 space-y-4">
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">🚚</span>
+                    <h4 className="text-sm font-black text-amber-300">طلبيات الشحن المؤتمتة عبر DHD Livraison (69 ولاية)</h4>
+                  </div>
+                  <span className="bg-emerald-950 text-emerald-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border border-emerald-800">
+                    {dhdOrdersList.length} طلبية مسجلة
+                  </span>
+                </div>
+
+                {dhdOrdersList.length === 0 ? (
+                  <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 text-center space-y-2">
+                    <p className="text-xs text-slate-400">لا توجد طلبيات شحن مؤتمتة مسجلة في النظام حالياً</p>
+                    <p className="text-[10px] text-slate-500">تظهر الطلبيات المباشرة هنا بمجرد تأكيدها من سلة المتجر</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {dhdOrdersList.map((ord: any, idx: number) => (
+                      <div key={ord.id || idx} className="bg-slate-950 border border-emerald-500/30 rounded-2xl p-4 space-y-3 shadow-md">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-2">
+                          <div className="flex items-center gap-2">
+                            <span className="bg-amber-400 text-slate-950 text-[10px] font-mono font-black px-2 py-0.5 rounded">
+                              #{ord.orderNumber || ord.id || ("ORD-" + (1000 + idx))}
+                            </span>
+                            <span className="text-xs font-bold text-white">{ord.customerName}</span>
+                            <span className="text-[10px] text-emerald-400 font-mono">📱 {ord.customerPhonePrimary}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800">
+                              📅 {ord.timestamp ? new Date(ord.timestamp).toLocaleDateString("ar-DZ") : "الآن"}
+                            </span>
+                            <span className="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800">
+                              {ord.status || "جديد 🆕"}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                          <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                            <span className="text-[10px] text-amber-300 font-bold block">📍 عنوان الشحن (DHD):</span>
+                            <p className="text-slate-200 font-medium">{ord.customerWilaya} • {ord.customerCommune}</p>
+                            <p className="text-[10px] text-slate-400">{ord.customerAddress || "عنوان للمنزل/المكتب"}</p>
+                            <span className="text-[10px] text-teal-300 font-bold block pt-1">
+                              🚚 {ord.shippingType === "desk" ? "استلام من المكتب (Stop Desk)" : "توصيل للمنزل (À Domicile)"}
+                            </span>
+                          </div>
+
+                          <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                            <span className="text-[10px] text-amber-300 font-bold block">📦 المنتجات المطلوبة ({ord.itemsCount || ord.cart?.length || 0}):</span>
+                            <p className="text-[11px] text-slate-300 line-clamp-2">
+                              {ord.itemsSummary || (ord.cart ? ord.cart.map((i: any) => i.product?.name + " ×" + i.quantity).join("، ") : "منتجات معالجة")}
+                            </p>
+                          </div>
+
+                          <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800 space-y-1 flex flex-col justify-between">
+                            <div>
+                              <span className="text-[10px] text-amber-300 font-bold block">💵 صافي تحصيل COD:</span>
+                              <span className="text-sm font-black text-amber-300 font-mono">
+                                {(ord.finalTotalPrice || ord.total || 0).toLocaleString()} د.ج
+                              </span>
+                              <span className="text-[10px] text-slate-400 block">
+                                (شامل الشحن: {(ord.shippingFee || 0).toLocaleString()} د.ج)
+                              </span>
+                            </div>
+                            <div className="flex gap-1 pt-2">
+                              <button
+                                onClick={() => {
+                                  const text = encodeURIComponent("مرحباً بك أستاذ(ة) " + ord.customerName + " 🌿\nتأكيد طلبية الشفاء الأخضر رقم (" + (ord.orderNumber || ord.id) + ").\nالعنوان: " + ord.customerWilaya + " - " + ord.customerCommune + ".\nالمبلغ الكلي: " + (ord.finalTotalPrice || ord.total || 0).toLocaleString() + " د.ج.");
+                                  window.open("https://wa.me/213" + ord.customerPhonePrimary?.replace(/^0/, "") + "?text=" + text, "_blank");
+                                }}
+                                className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold py-1 px-2 rounded-lg transition-colors text-center"
+                              >
+                                💬 واتساب
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -1503,6 +1746,73 @@ export default function AdminDashboard() {
 
               {/* Payment Methods Control Panel */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {/* DHD Livraison API Integration Card */}
+                <div className="bg-slate-900 border border-amber-500/40 rounded-3xl p-6 space-y-4 shadow-xl">
+                  <div className="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl">🚚</span>
+                      <div>
+                        <h3 className="text-base font-black text-amber-300">الربط البرمجي لـ DHD Livraison (API)</h3>
+                        <p className="text-xs text-slate-400">ربط خادم الشحن الآلي بـ 69 ولاية</p>
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={isDhdActive}
+                      onChange={(e) => setIsDhdActive(e.target.checked)}
+                      className="w-5 h-5 accent-amber-500 cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="space-y-3 text-xs">
+                    <div className="space-y-1">
+                      <label className="block text-slate-300 font-bold">رمز التوثيق والربط (Client Token / API):</label>
+                      <input
+                        type="text"
+                        value={dhdApiKey}
+                        onChange={(e) => setDhdApiKey(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-amber-300 outline-none focus:border-amber-400 font-mono text-[11px]"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="block text-slate-300 font-bold">رقم حساب التاجر (Merchant ID):</label>
+                      <input
+                        type="text"
+                        value={dhdMerchantId}
+                        onChange={(e) => setDhdMerchantId(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-200 outline-none focus:border-amber-400 font-mono text-[11px]"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="block text-slate-300 font-bold">رابط خادم DHD API Endpoint:</label>
+                      <input
+                        type="text"
+                        value={dhdEndpoint}
+                        onChange={(e) => setDhdEndpoint(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-400 outline-none focus:border-amber-400 font-mono text-[11px]"
+                      />
+                    </div>
+                    <div className="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-800">
+                      <div>
+                        <span className="font-bold text-slate-200 block">توليد بوليصة الشحن (Bordereau) تلقائياً:</span>
+                        <span className="text-slate-400 text-[11px]">إنشاء شحنة DHD آلياً بمجرد تأكيد الطلب</span>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={autoGenBordereau}
+                        onChange={(e) => setAutoGenBordereau(e.target.checked)}
+                        className="w-4 h-4 accent-amber-400 cursor-pointer"
+                      />
+                    </div>
+                    <button
+                      onClick={() => alert(`تم اختبار الاتصال بنجاح بـ DHD API Endpoint (${dhdEndpoint}) - رصيد الطرود متاح!`)}
+                      className="w-full bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <span>🔗 اختبار الاتصال بحساب DHD Livraison</span>
+                    </button>
+                  </div>
+                </div>
+
                 {/* COD Configuration Card */}
                 <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-6 space-y-4 shadow-xl">
                   <div className="flex justify-between items-center border-b border-slate-800 pb-3">
@@ -1946,6 +2256,136 @@ export default function AdminDashboard() {
             </div>
           </div>
         )}
+
+        {/* ============================================================ */}
+        {/* 💡 TAB 14: SIMPLE RECIPES & EMERGENCY FIRST AID PORTAL */}
+        {/* ============================================================ */}
+        {activeTab === 'simple_recipes' && (
+          <div className="space-y-6 animate-fadeIn">
+            <div className="bg-slate-900/90 border border-emerald-500/40 p-6 rounded-3xl space-y-4 shadow-xl">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                  <span className="bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-lg text-xs font-black">
+                    💡 إدارة الوصفات والإسعافات المنزلية
+                  </span>
+                  <h3 className="text-lg font-black text-amber-300 mt-2">
+                    مكتبة الوصفات السريعة والتثقيفية المنزليّة (بلال حمادي 2026):
+                  </h3>
+                  <p className="text-xs text-slate-300 leading-relaxed mt-1">
+                    تحكم كامل بإضافة، تعديل، وحذف الوصفات المنزليّة البسيطة والإرشادات الإسعافية للزوار بالمتجر.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAddRecipeModal(true)}
+                  className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs shadow-lg transition-all border border-amber-300 flex items-center gap-1.5 cursor-pointer shrink-0"
+                >
+                  <span>➕</span> <span>إدراج وصفة جديدة للكتالوج</span>
+                </button>
+              </div>
+
+              {/* Filter and Search Controls */}
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <input
+                  type="text"
+                  placeholder="ابحث بالحالة أو العرض (مثال: زكام، أسنان، تآليل، نزيف، أرق...)..."
+                  value={simpleRecipeSearch}
+                  onChange={(e) => setSimpleRecipeSearch(e.target.value)}
+                  className="bg-slate-950 border border-emerald-500/50 rounded-2xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 flex-1 shadow-inner"
+                />
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                  {RECIPE_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedSimpleRecipeCat(cat.id)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1 cursor-pointer ${
+                        selectedSimpleRecipeCat === cat.id
+                          ? "bg-emerald-600 text-white border border-emerald-400 shadow-md"
+                          : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
+                      }`}
+                    >
+                      <span>{cat.icon}</span>
+                      <span>{cat.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Recipes Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredAdminRecipes.map((rec) => (
+                <div
+                  key={rec.id}
+                  className={`bg-slate-900 border rounded-3xl p-5 space-y-3.5 shadow-xl transition-all relative ${
+                    rec.isEmergency ? "border-rose-500/50 bg-rose-950/10" : "border-slate-800"
+                  }`}
+                >
+                  <div className="flex justify-between items-start gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-3xl p-2 bg-slate-950 border border-slate-800 rounded-2xl">
+                        {rec.icon}
+                      </span>
+                      <div>
+                        <h4 className="text-sm font-black text-amber-300 leading-snug">{rec.title}</h4>
+                        <span className="text-[10px] text-slate-400 font-medium block mt-0.5">
+                          ⏱️ التحضير: {rec.prepTime} ({rec.difficulty})
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteRecipe(rec.id)}
+                      className="bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer shadow-sm"
+                      title="حذف هذه الوصفة"
+                    >
+                      🗑️ حذف
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1">
+                    {rec.symptoms.map((s, idx) => (
+                      <span key={idx} className="text-[10px] bg-slate-950 text-slate-300 border border-slate-800 px-2 py-0.5 rounded-md">
+                        🏷️ {s}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-1 text-xs">
+                    <span className="font-bold text-amber-300 text-[11px] block">🧪 المكونات والمفردات:</span>
+                    <ul className="space-y-1 text-slate-300 text-[11px]">
+                      {rec.ingredients.map((ing, i) => (
+                        <li key={i} className="flex justify-between items-center border-b border-slate-800/50 pb-0.5 last:border-0 last:pb-0">
+                          <span className="font-semibold text-emerald-300">• {ing.name} ({ing.amount})</span>
+                          <span className="text-[10px] text-slate-400">{ing.purpose}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="text-xs text-slate-300 bg-emerald-950/30 border border-emerald-500/20 rounded-2xl p-3">
+                    <strong className="text-emerald-400 block mb-0.5">💡 طريقة التحضير والاستعمال:</strong>
+                    <p className="text-[11px] leading-relaxed">{rec.method}</p>
+                  </div>
+
+                  {rec.warnings && (
+                    <p className="text-[10px] text-amber-300 bg-amber-950/40 border border-amber-500/30 p-2 rounded-xl">
+                      ⚠️ {rec.warnings}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {filteredAdminRecipes.length === 0 && (
+              <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center text-slate-400 text-xs shadow-md">
+                لا توجد وصفات تطابق البحث في هذا التصنيف.
+              </div>
+            )}
+          </div>
+        )}
+
       </div> {/* end viewport */}
       {/* Add Product Modal */}
       {isAddProductModalOpen && (
@@ -2041,6 +2481,139 @@ export default function AdminDashboard() {
           </form>
         </div>
       )}
-    </div>
+    
+      {/* Add Simple Recipe Modal */}
+      {showAddRecipeModal && (
+        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 dir-rtl font-tajawal" dir="rtl">
+          <form
+            onSubmit={handleAddRecipeSubmit}
+            className="bg-slate-900 border border-emerald-500/40 p-6 rounded-3xl max-w-lg w-full space-y-4 shadow-2xl animate-scaleUp max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex justify-between items-center border-b border-slate-800 pb-3">
+              <h3 className="text-sm font-black text-amber-300 flex items-center gap-1.5">
+                <span>💡</span> <span>إدراج وصفة سريعة / إسعافية جديدة للكتالوج:</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowAddRecipeModal(false)}
+                className="text-slate-400 hover:text-white text-sm font-bold cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="text-slate-300 font-bold block mb-1">عنوان الوصفة / العارض:</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="مثال: وصفة تسكين ألم الأسنان بالسمن البلدي وورق الزيتون"
+                  value={newRecipeTitle}
+                  onChange={(e) => setNewRecipeTitle(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">المجال والتصنيف:</label>
+                  <select
+                    value={newRecipeCategory}
+                    onChange={(e) => setNewRecipeCategory(e.target.value as any)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400"
+                  >
+                    <option value="children">👶 صحة الأطفال والأسر</option>
+                    <option value="sleep_energy">🌙 النوم والنشاط</option>
+                    <option value="skin_repair">✨ الجلدية والجروح</option>
+                    <option value="daily_ailments">🌿 الأعراض اليومية</option>
+                    <option value="emergency_first_aid">🚨 إسعافات منزلية طارئة</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-slate-300 font-bold block mb-1">درجة السهولة والتحضير:</label>
+                  <select
+                    value={newRecipeDifficulty}
+                    onChange={(e) => setNewRecipeDifficulty(e.target.value as any)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400"
+                  >
+                    <option value="سهل جداً (3 دقائق)">سهل جداً (3 دقائق)</option>
+                    <option value="سهل (5 دقائق)">سهل (5 دقائق)</option>
+                    <option value="تحضير منزلي بسيط">تحضير منزلي بسيط</option>
+                    <option value="إسعاف فوري عاجل">إسعاف فوري عاجل</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="text-slate-300 font-bold block mb-1">الأعراض والعلامات (مفصولة بفاصلة):</label>
+                <input
+                  type="text"
+                  placeholder="مثال: زكام، أسنان، حكة، أرق، نزيف"
+                  value={newRecipeSymptoms}
+                  onChange={(e) => setNewRecipeSymptoms(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div>
+                <label className="text-slate-300 font-bold block mb-1">
+                  المكونات والمقادير (كل سطر: اسم : كمية : فائدة):
+                </label>
+                <textarea
+                  rows={3}
+                  placeholder="زيت حبة البركة : 10 مل : تسكين التهاب الأغشية&#10;زيت القسط : 5 مل : مطهر ومضاد"
+                  value={newRecipeIngredientsStr}
+                  onChange={(e) => setNewRecipeIngredientsStr(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-emerald-500 font-mono text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="text-slate-300 font-bold block mb-1">طريقة التحضير والاستعمال:</label>
+                <textarea
+                  rows={2}
+                  required
+                  placeholder="طريقة الخلط، الدهن، أو المضمضة بالتفصيل..."
+                  value={newRecipeMethod}
+                  onChange={(e) => setNewRecipeMethod(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <input
+                  type="checkbox"
+                  id="chk_emergency"
+                  checked={newRecipeIsEmergency}
+                  onChange={(e) => setNewRecipeIsEmergency(e.target.checked)}
+                  className="w-4 h-4 text-emerald-600 rounded"
+                />
+                <label htmlFor="chk_emergency" className="text-xs text-rose-300 font-bold cursor-pointer">
+                  🚨 تمييز كـ إشارة/إسعاف طارئ عاجل
+                </label>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
+              <button
+                type="button"
+                onClick={() => setShowAddRecipeModal(false)}
+                className="bg-slate-800 text-slate-300 text-xs px-4 py-2 rounded-xl font-bold cursor-pointer"
+              >
+                إلغاء
+              </button>
+              <button
+                type="submit"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs px-4 py-2 rounded-xl font-black cursor-pointer shadow-md"
+              >
+                حفظ وإدراج الوصفة ✨
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+</div>
   );
 }

@@ -175,12 +175,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": "12 تركيبة وباقة متوفرة",
+    "badge": "13 تركيبة وباقة متوفرة",
     "color": "amber",
-    "productsCount": 12,
-    "productCount": 12,
-    "count": 12,
-    "itemsCount": 12,
+    "productsCount": 13,
+    "productCount": 13,
+    "count": 13,
+    "itemsCount": 13,
     "image": "/images/categories/ready-formulas.png",
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
@@ -926,6 +926,57 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "aliases": [
       "تبريمة العروس",
       "باك التفتيح",
+      "ready_formulas"
+    ]
+  },
+  {
+    "id": "prod-rf-jamia-lemon-propolis",
+    "name": "شراب ومعجون التركيبة الجامعة بالليمون واللبان والعكبر الشافي",
+    "arabicName": "شراب ومعجون التركيبة الجامعة بالليمون واللبان والعكبر الشافي",
+    "category": "ready_formulas",
+    "categorySlug": "ready-formulas",
+    "categoryId": "ready_formulas",
+    "type": "ready_formulas",
+    "price": 3500,
+    "priceDZD": 3500,
+    "unit": "عبوة معتقة (250مل / قطارة أطفال 30مل)",
+    "stock": 40,
+    "stockStatus": "in_stock",
+    "inStock": true,
+    "temperament": "حار يابس قاطع للبلغم الرئوي والدماغي ومطهر للالتهابات والسدد",
+    "salesCount": 310,
+    "rating": 4.99,
+    "description": "مركب ترياقي سريري مؤتمت يجمع عصير الليمون الحامض، اللبان الذكر الحوجري، صمغ العكبر الجبلي، مربى التوت، وعسل السدر البلدي لعلاج اللوزتين والمناعة وتكيس المبايض.",
+    "badge": "جامعة ترياقية 🌿",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿 (الأستاذ بلال حمادي)",
+    "benefits": [
+      "علاج التهاب اللوزتين المزمن عند الكبار والصغار وتجنب الجراحة",
+      "مضاد التهاب وفطريات قوي جداً (الهربس وفطريات الفم والأمعاء)",
+      "علاج تكيس المبايض وتنظيم هرمون الحليب (البرولاكتين) لدى النساء",
+      "تقوية المناعة العامة والذاكرة وشحذ الذهن"
+    ],
+    "safetyNotes": "آمن تماماً لجميع الأعمار. للأطفال تُعطى بالقطارة (30 مل محلاة بسكر النبات). لمرضى السكري تُحضر بمربى خالي من السكر وبدون سكر النبات.",
+    "weightVariants": [
+      {
+        "weight": "قطارة أطفال (30مل)",
+        "price": 1200
+      },
+      {
+        "weight": "عبوة كبار معتقة (250مل)",
+        "price": 3500
+      }
+    ],
+    "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
+    "arabicCategory": "الخلطات والتركيبات الجاهزة الشافية",
+    "image": "/images/products/jamia_lemon_propolis.png",
+    "imageUrl": "/images/products/jamia_lemon_propolis.png",
+    "img": "/images/products/jamia_lemon_propolis.png",
+    "iconImage": "🥣",
+    "aliases": [
+      "التركيبة الجامعة",
+      "وصفة اللوزتين",
+      "شراب العكبر واللبان",
+      "جامعة بلال حمادي",
       "ready_formulas"
     ]
   },
