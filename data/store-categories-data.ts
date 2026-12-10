@@ -406,6 +406,55 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
 
 const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
   {
+    "id": "prod-rf-date-seed-coffee",
+    "name": "قهوة بذور التمر والخروب السريرية (خالية من الكافيين والسكر)",
+    "arabicName": "قهوة بذور التمر والخروب السريرية (خالية من الكافيين والسكر)",
+    "category": "ready_formulas",
+    "categorySlug": "ready-formulas",
+    "categoryId": "ready_formulas",
+    "type": "ready_formulas",
+    "price": 3500,
+    "priceDZD": 3500,
+    "unit": "1 كغ",
+    "stock": 40,
+    "stockStatus": "in_stock",
+    "inStock": true,
+    "temperament": "معتدل مقوٍ للمعدة والأمعاء ومنشط للتركيز بدون كافيين",
+    "salesCount": 95,
+    "rating": 5.0,
+    "description": "توليفة سريرية محامصة ومطحونة من بذور التمر والخروب والشعير والهيل والقرفة بديل صحي فاخر للقهوة خالي كلياً من الكافيين والسكر.",
+    "badge": "جديد حقيقي ☕",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿",
+    "benefits": [
+      "بديل صحي آمن للقولون العصبي والمنتفخ",
+      "زيادة الطاقة والتركيز دون خفقان أو كافيين",
+      "دعم حركة الأمعاء والهضم المعتدل"
+    ],
+    "safetyNotes": "آمنة كلياً لمرضى الضغط والقولون والحوامل.",
+    "weightVariants": [
+      {
+        "weight": "1 كغ",
+        "price": 3500
+      },
+      {
+        "weight": "500غ",
+        "price": 1800
+      }
+    ],
+    "categoryName": "الخلطات والتركيبات الجاهزة",
+    "arabicCategory": "الخلطات والتركيبات الجاهزة",
+    "image": "/images/products/coffee_date_seed.png",
+    "imageUrl": "/images/products/coffee_date_seed.png",
+    "img": "/images/products/coffee_date_seed.png",
+    "iconImage": "☕",
+    "aliases": [
+      "قهوة التمر",
+      "قهوة النواة",
+      "بديل القهوة",
+      "ready_formulas"
+    ]
+  },
+  {
     "id": "prod-rf-triyaq-kabid",
     "name": "معجون الترياق الأعظم لتنقية الكبد والأخلاط الرديئة",
     "arabicName": "معجون الترياق الأعظم لتنقية الكبد والأخلاط الرديئة",

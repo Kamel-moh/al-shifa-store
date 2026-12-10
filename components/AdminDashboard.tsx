@@ -401,6 +401,29 @@ export const CLINICAL_RECIPES_ENCYCLOPEDIA: ClinicalRecipe[] = [
 
 export const COMMERCIAL_FORMULAS_DATA: CommercialFormula[] = [
   {
+    id: "f_coffee_date_seed",
+    name: "قهوة بذور التمر والخروب السريرية (دفعة 10 كغ)",
+    category: "خلطات وجواهر",
+    icon: "☕",
+    description: "تركيبة معتدلة محامصة ومطحونة من بذور التمر والخروب والشعير والهيل والقرفة بديل صحي آمن للقهوة.",
+    baseYieldGrams: 10000,
+    components: [
+      { name: "بذور التمر المغسولة والمجففة (تحميص 3/4)", percentage: 85.5, role: "قوام القهوة والأساس التغذوي", unitCostPerKg: 300 },
+      { name: "شعير أبيض محمص (أو جذر الهندباء)", percentage: 7.0, role: "تعديل المذاق ودعم الأمعاء", unitCostPerKg: 250 },
+      { name: "خروب محمص نقي", percentage: 4.5, role: "حلاوة طبيعية وامتصاص غازات", unitCostPerKg: 600 },
+      { name: "هيل أخضر فاخر مطحون", percentage: 1.5, role: "نكهة عطرية وتنشيط هضمي", unitCostPerKg: 4500 },
+      { name: "قرفة سيلانية مطحونة ناعماً", percentage: 1.0, role: "تنظيم السكر وتدفئة المزاج", unitCostPerKg: 2200 },
+      { name: "زنجبيل مطحون ناعم", percentage: 0.4, role: "تنشيط الدورة الدموية", unitCostPerKg: 1800 },
+      { name: "فانيلا غذائية للتنكيه", percentage: 0.2, role: "طيب المذاق والرائحة", unitCostPerKg: 1200 },
+    ],
+    instructions: [
+      "غسل بذور التمر والشعير والخروب وتجفيفها كلياً ثم تحميصها 3/4 تحميصة متوازنة دون حرق.",
+      "طحن المكونات بمطحنة الأصماغ فائقة النعومة (Micro-Pulverizer) مع الهيل والقرفة والزنجبيل والفانيلا.",
+      "خلط التوليفة جيداً والتعبئة في أكياس أو برطمانات معتمة لحفظ النكهة الزكية.",
+    ],
+    safetyNotes: "خلطة حصرية مغلقة ومحفوظة بداخل حواسب التصنيع الكلينيكي للمشرف السريري فقط.",
+  },
+  {
     id: "f1",
     name: "مرهم الضرو وقشور الرمان لعلاج الصدفية",
     category: "مراهم وصوابين",
