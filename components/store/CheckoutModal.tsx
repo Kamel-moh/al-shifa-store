@@ -131,6 +131,14 @@ export default function CheckoutModal() {
             <h3 className="text-2xl font-black text-emerald-600">
               تم إرسال طلبك بنجاح!
             </h3>
+            <div className="bg-gradient-to-r from-amber-50 via-emerald-50 to-amber-50 border border-emerald-200/80 rounded-2xl p-3.5 text-center space-y-1 shadow-sm">
+              <p className="text-xs font-black text-amber-900 flex items-center justify-center gap-1.5">
+                <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
+              </p>
+              <p className="text-[11px] text-emerald-800 font-bold">
+                نسأل الله عز وجل أن يجعل في هذا الدواء الشفاء والبركة والعافية لك
+              </p>
+            </div>
             <p className="text-sm text-gray-600">
               شكراً لك، سنتصل بك على الرقم{" "}
               <strong className="text-gray-900">{phone}</strong> لتأكيد الطلب والشحن.
@@ -151,6 +159,9 @@ export default function CheckoutModal() {
         ) : (
           /* نموذج إدخال البيانات */
           <form onSubmit={handleSubmitOrder} className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="bg-emerald-50/80 border border-emerald-200/60 rounded-xl p-2.5 text-center text-xs font-bold text-emerald-900 flex items-center justify-center gap-1.5 shadow-xs">
+              <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
+            </div>
             {error && (
               <div className="rounded-xl bg-red-50 p-3 text-sm text-red-600 font-medium">
                 ⚠️ {error}

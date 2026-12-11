@@ -1683,10 +1683,69 @@ export default function StoreApp() {
         isOpen={isSimpleRecipesOpen}
         onClose={() => setIsSimpleRecipesOpen(false)}
         onAddProductsToCart={(queries) => {
-          showToast('🛒 تم إضافة المنتجات الموصى بها إلى السلة!');
+          let count = 0;
+          queries.forEach((query) => {
+            const q = query.trim().toLowerCase();
+            if (!q) return;
+
+            const match = ALL_STORE_PRODUCTS.find((p) => {
+              const pName = p.name.toLowerCase();
+              const pArName = (p.arabicName || "").toLowerCase();
+              if (pName.includes(q) || pArName.includes(q) || q.includes(pName)) return true;
+              if (p.aliases && p.aliases.some((alias: string) => alias.toLowerCase().includes(q) || q.includes(alias.toLowerCase()))) return true;
+              const tokens = q.split(/\s+/).filter((w) => w.length > 2);
+              return tokens.some((t) => pName.includes(t) || pArName.includes(t));
+            });
+
+            if (match) {
+              handleAddToCart(match);
+              count++;
+            }
+          });
+
+          if (count > 0) {
+            showToast();
+          } else {
+            showToast("🌿 لم نتمكن من العثور على مطابقة مباشرة في الكتالوج، يمكنك طلبها عبر الواتساب.");
+          }
         }}
         onSelectStoreSearch={(q) => {
-          setSearchQuery(q);
+          if (!q) return;
+          const targetQuery = q.trim().toLowerCase();
+
+          const match = ALL_STORE_PRODUCTS.find((p) => {
+            const pName = p.name.toLowerCase();
+            const pArName = (p.arabicName || "").toLowerCase();
+            return (
+              pName === targetQuery ||
+              pArName === targetQuery ||
+              pName.includes(targetQuery) ||
+              targetQuery.includes(pName) ||
+              (p.aliases && p.aliases.some((alias: string) => alias.toLowerCase().includes(targetQuery) || targetQuery.includes(alias.toLowerCase())))
+            );
+          });
+
+          if (match) {
+            setSelectedProduct(match);
+            setSearchQuery(match.name);
+            showToast();
+          } else {
+            const tokens = targetQuery.split(/\s+/).filter((w) => w.length > 3);
+            let bestMatch = null;
+            for (const t of tokens) {
+              bestMatch = ALL_STORE_PRODUCTS.find((p) => p.name.toLowerCase().includes(t));
+              if (bestMatch) break;
+            }
+            if (bestMatch) {
+              setSelectedProduct(bestMatch);
+              setSearchQuery(bestMatch.name);
+              showToast();
+            } else {
+              setSearchQuery(q);
+              showToast();
+            }
+          }
+
           const el = document.getElementById("catalog-section");
           if (el) el.scrollIntoView({ behavior: "smooth" });
         }}

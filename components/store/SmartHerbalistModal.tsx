@@ -3121,6 +3121,9 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
               <p className="text-xs text-emerald-100/90 font-medium">
                 برعاية وإشراف المنهج السريري للأستاذ بلال حمادي | مسؤولية مختبر الشفاء الأخضر 🇩🇿
               </p>
+              <p className="text-[11px] text-amber-200/95 font-bold flex items-center gap-1 mt-0.5 bg-emerald-950/40 px-2 py-0.5 rounded-lg border border-amber-500/30 w-fit">
+                <span>🕊️ قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ، فَإِذَا أُصِيبَ دَوَاءُ الدَّاءِ بَرَأَ بِإِذْنِ اللَّهِ»</span>
+              </p>
             </div>
           </div>
 
@@ -3566,9 +3569,14 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 
                 {/* ترويسة كراسة الشفاء */}
                 <div className="border-b-2 border-emerald-900 pb-4 text-center space-y-1.5 relative">
-                  <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-950 text-[11px] font-black">
-                    🌿 مختبر الشفاء الأخضر للتداوي بالأعشاب الطبيعية 🇩🇿
-                  </span>
+                  <div className="flex items-center justify-center gap-2 flex-wrap mb-1">
+                    <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-black shadow-sm">
+                      🕊️ قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»
+                    </span>
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-950 text-[11px] font-black">
+                      🌿 مختبر الشفاء الأخضر للتداوي بالأعشاب الطبيعية 🇩🇿
+                    </span>
+                  </div>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900">📜 كراسة الشفاء السريرية المعتمدة (A4)</h2>
                   <p className="text-xs font-bold text-slate-600">
                     برعاية وإشراف المنهج السريري للأستاذ بلال حمادي 2026

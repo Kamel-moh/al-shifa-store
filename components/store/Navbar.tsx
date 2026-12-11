@@ -75,6 +75,11 @@ export default function Navbar({
 
   const marqueeItems = (
     <>
+      <span className="flex items-center gap-1.5 shrink-0 bg-amber-950/60 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-sm font-black">
+        <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
+      </span>
+      <span className="text-amber-400/50">•</span>
+
       <span className="flex items-center gap-1.5 shrink-0">
         <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
       </span>
