@@ -39,7 +39,7 @@ export interface SimpleRecipe {
   icon: string;
   symptoms: string[];
   prepTime: string;
-  difficulty: "سهل جداً (3 دقائق)" | "سهل (5 دقائق)" | "تحضير منزلي بسيط" | "إسعاف فوري عاجل";
+  difficulty: string;
   ingredients: RecipeIngredient[];
   method: string;
   benefits: string[];
