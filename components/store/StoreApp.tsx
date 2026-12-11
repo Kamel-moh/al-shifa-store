@@ -465,7 +465,7 @@ export default function StoreApp() {
 
   const productsGridRef = useRef<HTMLDivElement>(null);
 
-  const showToast = (msg: string) => {
+  const showToast = (msg: string = "✅ تم الإجراء بنجاح!") => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
   };
@@ -1362,6 +1362,9 @@ export default function StoreApp() {
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🛒</span>
                   <h3 className="text-lg font-black text-white">سلة التسوق وإتمام الطلب</h3>
+                  <p className="text-xs text-amber-300 font-bold flex items-center gap-1 mt-0.5">
+                    <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
+                  </p>
                   <span className="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-xs font-black font-mono">
                     {totalCartCount}
                   </span>
@@ -1704,7 +1707,7 @@ export default function StoreApp() {
           });
 
           if (count > 0) {
-            showToast();
+            showToast("🛒 تم إضافة مكونات الوصفة المتاحة للسلة بنجاح!");
           } else {
             showToast("🌿 لم نتمكن من العثور على مطابقة مباشرة في الكتالوج، يمكنك طلبها عبر الواتساب.");
           }
@@ -1728,7 +1731,7 @@ export default function StoreApp() {
           if (match) {
             setSelectedProduct(match);
             setSearchQuery(match.name);
-            showToast();
+            showToast("🔍 تم تحديد المنتج بكتالوج المتجر!");
           } else {
             const tokens = targetQuery.split(/\s+/).filter((w) => w.length > 3);
             let bestMatch = null;
@@ -1739,10 +1742,10 @@ export default function StoreApp() {
             if (bestMatch) {
               setSelectedProduct(bestMatch);
               setSearchQuery(bestMatch.name);
-              showToast();
+              showToast("🔍 تم العثور على أقرب صنف بكتالوج المتجر!");
             } else {
               setSearchQuery(q);
-              showToast();
+              showToast("🌿 تم عرض نتائج البحث بالمتجر!");
             }
           }
 
