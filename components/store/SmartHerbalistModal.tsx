@@ -308,9 +308,9 @@ export function normalizeAr(str: string): string {
 export function getSearchTokens(query: string): string[] {
   const norm = normalizeAr(query);
   if (!norm) return [];
-  const rawWords = norm.split(/\s+/).filter((w) => w.length > 1);
-  const filtered = rawWords.filter((w) => !STOP_WORDS.has(w));
-  const meaningful = filtered.filter((w) => !FILLER_DISEASE_WORDS.has(w));
+  const rawWords = norm.split(/\s+/).filter((w: any) => w.length > 1);
+  const filtered = rawWords.filter((w: any) => !STOP_WORDS.has(w));
+  const meaningful = filtered.filter((w: any) => !FILLER_DISEASE_WORDS.has(w));
   return meaningful.length > 0 ? meaningful : (filtered.length > 0 ? filtered : rawWords);
 }
 
@@ -342,7 +342,7 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   // 2. Direct Title, Keywords, and Symptom Matching
   const titleNorm = normalizeAr(preset.title);
   const symptomNorm = normalizeAr(preset.symptom);
-  const keywordsNorm = preset.keywords.map((k) => normalizeAr(k));
+  const keywordsNorm = preset.keywords.map((k: any) => normalizeAr(k));
 
   for (const token of queryTokens) {
     const isGeneric = GENERIC_MODIFIERS.has(token);
@@ -3592,12 +3592,12 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       return;
     }
 
-    const scored = MASTER_DISEASE_PRESETS.map((p) => ({
+    const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({
       preset: p,
       score: calculatePresetScore(p, q),
-    })).filter((item) => item.score > 0);
+    })).filter((item: any) => item.score > 0);
 
-    scored.sort((a, b) => b.score - a.score);
+    scored.sort((a: any, b: any) => b.score - a.score);
 
     setHasExplicitSelection(true);
   }, [searchQuery]);
@@ -3606,13 +3606,13 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     const q = searchQuery.trim();
     if (!q) return MASTER_DISEASE_PRESETS;
 
-    const scored = MASTER_DISEASE_PRESETS.map((p) => ({
+    const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({
       preset: p,
       score: calculatePresetScore(p, q),
-    })).filter((item) => item.score > 0);
+    })).filter((item: any) => item.score > 0);
 
-    scored.sort((a, b) => b.score - a.score);
-    return scored.map((item) => item.preset);
+    scored.sort((a: any, b: any) => b.score - a.score);
+    return scored.map((item: any) => item.preset);
   }, [searchQuery]);
 
   
@@ -3641,7 +3641,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       if (MALE_ONLY_DISEASE_IDS.has(selectedPresetId)) {
         const mappedId = MALE_TO_FEMALE_MAP[selectedPresetId] || "infertility_women";
         setSelectedPresetId(mappedId);
-        const mappedPreset = MASTER_DISEASE_PRESETS.find(p => p.id === mappedId);
+        const mappedPreset = MASTER_DISEASE_PRESETS.find((p: any) => p.id === mappedId);
         alertMsg = `⚠️ تنبيه فسيولوجي: تم تحويل التخصص آلياً إلى (${mappedPreset?.title || "أمراض النساء"}) ليتناسب فسيولوجياً مع فئة الإناث 👩.`;
       }
       if (selectedCancerSubtypeId === "prostate_urinary") {
@@ -3651,7 +3651,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       if (FEMALE_ONLY_DISEASE_IDS.has(selectedPresetId)) {
         const mappedId = FEMALE_TO_MALE_MAP[selectedPresetId] || "infertility_men";
         setSelectedPresetId(mappedId);
-        const mappedPreset = MASTER_DISEASE_PRESETS.find(p => p.id === mappedId);
+        const mappedPreset = MASTER_DISEASE_PRESETS.find((p: any) => p.id === mappedId);
         alertMsg = `⚠️ تنبيه فسيولوجي: تم تحويل التخصص آلياً إلى (${mappedPreset?.title || "أمراض الرجال"}) ليتناسب فسيولوجياً مع فئة الذكور 👨.`;
       }
       if (selectedCancerSubtypeId === "breast_ovary") {
@@ -3665,19 +3665,19 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
   if (!isOpen) return null;
 
-  const activePreset = MASTER_DISEASE_PRESETS.find((p) => p.id === selectedPresetId) || (selectedPresetId ? MASTER_DISEASE_PRESETS[0] : { id: "", title: "يرجى اختيار التخصص العلاجي من القائمة", temperament: "تعديل وتوازن الأخلاط الأربعة", recommendedProductName: "التركيبة العلاجية المخصصة بحسب الفحص", recommendedProductPrice: 0, herbalItems: [], protocolStages: [], dietaryAllowed: [], dietaryForbidden: [] } as any);
+  const activePreset = MASTER_DISEASE_PRESETS.find((p: any) => p.id === selectedPresetId) || (selectedPresetId ? MASTER_DISEASE_PRESETS[0] : { id: "", title: "يرجى اختيار التخصص العلاجي من القائمة", temperament: "تعديل وتوازن الأخلاط الأربعة", recommendedProductName: "التركيبة العلاجية المخصصة بحسب الفحص", recommendedProductPrice: 0, herbalItems: [], protocolStages: [], dietaryAllowed: [], dietaryForbidden: [] } as any);
   const isGenderValid = patientGender !== "";
   const isAgeValid = patientAge.trim() !== "" && !isNaN(Number(patientAge)) && Number(patientAge) > 0;
   const isWeightValid = patientWeight.trim() !== "" && !isNaN(Number(patientWeight)) && Number(patientWeight) > 0;
   const isBowelValid = bowelCondition !== "";
   const isStep2Valid = isGenderValid && isAgeValid && isWeightValid && isBowelValid;
-  const activeCancerSubtype = CANCER_SUBTYPES.find((c) => c.id === selectedCancerSubtypeId) || CANCER_SUBTYPES[0];
+  const activeCancerSubtype = CANCER_SUBTYPES.find((c: any) => c.id === selectedCancerSubtypeId) || CANCER_SUBTYPES[0];
 
   
 
   const filteredPresets = searchQuery.trim() !== ""
     ? matchingPresets
-    : MASTER_DISEASE_PRESETS.filter((p) => {
+    : MASTER_DISEASE_PRESETS.filter((p: any) => {
     if (selectedCategory === "all") return true;
     if (selectedCategory === "heart" && (p.id === "hypertension" || p.id === "hypotension" || p.id === "anemia" || p.id === "cholesterol" || p.id === "heart_valves")) return true;
     if (selectedCategory === "digestive" && (p.id === "stomach_germ" || p.id === "colon" || p.id === "fatty_liver" || p.id === "haemorrhoids" || p.id === "ibs_diarrhea" || p.id === "ulcerative_colitis" || p.id === "gallstones")) return true;
@@ -3871,7 +3871,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
               <div className="space-y-1.5">
                 <label className="block text-xs font-black text-slate-800">🗺️ تصفية التخصصات حسب أجهزة البدن الـ 9:</label>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-thin">
-                  {ORGAN_CATEGORIES.map((cat) => (
+                  {ORGAN_CATEGORIES.map((cat: any) => (
                     <button
                       key={cat.id}
                       type="button"
@@ -3914,7 +3914,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
               )}
               {/* شبكة بطاقات التخصصات (تم مسح وإلغاء الأسعار كلياً منها) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[50vh] overflow-y-auto p-1">
-                {filteredPresets.map((p) => (
+                {filteredPresets.map((p: any) => (
                   <button
                     key={p.id}
                     type="button"
@@ -3996,11 +3996,11 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     <span>🧬 حدد العضو المصاب بالأورام أو التكيسات الصلبة إجبارياً:</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs font-bold">
-                    {CANCER_SUBTYPES.filter((sub) => {
+                    {CANCER_SUBTYPES.filter((sub: any) => {
                       if ((patientGender === "male_adult" || patientGender === "child_boy") && sub.id === "breast_ovary") return false;
                       if ((patientGender === "female_adult" || patientGender === "child_girl") && sub.id === "prostate_urinary") return false;
                       return true;
-                    }).map((sub) => (
+                    }).map((sub: any) => (
                       <button
                         key={sub.id}
                         type="button"
@@ -4027,7 +4027,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     { id: "male_adult", label: "رجل بالغ", icon: "👨" },
                     { id: "child_boy", label: "طفل (ذكر)", icon: "👶" },
                     { id: "child_girl", label: "طفلة (أنثى)", icon: "👧" }
-                  ].map((g) => (
+                  ].map((g: any) => (
                     <button
                       key={g.id}
                       type="button"
@@ -4074,7 +4074,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     { id: "mild_constipation", label: "إمساك خفيف 🟡", note: "(تليين بالسكنجبين)" },
                     { id: "normal", label: "طبيعي 🟢", note: "(امتصاص منتظم)" },
                     { id: "watery_diarrhea", label: "إسهال مائي 🌊", note: "(يستوجب سفوف الدبغ)" }
-                  ].map((b) => (
+                  ].map((b: any) => (
                     <button
                       key={b.id}
                       type="button"
@@ -4110,7 +4110,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       { id: "white_milky", label: "⚪ أبيض حليبي / شاحب غليظ", note: "(بلغمي / برودة ورطوبة)" },
                       { id: "saffron_orange", label: "🟧 أصفر ناري زعفراني", note: "(صفراوي / حرارة كبد)" },
                       { id: "black_muddy", label: "🟤 كدر سوداوي مائل للترسبات", note: "(سوداوي محترق)" }
-                    ].map((uc) => (
+                    ].map((uc: any) => (
                       <button
                         key={uc.id}
                         type="button"
@@ -4134,7 +4134,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     {[
                       { id: "clear_no_foam", label: "✨ صافٍ بدون رغوة", note: "(امتصاص كلي سليم)" },
                       { id: "foamy_turbid", label: "🧼 رغوة كثيفة مع عكارة", note: "(مؤشر سكري/أملاح/بروتين)" }
-                    ].map((uf) => (
+                    ].map((uf: any) => (
                       <button
                         key={uf.id}
                         type="button"
@@ -4160,7 +4160,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       { id: "white_coat", label: "⚪ طلاء أبيض", note: "(بلغمي)" },
                       { id: "yellow_coat", label: "🟡 طلاء أصفر", note: "(صفراوي)" },
                       { id: "black_cracks", label: "🟤 تشققات جافة", note: "(سوداوي)" }
-                    ].map((tc) => (
+                    ].map((tc: any) => (
                       <button
                         key={tc.id}
                         type="button"
@@ -4432,7 +4432,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         { name: "خل تفاح عضوي مخمر 500مل", benefit: "إكسير السكنجبين اليومي على الريق بدون عسل" }
                       ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       : (() => {
-                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find(p=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
+                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find((p: any)=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
                         if (activePreset.id === "cancer_tumors" && items && !isMasterFormulaDecision) {
                           items = items.map((item: any, idx: number) => {
                             if (idx === 0 || idx === 1) {
@@ -4525,7 +4525,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                             <span>🟢 المسموحات والأغذية النافعة (الجابرة لطبع المرض):</span>
                           </h5>
                           <ul className="list-disc list-inside space-y-0.5 text-[11px] font-medium text-emerald-900">
-                            {activePreset.dietaryAllowed.map((item, idx) => (
+                            {activePreset.dietaryAllowed.map((item: any, idx: number) => (
                               <li key={idx}>{item}</li>
                             ))}
                           </ul>
@@ -4537,7 +4537,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                             <span>🔴 الممنوعات والأغذية الضارة (المولدة للخلط الرديء):</span>
                           </h5>
                           <ul className="list-disc list-inside space-y-0.5 text-[11px] font-medium text-rose-900">
-                            {activePreset.dietaryForbidden.map((item, idx) => (
+                            {activePreset.dietaryForbidden.map((item: any, idx: number) => (
                               <li key={idx}>{item}</li>
                             ))}
                           </ul>
