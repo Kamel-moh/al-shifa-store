@@ -4434,7 +4434,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       : (() => {
                         let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find(p=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
                         if (activePreset.id === "cancer_tumors" && items && !isMasterFormulaDecision) {
-                          items = items.map((item, idx) => {
+                          items = items.map((item: any, idx: number) => {
                             if (idx === 0 || idx === 1) {
                               if (selectedCancerSubtypeId === "colon_gi") {
                                 return idx === 0 
