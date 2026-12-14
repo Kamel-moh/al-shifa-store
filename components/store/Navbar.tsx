@@ -36,7 +36,7 @@ export default function Navbar({
   onOpenRecipes,
   onOpenSimpleRecipes,
   categories,
-  totalProductsCount = 162,
+  totalProductsCount = 170,
 }: NavbarProps) {
   const activeSearch = searchQuery || searchTerm;
   const handleCategoryClick = onCategorySelect || onSelectCategory || (() => {});
@@ -73,24 +73,19 @@ export default function Navbar({
         count: c.productsCount || c.productCount || c.count || 0,
       }));
 
-  const marqueeItems = (
+    const marqueeItems = (
     <>
       <span className="flex items-center gap-1.5 shrink-0 bg-amber-950/60 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-sm font-black">
         <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
       </span>
       <span className="text-amber-400/50">•</span>
 
-      <span className="flex items-center gap-1.5 shrink-0">
-        <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
-      </span>
-      <span className="text-amber-400/50">•</span>
-      
       <button 
         type="button"
         onClick={() => handleConsultClick()}
         className="flex items-center gap-1.5 shrink-0 hover:text-amber-300 transition-colors cursor-pointer text-amber-200 underline decoration-amber-400/50"
       >
-        <span>🩺</span> <span>الاستشارة السريرية الذكية: تشخيص وفرز أخلاطي لـ 54 تخصصاً علاجياً مع كراسة الشفاء A4</span>
+        <span>🩺</span> <span>الاستشارة السريرية الذكية: تشخيص وفرز أخلاطي لـ 58 تخصصاً علاجياً مع كراسة الشفاء A4</span>
       </button>
       <span className="text-amber-400/50">•</span>
 
@@ -101,6 +96,11 @@ export default function Navbar({
       >
         <span>💡</span> <span>مكتبة الوصفات السريعة والإسعافات المنزلية للأعراض اليومية</span>
       </button>
+      <span className="text-amber-400/50">•</span>
+
+      <span className="flex items-center gap-1.5 shrink-0">
+        <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
+      </span>
       <span className="text-amber-400/50">•</span>
 
       <span className="flex items-center gap-1.5 shrink-0">
@@ -260,19 +260,19 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* 3. Category Filter Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 pb-2.5 overflow-x-auto scrollbar-none flex items-center gap-2 border-t border-slate-800/90 pt-2">
+      {/* 3. Category Filter Navigation Bar - 2 Rows Grid (No Horizontal Scroll) */}
+      <div className="max-w-7xl mx-auto px-4 pb-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 border-t border-slate-800/90 pt-2 w-full">
         <button
           type="button"
           onClick={() => handleCategoryClick("all")}
           className={
             selectedCategory === "all"
-              ? "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer border bg-emerald-600 text-white border-emerald-400 shadow-md font-black"
-              : "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer border bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+              ? "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-emerald-600 text-white border-emerald-400 shadow-md font-black"
+              : "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
           }
         >
           <span>🌐 كافة الأقسام الـ 7</span>
-          <span className="bg-slate-950/50 px-1.5 py-0.5 rounded-md text-[10px] text-amber-300 font-mono">
+          <span className="bg-slate-950/50 px-1.5 py-0.5 rounded-md text-[10px] text-amber-300 font-mono shrink-0">
             {totalProductsCount} صنفاً
           </span>
         </button>
@@ -286,14 +286,14 @@ export default function Navbar({
               onClick={() => handleCategoryClick(cat.id)}
               className={
                 isSelected
-                  ? "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer border bg-emerald-600 text-white border-emerald-400 shadow-md font-black"
-                  : "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer border bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
+                  ? "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-emerald-600 text-white border-emerald-400 shadow-md font-black"
+                  : "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
               }
             >
               <span>{cat.icon}</span>
-              <span>{cat.name || cat.title}</span>
+              <span className="truncate text-[11px] sm:text-xs">{cat.name || cat.title}</span>
               {cat.count !== undefined && (
-                <span className="bg-slate-950/50 px-1.5 py-0.5 rounded-md text-[10px] text-amber-300 font-mono">
+                <span className="bg-slate-950/50 px-1.5 py-0.5 rounded-md text-[10px] text-amber-300 font-mono shrink-0">
                   {cat.count}
                 </span>
               )}

@@ -151,7 +151,19 @@ export default function SimpleRecipesModal({
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+              const val = e.target.value;
+              setSearchQuery(val);
+              if (val.trim()) {
+                const q = val.trim().toLowerCase();
+                const matched = recipes.find((r) =>
+                  r.title.toLowerCase().includes(q) ||
+                  r.symptoms.some((s) => s.toLowerCase().includes(q)) ||
+                  r.ingredients.some((i) => i.name.toLowerCase().includes(q))
+                );
+                if (matched) setSelectedRecipeId(matched.id);
+              }
+            }}
               placeholder="🔍 ابحث عن أي عرض أو دواء (مثال: عيون، تراخوما، قولون، زكام، إزالة شعر، أرق...)..."
               className="w-full bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-100 text-xs sm:text-sm rounded-2xl py-2.5 pr-10 pl-10 outline-none placeholder:text-slate-500 transition-all shadow-inner"
             />
@@ -183,6 +195,7 @@ export default function SimpleRecipesModal({
                   type="button"
                   onClick={() => {
                     setSelectedCategory(cat.id);
+                    setSearchQuery("");
                     // Automatically select first recipe in this new category
                     const matched = recipes.find((r) => cat.id === "all" || r.category === cat.id);
                     if (matched) setSelectedRecipeId(matched.id);

@@ -406,6 +406,165 @@ export interface ConsultationPreset {
 }
 
 export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
+  {
+    "id": "male_libido_erection",
+    "title": "ضعف الرغبة والشهوة والانتصاب الشرياني للرجال",
+    "icon": "⚡",
+    "symptom": "برودة وركود البلغم بالمسارات الشريانية والعصبية العجزية (ضعف القوة والانتصاب وقلة الشهوة الذكورية)",
+    "recommendedProductName": "معجون الجنسنج والملكات وترياق التروية الذكرية التسخيني",
+    "recommendedProductPrice": 3200,
+    "consultationFee": 0,
+    "protocolType": "single_formula",
+    "keywords": ["انتصاب", "ضعف جنسي", "شهوة", "رغبة", "قضيب", "تضخيم", "تروية ذكورية", "قوة ذكورية", "عجز", "برود جنسي"],
+    "temperament": "بارد رطب بلغمي بالمسالك والعروق (تعديل وركود المسارات وتنشيط الحرارة الغريزية)",
+    "dosage": "تناول ملعقة صغيرة من المعجون قبل الوجبات بـ 20 دقيقة، مع الدهن الموضعي بمركب الزيوت التسخينية ليلاً.",
+    "safety": "مراعاة شرب السكنجبين الدافئ والامتناع عن المقليات والأطعمة الاصطناعية طيلة الكورس.",
+    "explanation": "بروتوكول علاج وصيانة معتمد تحت مسؤولية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات موزونة بعناية تحتوى على معجون الجنسنج والملكات 250غ و مركب زيوت التروية والتسخين 100مل بعسل السدر المعتق.",
+    "preparationMethod": "تناول ملعقة صغيرة من المعجون صباحاً ومساءً مع الدهن الموضعي العجزي ليلاً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد وكشط الفضول بإكسير السكنجبين الدافئ 15 يوماً.",
+      "المرحلة 2: إرساء العلاج التخصصي والتأسيس للبدن من اليوم 16."
+    ],
+    "externalTreatments": {
+      "ointment": "دهن أسفل الظهر والعانة بمركب زيوت التروية التسخينية."
+    },
+    "dietaryAllowed": ["الجرجير والمكسرات", "عسل السدر والمعاجين", "شوربة الشعير واللحم الضأن", "زيت الزيتون"],
+    "dietaryForbidden": ["المقليات والزيوت المهدرجة", "المشروبات الغازية", "السكر الأبيض", "الأطعمة الباردة الاصطناعية"],
+    "herbalItems": [
+      { "name": "معجون الجنسنج والملكات وترياق التروية الذكرية 250غ", "benefit": "تنشيط الهرمونات والتروية الشريانية القوية وجلب الشهوة" },
+      { "name": "مركب زيوت التروية والتسخين التخصصي 100مل", "benefit": "جذب الدم وتنشيط المسارات العصبية الذكورية" },
+      { "name": "عسل سدر محلي معتق 1كغ", "benefit": "الحامل والناقل الشافي للمكونات وتأسيس غشاء البطانة" }
+    ]
+  },
+  {
+    "id": "female_vaginal_tightening",
+    "title": "ضعف الرغبة والبرود الجنسي وترهل وجفاف الرحم والمهبل",
+    "icon": "🌸",
+    "symptom": "رطوبات بلغمية ركامية واسترخاء بأنسجة الأرحام (برود جنسي، ترهل المهبل، وجفاف الإفرازات الطبيعية)",
+    "recommendedProductName": "معجون القطف والبردقوش والترياق النسائي + مركب مغطس العفص وقشر الرمان لتضييق الرحم",
+    "recommendedProductPrice": 3000,
+    "consultationFee": 0,
+    "protocolType": "single_formula",
+    "keywords": ["برود جنسي", "رغبة نسائية", "تضييق المهبل", "ترهل الرحم", "مهبل", "رطوبات أرحام", "جفاف مهبلي", "شد الرحم", "تضييق"],
+    "temperament": "بارد رطب بلغمي بالأرحام (تجفيف الرطوبات الزائدة وإعادة الانقباض والشد والحرارة)",
+    "dosage": "تناول ملعقة صغيرة من المعجون قبل الوجبات بـ 20 دقيقة، مع عمل مغطس الأعشاب الدافئ مرتين أسبوعياً.",
+    "safety": "مراعاة شرب السكنجبين الدافئ والامتناع عن الحليب والأجبان الدسمة والمقليات.",
+    "explanation": "بروتوكول علاج وصيانة معتمد تحت مسؤولية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات موزونة بعناية تحتوى على معجون القطف والبردقوش 250غ و تركيبة مغطس العفص وقشر الرمان 200غ بعسل السدر المعتق.",
+    "preparationMethod": "تناول ملعقة صغيرة من المعجون صباحاً ومساءً مع مغطس الأعشاب الدافئ مرتين أسبوعياً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد وكشط الفضول بإكسير السكنجبين الدافئ 15 يوماً.",
+      "المرحلة 2: إرساء العلاج التخصصي والمغطس التضييقي من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغطس العفص وقشر الرمان والآس الدافئ لتضييق وشد الأنسجة."
+    },
+    "dietaryAllowed": ["الخضار المبخرة", "شوربة الشعير", "عسل الدغموس", "زيت الزيتون", "اليانسون والبردقوش"],
+    "dietaryForbidden": ["المقليات", "المشروبات الغازية", "السكر الأبيض", "الحليب والأجبان الدسمة"],
+    "herbalItems": [
+      { "name": "معجون القطف والبردقوش والترياق النسائي 250غ", "benefit": "تنظيف الرحم وتعديل الهرمونات وتنشيط الرغبة الأنثوية" },
+      { "name": "تركيبة مغطس العفص وقشر الرمان والآس التضييقي 200غ", "benefit": "تجفيف الرطوبات الزائدة وإعادة الانقباض والصلابة لأنسجة الرحم والمهبل" },
+      { "name": "عسل سدر محلي معتق 1كغ", "benefit": "الحامل والناقل الشافي للمكونات وتغسيل البطانة الرحمية" }
+    ]
+  },
+  {
+    "id": "female_body_shaping",
+    "title": "تكبير وتسمين الأرداف والثدي وتنشيط المعالم الأنثوية",
+    "icon": "✨",
+    "symptom": "نقص التغذية الدموية وضعف الحرارة الغريزية بالمواضع الأنثوية (ضمور الثدي والأرداف وجفاف البشرة)",
+    "recommendedProductName": "مركب زيوت القطران والحلبة والسمسم للتمسيد + زبدة الشيا المعتقة",
+    "recommendedProductPrice": 2900,
+    "consultationFee": 0,
+    "protocolType": "single_formula",
+    "keywords": ["تكبير الثدي", "تكبير الأرداف", "تسمين المناطق الأنثوية", "شد الثدي", "أرداف", "ثدي", "تجميل أنثوي", "تسمين"],
+    "temperament": "بارد يابس أو ضعيف التروية (جذب الدم وتغذية الأنسجة الأنثوية وتسمينها موضعياً)",
+    "dosage": "تدليك الموضع بمركب الزيوت الدافئة بحركات دائرية لمدة 10 دقائق يومياً ليلاً بعد عمل الحجامة الجافة (الشفط الدافي).",
+    "safety": "الالتزام بالتسخين الموضعي الخفيف وعدم التعرض للهواء البارد بعد التمسيد.",
+    "explanation": "بروتوكول علاج وصيانة معتمد تحت مسؤولية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات موزونة بعناية تحتوى على مركب زيوت القطران والحلبة والسمسم 150مل و زبدة الشيا المعتقة 100غ.",
+    "preparationMethod": "تدليك الموضع بالزيوت الدافئة ليلاً مع تطبيق زبدة الشيا لترطيب الأنسجة.",
+    "protocolStages": [
+      "المرحلة 1: التمهيد المباشر وتفتيح السدد بالسكنجبين الدافئ.",
+      "المرحلة 2: التمسيد الزيتي والحجامة الجافة لتسمين الموضع."
+    ],
+    "externalTreatments": {
+      "ointment": "دهن وتمسيد الموضع بمركب زيوت القطران والحلبة والسمسم."
+    },
+    "dietaryAllowed": ["السمسم والسمسمية", "الحلبة بالعسل", "المكسرات النيئة", "شوربة الشعير", "التين والزبيب"],
+    "dietaryForbidden": ["المقليات", "المشروبات الغازية", "السكر الأبيض"],
+    "herbalItems": [
+      { "name": "مركب زيوت القطران والحلبة والسمسم للتسمين 150مل", "benefit": "تغذية الأنسجة الأنثوية وجذب الدم وتنشيط النمو الموضعي" },
+      { "name": "زبدة الشيا المعتقة بزيت الورد 100غ", "benefit": "ترطيب وتنعيم وشد البشرة ومنع الترهلات" }
+    ]
+  },
+
+  {
+    "id": "snoring",
+    "title": "الشخير وانسداد مجرى النفس البلغمي",
+    "icon": "😴",
+    "symptom": "بارد رطب بلغمي بالرأس والمجاري التنفسية (تصفية البلغم وفتح انسداد مجرى النفس وترطيب النوم)",
+    "recommendedProductName": "مغلي المسهل وسفوف الترياق التساعي + قطرة زيت الحبة السوداء والقسط الهندي + الشاي المنقي",
+    "recommendedProductPrice": 3600,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": [
+      "شخير",
+      "الشخير",
+      "انسداد النفس",
+      "اختناق النوم",
+      "صوت النوم",
+      "توقف التنفس",
+      "بلغم الرأس",
+      "انقطاع النفس"
+    ],
+    "temperament": "بارد رطب بلغمي بالرأس والمجاري التنفسية (تصفية البلغم وتفتيح مجرى النفس)",
+    "dosage": "تناول الجرعة التخصصية ملعقة صغيرة من السفوف قبل الوجبات بـ 20 دقيقة مع شرب إكسير السكنجبين الدافئ صباحاً على الريق، واستعمال قطرة الأنف (قطرتان في كل فتحة) صباحاً ومساءً قبل النوم بساعة.",
+    "safety": "تنبيه سريري إجباري: الامتناع التام عن الأكل بعد صلاة المغرب (إلغاء عشاء الليل) لمنع صعود الأبخرة البلغمية إلى الرأس والمجاري التنفسية أثناء النوم.",
+    "explanation": "بروتوكول علاج وصيانة معتمد تحت مسؤولية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات ترياقية وزيوت منقية مجربة تحتوى على السنا مكي، التمر الهندي، السفوف الترياقي التساعي (حبة بركة، مر، كمون، إهليلج أصفر وأسود، لبان ذكر، صمغ عربي، قسط هندي، زنجبيل)، قطرة زيت الحبة السوداء والقسط الهندي، وشاي الأعشاب المنقي (زعتر، مليسة، بابونج) بعسل السدر المعتق.",
+    "preparationMethod": "مزج المفردات الناعمة في العسل المعتق وتناول الجرعة صباحاً ومساءً مع القطرة الأنفية والالتزام بحمية إلغاء العشاء.",
+    "protocolStages": [
+      "المرحلة 1: التليين بالسنا مكي والتمر الهندي + تفتيح السدد بالسكنجبين (الأيام 1 ➔ 15).",
+      "المرحلة 2: الترياق الأعظم المخصص والتأسيس (ابتداءً من اليوم 16) بالسفوف والقطرة والشاي."
+    ],
+    "externalTreatments": {
+      "washSolution": "قطرة زيت الحبة السوداء المعصور على البارد وزيت القسط الهندي في الأنف (قطرتان صباحاً ومساءً).",
+      "ointment": "دهان فروة الرأس والجبين بمرهم زيت البابونج وزيت الورد."
+    },
+    "dietaryAllowed": [
+      "الخضار المبخرة",
+      "شوربة الشعير",
+      "عسل السدر",
+      "زيت الزيتون"
+    ],
+    "dietaryForbidden": [
+      "المقليات",
+      "المشروبات الغازية",
+      "السكر الأبيض",
+      "الوجبات التأخيرية بعد صلاة المغرب"
+    ],
+    "herbalItems": [
+      {
+        "name": "سفوف الترياق التساعي التخصصي 100غ",
+        "benefit": "قطع البلغم وتطهير الشعب والمجاري الهوائية وإزالة ركود الرأس"
+      },
+      {
+        "name": "قطرة زيت الحبة السوداء وزيت القسط الهندي 50مل",
+        "benefit": "تفتيح انسداد مجرى الأنف والمسالك الهوائية ومنع خنق النوم"
+      },
+      {
+        "name": "توليفة شاي الأعشاب المنقي 150غ",
+        "benefit": "تهدئة الأعصاب وتليين المجاري التنفسية وتصفية الصوت"
+      },
+      {
+        "name": "عسل سدر محلي معتق 1كغ",
+        "benefit": "الحامل والناقل الشافي للمكونات وتأسيس غشاء البطانة وتنعيم الحرارة"
+      }
+    ],
+    "clinicalNotes": "يُحظر التراخي في شرط الامتناع عن الطعام بعد المغرب لتجنب صعود الأبخرة إلى الرأس.",
+    "pulseAndTongueDiagnosis": "النبض: بطيء لزج. اللسان: طلاء أبيض بلغمي ثخين."
+  },
 {
   "id": "skin_peeling_whitening_mask",
   "title": "قناع سكر النبات وقشور الفواكه لتفتيح وتقشير البشرة وتصفيتها",
@@ -1267,6 +1426,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "full_protocol",
     "keywords": [
+      "شخير",
+      "الشخير",
       "ربو",
       "صدر",
       "تنفس",
@@ -1700,6 +1861,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "single_formula",
     "keywords": [
+      "شخير",
+      "الشخير",
       "أرق",
       "توتر",
       "وسواس",
@@ -2367,6 +2530,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "single_formula",
     "keywords": [
+      "شخير",
+      "الشخير",
       "جيوب",
       "أنفية",
       "انسداد",
@@ -2889,10 +3054,383 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "clinicalNotes": "تحديد حالة القولون بالخطوة 2 إجباري لضبط المسهل والتليين.",
     "pulseAndTongueDiagnosis": "النبض: متزن بحسب الطبع. اللسان: مرطب بحسب الخلط."
   }
+,
+{
+    "id": "recurrent_miscarriage",
+    "title": "الإسقاط المتكرر وحفظ الأجنة وتقوية الرحم البارد",
+    "icon": "👶",
+    "symptom": "بارد رطب بالأرحام (شد القوة الممسكة للرحم وتثبيت الأجنة وتدفئة الأرحام)",
+    "recommendedProductName": "معجون صمغ العربي والعفص ومسك الغزال والترياق الحافظ",
+    "recommendedProductPrice": 4100,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["إسقاط", "تكرر", "جنين", "أجنة", "حفظ", "ثبات", "رحم", "بارد", "ممسكة", "إجهاض"],
+    "temperament": "بارد رطب بالأرحام (شد القوة الممسكة للرحم وتثبيت الأجنة وتدفئة الأرحام)",
+    "dosage": "تناول الجرعة التخصصية ملعقة صغيرة صباحاً ومساءً بعسل السدر المعتق.",
+    "safety": "مراعاة شرب السكنجبين الدافئ والامتناع عن الإجهاد البدني والمقليات طيلة الكورس.",
+    "explanation": "بروتوكول سريري حافظ ومثبت للأجنة بحفظ القوة الممسكة للأرحام وفق المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات موزونة تحتوى على صمغ عربي منقى 100غ وعفص يمني 80غ ومسك غزال صافي 5غ بعسل السدر المعتق.",
+    "preparationMethod": "مزج المفردات الناعمة بالعسل المعتق وتناول ملعقة صغيرة صباحاً ومساءً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد وكشط الفضول بإكسير السكنجبين الدافئ 15 يوماً.",
+      "المرحلة 2: إرساء العلاج التخصصي والتأسيس للبدن من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي الأعشاب القابضة.",
+      "ointment": "دهن أسفل الظهر بزيت الضرو والبنفسج الدافئ."
+    },
+    "herbalItems": [
+      { "name": "معجون الصمغ العربي والعفص الحافظ", "benefit": "تقوية القوة الممسكة للرحم وتثبيت بطانة الجنين" },
+      { "name": "عسل سدر محلي معتق", "benefit": "تغذية الحرارة الغريزية وطاقة الأرحام" }
+    ],
+    "clinicalNotes": "يُحظر الفصد والحجامة الدموية لحفظ رصيد الدم والجنين.",
+    "pulseAndTongueDiagnosis": "النبض: بطيء ضعيف. اللسان: مرطب شاحب."
+  },
+  {
+    "id": "varicocele_epididymitis",
+    "title": "دوالي الخصيتين وتورم البربخ واحتقان الخصية",
+    "icon": "👶",
+    "symptom": "حار يابس صفراوي بالأوردة التناسلية (تفكيك احتقان الخصية والأوردة وفتح السدد)",
+    "recommendedProductName": "مرهم كستناء الخيل وزيت السرو والزيوت القابضة للخصية",
+    "recommendedProductPrice": 3800,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["دوالي", "خصية", "خصيتين", "بربخ", "احتقان", "تورم", "خصية", "عروق"],
+    "temperament": "حار يابس صفراوي بالأوردة التناسلية (تفكيك احتقان الخصية والأوردة وفتح السدد)",
+    "dosage": "تناول الجرعة التخصصية ملعقة صغيرة قبل الوجبة بـ 20 دقيقة مع الدهن الموضعي ليلاً.",
+    "safety": "الامتناع عن الوقوف الطويل والأطعمة الحارة والمقليات.",
+    "explanation": "بروتوكول لتفكيك احتقان الأوردة التناسلية وتقوية عود الدم الوريدي.",
+    "recipeDetails": "مفردات موزونة تحتوي على مرهم كستناء الخيل 120غ وزيت السرو والبندق 150مل بعسل السدر المعتق.",
+    "preparationMethod": "الدهن الموضعي الخفيف من الأسفل إلى الأعلى يومياً ليلاً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد وكشط الفضول بإكسير السكنجبين الدافئ 15 يوماً.",
+      "المرحلة 2: الترياق التخصصي والدهن الموضعي من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي السرو والبابونج الدافئ.",
+      "ointment": "مرهم كستناء الخيل وزيت السرو."
+    },
+    "herbalItems": [
+      { "name": "زيت السرو والبندق القابض", "benefit": "تقوية جدران أوردة الخصية وتفتيت الاحتقان" },
+      { "name": "عسل سدر محلي معتق", "benefit": "تغذية الحرارة الغريزية والتروية" }
+    ],
+    "clinicalNotes": "مراقبة التروية والابتعاد عن الإجهاد البدني.",
+    "pulseAndTongueDiagnosis": "النبض: متشنج. اللسان: مرطب أصفر."
+  },
+  {
+    "id": "pcos_prolactin",
+    "title": "تكيس المبايض (PCOS) وارتفاع هرمون الحليب البرولاكتين",
+    "icon": "👶",
+    "symptom": "بارد رطب بلغمي بالمبيض والغدة (مذيب للتكيسات ومعدل للهرمونات الأنثوية)",
+    "recommendedProductName": "إكسير البردقوش والقريص الملكي ومقطر الميرمية",
+    "recommendedProductPrice": 3600,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["تكيس", "مبايض", "برولاكتين", "هرمون", "حليب", "دورة", "انتظام"],
+    "temperament": "بارد رطب بلغمي بالمبيض والغدة (مذيب للتكيسات ومعدل للهرمونات الأنثوية)",
+    "dosage": "شرب فنجان من مقطر البردقوش والميرمية قبل الوجبات بـ 20 دقيقة.",
+    "safety": "تجنب المشتقات الحليبية والسكريات الاصطناعية طوال الكورس.",
+    "explanation": "بروتوكول سريري لإذابة التكيسات وتعديل إفراز هرمون البرولاكتين النخامي.",
+    "recipeDetails": "مستحلب البردقوش والقريص وزهر البابونج بعسل السدر المعتق.",
+    "preparationMethod": "شرب المستحلب الدافئ مرتين يومياً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: إكسير الهرمونات والتأسيس من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي البابونج الخارجي.",
+      "ointment": "دهن المبيضين بزيت حبة البركة الدافئ."
+    },
+    "herbalItems": [
+      { "name": "مستحلب البردقوش والقريص الملكي", "benefit": "تعديل الهرمونات الأنثوية وتذويب تكيسات المبايض" },
+      { "name": "مقطر الميرمية والبابونج", "benefit": "تنظيم الدورة الشهرية وتخفيض البرولاكتين" }
+    ],
+    "clinicalNotes": "فحص دوري للمبايض بالسونار.",
+    "pulseAndTongueDiagnosis": "النبض: بطيء لزج. اللسان: طلاء أبيض."
+  },
+  {
+    "id": "fibroids_endometriosis",
+    "title": "ألياف الرحم واللحميات الرحمية والبطانة المهاجرة",
+    "icon": "👶",
+    "symptom": "سوداوي بارد يابس بالجدار الرحمي (تذويب الكتلة الليفية وتطهير نزيف البطانة)",
+    "recommendedProductName": "معجون القطف الجبلي وصمغ الأشق وزيوت التسخين الغولية الـ 19",
+    "recommendedProductPrice": 4800,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["ألياف", "لحميات", "رحم", "بطانة", "مهاجرة", "ورم", "نزيف", "أشق", "قطف"],
+    "temperament": "سوداوي بارد يابس بالجدار الرحمي (تذويب الكتلة الليفية وتطهير نزيف البطانة)",
+    "dosage": "تناول ملعقة صغيرة من معجون القطف والأشق صباحاً ومساءً.",
+    "safety": "الامتناع التام عن المعلبات واللحوم المصنعة والمقليات.",
+    "explanation": "منظومة ترياقية لتفكيك التكتلات الليفية واللحمية بالجدار الرحمي.",
+    "recipeDetails": "معجون القطف الجبلي وصمغ الأشق والبردقوش بعسل الدغموس الجبلي المعتق.",
+    "preparationMethod": "مزج المكونات وتناول الجرعة صباحاً ومساءً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: المنظومة العلاجية المزدوجة من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي قشور الرمان والعفص.",
+      "ointment": "زيوت الغولة الـ 19 للتسخين الموضعي."
+    },
+    "herbalItems": [
+      { "name": "معجون القطف الجبلي وصمغ الأشق", "benefit": "تذويب الألياف واللحميات السوداوية بالرحم" },
+      { "name": "عسل الدغموس الجبلي المعتق", "benefit": "تفكيك التكتلات والحرارة الشافية" }
+    ],
+    "clinicalNotes": "متابعة حجم الألياف واللحميات.",
+    "pulseAndTongueDiagnosis": "النبض: صلب متشنج. اللسان: تشققات جافة."
+  },
+  {
+    "id": "fallopian_blockage",
+    "title": "انسداد قنوات فالوب والالتصاقات الرحمية",
+    "icon": "👶",
+    "symptom": "بلغمي لزج مغلق للمجاري التناسلية (تفتيح سدد قنوات فالوب وإذابة الالتصاقات)",
+    "recommendedProductName": "بخاخ مقطر القسط الهندي ومغلي الميموزا والزيوت المفتحة",
+    "recommendedProductPrice": 4200,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["فالوب", "انسداد", "التصاقات", "قنوات", "رحم", "سدد", "قسط"],
+    "temperament": "بلغمي لزج مغلق للمجاري التناسلية (تفتيح سدد قنوات فالوب وإذابة الالتصاقات)",
+    "dosage": "تناول ملعقة صغيرة صباحاً ومساءً مع الحقن الرحمي اللطيف بمقطر القسط.",
+    "safety": "مراعاة النظافة والتنقية بالسكنجبين.",
+    "explanation": "بروتوكول سريري المنهج بلال حمادي لتفتيح انسداد الأنابيب وإذابة الالتصاقات.",
+    "recipeDetails": "مقطر القسط الهندي النقي ومستخلص اللبان الذكر بعسل السدر.",
+    "preparationMethod": "شرب الدواء مع الحقن الرحمي بمقطر القسط الدافئ.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد 15 يوماً.",
+      "المرحلة 2: الترياق المفتح للقنوات من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مقطر القسط الهندي الدافئ.",
+      "ointment": "دهن الحوض بزيت القسط والحرمل."
+    },
+    "herbalItems": [
+      { "name": "مقطر القسط الهندي واللبان", "benefit": "تفتيح انسداد قنوات فالوب وإذابة الالتصاقات" },
+      { "name": "عسل سدر محلي معتق", "benefit": "تغذية التروية والحرارة الغريزية" }
+    ],
+    "clinicalNotes": "فحص بالأشعة الصبغية بعد نهاية الكورس.",
+    "pulseAndTongueDiagnosis": "النبض: بطيء لزج. اللسان: طلاء أبيض."
+  },
+  {
+    "id": "rheumatism_rheumatoid",
+    "title": "الروماتيزم والروماتويد والتهاب المفاصل المزمن",
+    "icon": "🦶",
+    "symptom": "حار يابس أو بلغمي بارد ببطانة المفاصل (تعديل مناعة المفاصل وتسكين الالتهاب)",
+    "recommendedProductName": "معجون سورنجان وحبة البركة ومرهم الحرمل والضرو",
+    "recommendedProductPrice": 4300,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["روماتيزم", "روماتويد", "مفاصل", "التهاب", "مناعة", "سورنجان", "أصابع"],
+    "temperament": "حار يابس أو بلغمي بارد ببطانة المفاصل (تعديل مناعة المفاصل وتسكين الالتهاب)",
+    "dosage": "ملعقة صغيرة قبل الوجبة بـ 20 دقيقة مع الدهن الموضعي.",
+    "safety": "تجنب الرطوبة والبرودة والمشروبات الغازية.",
+    "explanation": "بروتوكول سريري لتسكين التهاب المفاصل الأخلاطي وتنقية الفضول.",
+    "recipeDetails": "سورنجان حلو منقى 80غ وحبة البركة 100غ بعسل السدر المعتق.",
+    "preparationMethod": "مزج المفردات وتناولها صباحاً ومساءً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: الكورس التخصصي من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي الحرمل والبابونج.",
+      "ointment": "مرهم الحرمل والضرو الجبلي."
+    },
+    "herbalItems": [
+      { "name": "معجون السورنجان وحبة البركة", "benefit": "تسكين التهاب المفاصل الأخلاطي وتعديل المناعة" },
+      { "name": "مرهم الحرمل والضرو الجبلي", "benefit": "تسكين آلام المفاصل وفك التيبس" }
+    ],
+    "clinicalNotes": "متابعة تحليل الـ ESR و Factor Rheumatoid.",
+    "pulseAndTongueDiagnosis": "النبض: متشنج سريع. اللسان: طلاء أصفر/أبيض."
+  },
+  {
+    "id": "sciatica",
+    "title": "عرق النسا والتشنج العصبي الوركي",
+    "icon": "🦶",
+    "symptom": "بارد يابس بالعصب الوركي (مخدر ومسكن لألم العصب الوركي وتنشيط التروية)",
+    "recommendedProductName": "مرهم الحرمل والضرو الجبلي وزيت الخردل الساخن",
+    "recommendedProductPrice": 3700,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["عرق", "نسا", "وركي", "عصب", "فخذ", "تشنج", "حرمل", "ضرو"],
+    "temperament": "بارد يابس بالعصب الوركي (مخدر ومسكن لألم العصب الوركي وتنشيط التروية)",
+    "dosage": "دهن مسار العصب الوركي من أعلى الورك إلى القدم ليلاً.",
+    "safety": "تجنب التيارات الهوائية الباردة والجلوس المائل.",
+    "explanation": "بروتوكول سريري لتسكين ألم العصب الوركي الشديد ورفع انضغط الفقرات.",
+    "recipeDetails": "زيت الحرمل 20مل وزيت الضرو الجبلي 40مل وشمع العسل 50غ.",
+    "preparationMethod": "الدهن الدافئ المسائي مع التغطية برباط دافئ.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: الدهن والترياق التخصصي من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي الخردل والخل للرجلين.",
+      "ointment": "مرهم الحرمل والضرو الجبلي."
+    },
+    "herbalItems": [
+      { "name": "مرهم الحرمل والضرو الجبلي", "benefit": "تسكين مخدر لألم العصب الوركي وترميم غضاريف الفقرات" },
+      { "name": "زيت الخردل المعصور على البارد", "benefit": "تنشيط التروية الدموية الشريانية" }
+    ],
+    "clinicalNotes": "الحجامة على الأخدعين والكاهل ومسار العصب.",
+    "pulseAndTongueDiagnosis": "النبض: صلب مشدود. اللسان: تشققات جافة."
+  },
+  {
+    "id": "disc_herniation",
+    "title": "الانزلاق الغضروفي والدسك وآلام الظهر والفقرات",
+    "icon": "🦶",
+    "symptom": "بارد يابس بالفقرات والغضاريف (ترميم غضاريف الفقرات وتخفيف انضغط العصب)",
+    "recommendedProductName": "مرهم زيوت الغولة الـ 19 للتسخين وزيت الكولاجين العلاجي",
+    "recommendedProductPrice": 4600,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["دسك", "انزلاق", "غضروفي", "فقرات", "ظهر", "رقبة", "كولاجين", "غولة"],
+    "temperament": "بارد يابس بالفقرات والغضاريف (ترميم غضاريف الفقرات وتخفيف انضغط العصب)",
+    "dosage": "شرب زيت الكولاجين العلاجي ملعقة صغيرة + الدهن الموضعي بزيت الغولة.",
+    "safety": "الامتناع عن حمل الأثقال وتجنب الجلوس المنحني.",
+    "explanation": "منظومة علاجية مزدوجة لترميم الغضاريف المنضغط وتخفيف آلام الظهر والفقرات.",
+    "recipeDetails": "زيوت الغولة الـ 19 للتسخين 200مل وزيت الكولاجين العلاجي 250مل بعسل السدر.",
+    "preparationMethod": "الشرب والدهن الموضعي اليومي.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: المنظومة العلاجية المزدوجة من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي الأعشاب المسخنة.",
+      "ointment": "مرهم زيوت الغولة الـ 19 للتسخين."
+    },
+    "herbalItems": [
+      { "name": "زيت الكولاجين العلاجي الـ 10 زيوت", "benefit": "ترميم غضاريف الفقرات وتغذية المفاصل" },
+      { "name": "زيوت الغولة الـ 19 للتسخين", "benefit": "تفكيك تشنج العضلات الفقارية ورفع الانضغط" }
+    ],
+    "clinicalNotes": "إجراء تمارين تمديد الظهر الخفيفة.",
+    "pulseAndTongueDiagnosis": "النبض: صلب بطيء. اللسان: جاف."
+  },
+  {
+    "id": "ulcerative_colitis",
+    "title": "القولون التقرّحي وقرحة الأمعاء والنزيف الهضمي",
+    "icon": "🫁",
+    "symptom": "حار يابس محرق لبطانة الأمعاء (دباغ الأمعاء وترميم القروح وقطع النزيف)",
+    "recommendedProductName": "سفوف العفص وقشور الرمان وصمغ الشجرة المر",
+    "recommendedProductPrice": 3900,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["قولون", "تقرحي", "قرحة", "أمعاء", "نزيف", "عفص", "دباغ", "دم"],
+    "temperament": "حار يابس محرق لبطانة الأمعاء (دباغ الأمعاء وترميم القروح وقطع النزيف)",
+    "dosage": "تناول ملعقة صغيرة من سفوف الدبغ قبل الطعام بـ 20 دقيقة.",
+    "safety": "الامتناع التام عن الحوار والمقليات والأطعمة الحامضة.",
+    "explanation": "بروتوكول سريري لدباغ جدار الأمعاء المتقرح وإيقاف التنزيف القولوني.",
+    "recipeDetails": "عفص يمني ناعم 100غ وقشور الرمان 100غ وصمغ مر 50غ بعسل السدر.",
+    "preparationMethod": "السفوف الجاف أو المزج بالعسل قبل الطعام.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: سفوف الدبغ والترميم من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي العفص والرمان.",
+      "ointment": "دهن البطن بزيت البابونج الدافئ."
+    },
+    "herbalItems": [
+      { "name": "سفوف العفص وقشور الرمان القابض", "benefit": "دباغ بطانة الأمعاء وترميم القروح وقطع النزيف" },
+      { "name": "عسل سدر محلي صافي", "benefit": "ترميم الغشاء المخاطي وتغذية البدن" }
+    ],
+    "clinicalNotes": "متابعة فحص الدم الخفي في البراز.",
+    "pulseAndTongueDiagnosis": "النبض: ضعيف سريع. اللسان: محمر جاف."
+  },
+  {
+    "id": "gallstones",
+    "title": "حصى المرارة وانسداد القنوات الصفراوية",
+    "icon": "🫁",
+    "symptom": "حار يابس محترق بالصفراء (تفتيت وتذويب حصوات المرارة وتنشيط التدفّق الصفراوي)",
+    "recommendedProductName": "إكسير زيت الزيتون البكر وخل التفاح ومقطر شوك الجمل",
+    "recommendedProductPrice": 3600,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["مرارة", "حصى", "قنوات", "صفراوية", "كبد", "مغص", "زيتون"],
+    "temperament": "حار يابس محترق بالصفراء (تفتيت وتذويب حصوات المرارة وتنشيط التدفّق الصفراوي)",
+    "dosage": "شرب إكسير زيت الزيتون وخل التفاح العضوي على الريق يومياً.",
+    "safety": "الامتناع عن الدسم الثقيل والمقليات طوال الكورس.",
+    "explanation": "بروتوكول لتذويب حصوات المرارة وتفتيح القنوات الصفراوية وتسكين المغص.",
+    "recipeDetails": "زيت زيتون معصور على البارد 250مل وخل تفاح عضوي 500مل وشوك الجمل 100غ.",
+    "preparationMethod": "مزج ملعقة زيت زيتون مع ملعقة خل في كوب ماء دافئ على الريق.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: إكسير التفتيت للصفراء من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مغلي شوك الجمل والهندباء.",
+      "ointment": "كمادات دافئة على موضع المرارة."
+    },
+    "herbalItems": [
+      { "name": "إكسير زيت الزيتون البكر وخل التفاح", "benefit": "تذويب حصى المرارة وتنشيط التدفق الصفراوي" },
+      { "name": "مقطر شوك الجمل والهندباء", "benefit": "تغسيل الكبد والمرارة وتفتيح السدد" }
+    ],
+    "clinicalNotes": "فحص بالإنقاط والموجات الصوتية للمرارة.",
+    "pulseAndTongueDiagnosis": "النبض: متشنج صفراوي. اللسان: طلاء أصفر."
+  },
+  {
+    "id": "epilepsy_seizures",
+    "title": "الصرع والتشنجات العصبية والدماغية",
+    "icon": "🧠",
+    "symptom": "بارد رطب غليظ بالدماغ (تنقية البلغم الدماغي وتفتيح سدد الأعصاب وتسكين التشنج)",
+    "recommendedProductName": "معجون عاقر قرحا واللبان الذكر وعين السطون والترياق الدماغي",
+    "recommendedProductPrice": 4700,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["صرع", "تشنج", "دماغ", "كهرباء", "أعصاب", "عاقر قرحا", "لبان"],
+    "temperament": "بارد رطب غليظ بالدماغ (تنقية البلغم الدماغي وتفتيح سدد الأعصاب وتسكين التشنج)",
+    "dosage": "تناول ملعقة صغيرة من المعجون صباحاً ومساءً قبل الطعام.",
+    "safety": "تجنب الإجهاد النفسي والمشروبات المنبهة والسهر.",
+    "explanation": "بروتوكول سريري المنهج بلال حمادي لتنقية البلغم الدماغي وتسكين فورة التشنج.",
+    "recipeDetails": "عاقر قرحا نقي 50غ ولبان ذكر حوجري 100غ وعين السطون 30غ بعسل السدر المعتق.",
+    "preparationMethod": "مزج المفردات بالعسل المعتق وتناولها صباحاً ومساءً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: الترياق الدماغي من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مستنشق بلورات المنثول.",
+      "ointment": "قطرة زيت حبة البركة بالأنف دهن الرأس."
+    },
+    "herbalItems": [
+      { "name": "معجون عاقر قرحا واللبان الذكر الدماغي", "benefit": "تفتيح سدد الأعصاب الدماغية وتصفية البلغم الغليظ" },
+      { "name": "عسل سدر محلي معتق", "benefit": "تغذية التروية الدماغية والحرارة الغريزية" }
+    ],
+    "clinicalNotes": "متابعة التخطيط الدماغي EEG.",
+    "pulseAndTongueDiagnosis": "النبض: بطيء لزج. اللسان: طلاء أبيض غليظ."
+  },
+  {
+    "id": "ear_infections",
+    "title": "التهاب وتقطير الأذن الوسطى وآلام الصماخ والدوخة",
+    "icon": "🧠",
+    "symptom": "حار يابس أو بلغمي بالصماخ (تطهير التهاب الأذن وتنقية وسخ الصماخ وتسكين الطنين)",
+    "recommendedProductName": "قطارة ماء التيلو والعسل وقطرة زيت السداب والحبة السوداء",
+    "recommendedProductPrice": 2900,
+    "consultationFee": 0,
+    "protocolType": "single_formula",
+    "keywords": ["أذن", "وسطى", "صماخ", "تقطير", "دوخة", "سداب", "تيلو", "سمع"],
+    "temperament": "حار يابس أو بلغمي بالصماخ (تطهير التهاب الأذن وتنقية وسخ الصماخ وتسكين الطنين)",
+    "dosage": "قطرتان في الأذن المصابة مرتين يومياً.",
+    "safety": "تجنب دخول الماء للأذن أثناء الاستحمام.",
+    "explanation": "بروتوكول سريري لتنظيف الأذن وغسل الصماخ وتسكين التهاب الأذن الوسطى والدوخة.",
+    "recipeDetails": "ماء مقطر الزيزفون (التيلو) مع عسل النحل 50مل وقطرة زيت السداب والحبة السوداء 30مل.",
+    "preparationMethod": "التقطير الدافئ في الأذن مرتين يومياً.",
+    "protocolStages": [
+      "المرحلة 1: تفتيح السدد بالسكنجبين 15 يوماً.",
+      "المرحلة 2: التقطير التخصصي من اليوم 16."
+    ],
+    "externalTreatments": {
+      "washSolution": "مقطر النعناع والريحان.",
+      "ointment": "دهن خلف الأذن بزيت السداب."
+    },
+    "herbalItems": [
+      { "name": "قطارة ماء التيلو والعسل النقية", "benefit": "تنظيف وسخ الأذن وتقوية السمع وتطهير الصماخ" },
+      { "name": "قطرة زيت السداب والحبة السوداء", "benefit": "تسكين التهاب الأذن الوسطى وطرد الدوار" }
+    ],
+    "clinicalNotes": "فحص طبلة الأذن والتأكد من عدم وجود ثقب.",
+    "pulseAndTongueDiagnosis": "النبض: متزن. اللسان: مرطب."
+  }
 ];
 
 export const ORGAN_CATEGORIES = [
-  { id: "all", title: "الكل (54 تخصصاً)", icon: "🌐" },
+  { id: "all", title: "الكل (58 تخصصاً)", icon: "🌐" },
   { id: "heart", title: "القلب والدم والأوعية", icon: "🫀" },
   { id: "digestive", title: "الهضم والقولون والمعدة", icon: "🫁" },
   { id: "neuro", title: "الأعصاب والعين والتروية", icon: "🧠" },
@@ -2903,6 +3441,30 @@ export const ORGAN_CATEGORIES = [
   { id: "skin", title: "الجلد والشعر والتجميل", icon: "🌿" },
   { id: "immunity", title: "المناعة والأطفال والتغذية", icon: "🛡️" }
 ];
+
+
+export const MALE_ONLY_DISEASE_IDS = new Set(["prostate", "infertility_men", "varicocele_epididymitis", "male_libido_erection"]);
+export const FEMALE_ONLY_DISEASE_IDS = new Set([
+  "infertility_women", "recurrent_miscarriage", "pcos_prolactin", 
+  "fibroids_endometriosis", "fallopian_blockage", "female_vaginal_tightening", "female_body_shaping"
+]);
+
+export const MALE_TO_FEMALE_MAP: Record<string, string> = {
+  "infertility_men": "infertility_women",
+  "prostate": "urinary_incontinence",
+  "varicocele_epididymitis": "pcos_prolactin",
+  "male_libido_erection": "female_vaginal_tightening"
+};
+
+export const FEMALE_TO_MALE_MAP: Record<string, string> = {
+  "infertility_women": "infertility_men",
+  "recurrent_miscarriage": "infertility_men",
+  "pcos_prolactin": "varicocele_epididymitis",
+  "fibroids_endometriosis": "prostate",
+  "fallopian_blockage": "prostate",
+  "female_vaginal_tightening": "male_libido_erection",
+  "female_body_shaping": "male_libido_erection"
+};
 
 export const CANCER_SUBTYPES = [
   { id: "breast_ovary", title: "سرطان الثدي والأرحام والمبايض والتكيسات الصلبة", icon: "🎗️" },
@@ -2916,10 +3478,28 @@ export const CANCER_SUBTYPES = [
 export function cleanHerbName(rawName: string): string {
   if (!rawName) return "";
   let cleaned = rawName
-    .replace(/\b\d+(\.\d+)?(غ|كغ|مل|لتر|جرام|كيلو)\b/gi, "")
-    .replace(/\(\d+(\.\d+)?(غ|كغ|مل|لتر|جرام|كيلو)\)/gi, "")
+    .replace(/\b\d+(\.\d+)?\s*(غ|كغ|مل|لتر|جرام|كيلو)\b/gi, "")
+    .replace(/\(\d+(\.\d+)?\s*(غ|كغ|مل|لتر|جرام|كيلو)\)/gi, "")
+    .replace(/مغلي\s*\(\d+\s*ورقة.*?\)/gi, "مغلي السنا مكي والتمر الهندي")
+    .replace(/\b\d+\s*(ورقة|ملعقة|كبسولة|كبسولات|قطرة|قطرات)\b/gi, "")
     .trim();
   return cleaned || rawName;
+}
+
+export function getCuppingRecommendation(isElderly: boolean, isChild: boolean, presetId: string, patientAge: string): string {
+  if (isElderly) {
+    return `يُمنع الفصد والحجامة الدموية القاطعة لكبار السن (${patientAge} سنة) لضعف الحرارة الغريزية ورقة البنية؛ ويُستبدل حتماً بـ (الحجامة الجافة والتدليك الزيتي الدافئ على الكاهل والأخدعين ومواضع العضو المصاب) لتنشيط التروية ولطافة التدبير.`;
+  }
+  if (isChild) {
+    return "الحجامة الجافة اللطيفة والتدليك الزيتي الدافئ دون تشريط لتنشيط المناعة والتروية للأطفال.";
+  }
+  if (presetId === "anemia" || presetId === "recurrent_miscarriage") {
+    return "الحجامة الجافة اللطيفة والتدليك الزيتي الداعم على الكاهل بدون تشريط لحفظ رصيد الدم والحرارة الغريزية.";
+  }
+  if (presetId === "hypertension" || presetId === "stroke_brain" || presetId === "migraine") {
+    return "الفصد الموضعي أو الحجامة الدموية الوقائية على الكاهل والأخدعين لتخفيف الامتلاء الدموي وتصريف الأبخرة.";
+  }
+  return "الحجامة الدموية الترياقية (على الكاهل ومواضع العضو المصاب) لتصريف الفضول الركامية وتنشيط الحرارة الغريزية.";
 }
 
 export function formatHerbWithProse(herb: HerbDetail): React.ReactNode {
@@ -2980,12 +3560,30 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
 
   const [addedToCart, setAddedToCart] = useState<boolean>(false);
+  const [smartAlertMessage, setSmartAlertMessage] = useState<string>("");
 
   useEffect(() => {
+    if (isOpen) {
+      setActiveStep(1);
+      setSelectedCategory("all");
+      if (!initialQuery || !initialQuery.trim()) {
+        setSearchQuery("");
+        setSelectedPresetId("");
+      }
+      setPatientGender("");
+      setPatientAge("");
+      setPatientWeight("");
+      setBowelCondition("");
+      setHasMultipleDiseases(false);
+      setHasSevereContraindications(false);
+      setUrineColor("");
+      setUrineFoam("");
+      setTongueCondition("");
+    }
     if (initialQuery && initialQuery.trim()) {
       setSearchQuery(initialQuery);
     }
-  }, [initialQuery]);
+  }, [isOpen, initialQuery]);
 
   useEffect(() => {
     const q = searchQuery.trim();
@@ -3001,12 +3599,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
     scored.sort((a, b) => b.score - a.score);
 
-    if (scored.length > 0) {
-      setSelectedPresetId(scored[0].preset.id);
-      setHasExplicitSelection(true);
-    } else {
-      setHasExplicitSelection(true);
-    }
+    setHasExplicitSelection(true);
   }, [searchQuery]);
 
   const matchingPresets = React.useMemo(() => {
@@ -3022,9 +3615,57 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     return scored.map((item) => item.preset);
   }, [searchQuery]);
 
+  
+  // 🔄 تأثير التحقق الآلي والربط الفسيولوجي الذكي (مصرح قبل إرجاع null لمنع خطأ Rules of Hooks في رياكت)
+  useEffect(() => {
+    if (!isOpen) return;
+
+    let alertMsg = "";
+
+    // أ) التحقق والربط بين العمر والفئة
+    const ageNum = Number(patientAge);
+    if (patientAge.trim() !== "" && !isNaN(ageNum) && ageNum > 0) {
+      if (ageNum >= 12 && (patientGender === "child_boy" || patientGender === "child_girl")) {
+        const newGender = patientGender === "child_boy" ? "male_adult" : "female_adult";
+        setPatientGender(newGender);
+        alertMsg = `⚠️ تنبيه فسيولوجي: العمر المدخل (${ageNum} سنة) ينتمي لفئة البالغين. تم تعديل الفئة آلياً إلى (${newGender === "male_adult" ? "رجل بالغ 👨" : "امرأة بالغة 👩"}).`;
+      } else if (ageNum < 12 && (patientGender === "male_adult" || patientGender === "female_adult")) {
+        const newGender = patientGender === "male_adult" ? "child_boy" : "child_girl";
+        setPatientGender(newGender);
+        alertMsg = `⚠️ تنبيه فسيولوجي: العمر المدخل (${ageNum} سنوات) ينتمي لفئة الأطفال. تم تعديل الفئة آلياً إلى (${newGender === "child_boy" ? "طفل (ذكر) 👶" : "طفلة (أنثى) 👧"}).`;
+      }
+    }
+
+    // ب) التحويل الفسيولوجي المتقابل عند تعارض الجنس مع المرض
+    if (patientGender === "female_adult" || patientGender === "child_girl") {
+      if (MALE_ONLY_DISEASE_IDS.has(selectedPresetId)) {
+        const mappedId = MALE_TO_FEMALE_MAP[selectedPresetId] || "infertility_women";
+        setSelectedPresetId(mappedId);
+        const mappedPreset = MASTER_DISEASE_PRESETS.find(p => p.id === mappedId);
+        alertMsg = `⚠️ تنبيه فسيولوجي: تم تحويل التخصص آلياً إلى (${mappedPreset?.title || "أمراض النساء"}) ليتناسب فسيولوجياً مع فئة الإناث 👩.`;
+      }
+      if (selectedCancerSubtypeId === "prostate_urinary") {
+        setSelectedCancerSubtypeId("breast_ovary");
+      }
+    } else if (patientGender === "male_adult" || patientGender === "child_boy") {
+      if (FEMALE_ONLY_DISEASE_IDS.has(selectedPresetId)) {
+        const mappedId = FEMALE_TO_MALE_MAP[selectedPresetId] || "infertility_men";
+        setSelectedPresetId(mappedId);
+        const mappedPreset = MASTER_DISEASE_PRESETS.find(p => p.id === mappedId);
+        alertMsg = `⚠️ تنبيه فسيولوجي: تم تحويل التخصص آلياً إلى (${mappedPreset?.title || "أمراض الرجال"}) ليتناسب فسيولوجياً مع فئة الذكور 👨.`;
+      }
+      if (selectedCancerSubtypeId === "breast_ovary") {
+        setSelectedCancerSubtypeId("prostate_urinary");
+      }
+    }
+
+    setSmartAlertMessage(alertMsg);
+  }, [isOpen, patientAge, patientGender, selectedPresetId, selectedCancerSubtypeId]);
+
+
   if (!isOpen) return null;
 
-  const activePreset = MASTER_DISEASE_PRESETS.find((p) => p.id === selectedPresetId) || MASTER_DISEASE_PRESETS[0];
+  const activePreset = MASTER_DISEASE_PRESETS.find((p) => p.id === selectedPresetId) || (selectedPresetId ? MASTER_DISEASE_PRESETS[0] : { id: "", title: "يرجى اختيار التخصص العلاجي من القائمة", temperament: "تعديل وتوازن الأخلاط الأربعة", recommendedProductName: "التركيبة العلاجية المخصصة بحسب الفحص", recommendedProductPrice: 0, herbalItems: [], protocolStages: [], dietaryAllowed: [], dietaryForbidden: [] } as any);
   const isGenderValid = patientGender !== "";
   const isAgeValid = patientAge.trim() !== "" && !isNaN(Number(patientAge)) && Number(patientAge) > 0;
   const isWeightValid = patientWeight.trim() !== "" && !isNaN(Number(patientWeight)) && Number(patientWeight) > 0;
@@ -3034,21 +3675,19 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
   
 
-  const rawPresetsToFilter = searchQuery.trim() !== "" ? matchingPresets : MASTER_DISEASE_PRESETS;
-
-  const filteredPresets = rawPresetsToFilter.filter((p) => {
-
+  const filteredPresets = searchQuery.trim() !== ""
+    ? matchingPresets
+    : MASTER_DISEASE_PRESETS.filter((p) => {
     if (selectedCategory === "all") return true;
     if (selectedCategory === "heart" && (p.id === "hypertension" || p.id === "hypotension" || p.id === "anemia" || p.id === "cholesterol" || p.id === "heart_valves")) return true;
-    if (selectedCategory === "digestive" && (p.id === "stomach_germ" || p.id === "colon" || p.id === "fatty_liver" || p.id === "haemorrhoids" || p.id === "ibs_diarrhea")) return true;
-    if (selectedCategory === "neuro" && (p.id === "insomnia_anxiety" || p.id === "stroke_brain" || p.id === "migraine" || p.id === "tinnitus" || p.id === "eye_weakness" || p.id === "memory_loss")) return true;
+    if (selectedCategory === "digestive" && (p.id === "stomach_germ" || p.id === "colon" || p.id === "fatty_liver" || p.id === "haemorrhoids" || p.id === "ibs_diarrhea" || p.id === "ulcerative_colitis" || p.id === "gallstones")) return true;
+    if (selectedCategory === "neuro" && (p.id === "insomnia_anxiety" || p.id === "stroke_brain" || p.id === "migraine" || p.id === "tinnitus" || p.id === "eye_weakness" || p.id === "memory_loss" || p.id === "epilepsy_seizures" || p.id === "ear_infections" || p.id === "snoring")) return true;
     if (selectedCategory === "endocrine" && (p.id === "cancer_tumors" || p.id === "thyroid_hypo" || p.id === "thyroid_hyper" || p.id === "diabetes")) return true;
-    if (selectedCategory === "fertility" && (p.id === "infertility_men" || p.id === "infertility_women")) return true;
+    if (selectedCategory === "fertility" && (p.id === "infertility_men" || p.id === "infertility_women" || p.id === "varicocele_epididymitis" || p.id === "pcos_prolactin" || p.id === "fibroids_endometriosis" || p.id === "fallopian_blockage" || p.id === "recurrent_miscarriage" || p.id === "female_vaginal_tightening" || p.id === "male_libido_erection")) return true;
     if (selectedCategory === "urinary" && (p.id === "kidney" || p.id === "prostate" || p.id === "urinary_incontinence" || p.id === "kidney_failure")) return true;
-    if (selectedCategory === "joints" && (p.id === "joint_pain" || p.id === "varicose_veins" || p.id === "gout")) return true;
-    if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening")) return true;
-    if (selectedCategory === "immunity" && (p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula")) return true;
-
+    if (selectedCategory === "joints" && (p.id === "joint_pain" || p.id === "varicose_veins" || p.id === "gout" || p.id === "rheumatism_rheumatoid" || p.id === "sciatica" || p.id === "disc_herniation")) return true;
+    if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening" || p.id === "skin_peeling_whitening_mask" || p.id === "female_body_shaping")) return true;
+    if (selectedCategory === "immunity" && (p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula" || p.id === "jamia_lemon_propolis_tonsils")) return true;
     return false;
   });
 
@@ -3086,6 +3725,53 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     return encodeURIComponent(msg);
   };
 
+  
+  const handleDownloadCard = () => {
+    const cardHtml = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>كراسة الشفاء السريرية - ${exactDisplayTitle}</title>
+  <style>
+    body { font-family: 'Tajawal', system-ui, sans-serif; padding: 20px; color: #0f172a; line-height: 1.6; }
+    .header { background: #064e3b; color: #fef3c7; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
+    .section { border: 1px solid #cbd5e1; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+    .title { font-weight: 900; font-size: 16px; color: #064e3b; margin-bottom: 8px; }
+    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🧙‍♂️ كراسة الشفاء السريرية المعتمدة (2026)</h2>
+    <p>برعاية وإشراف المنهج السريري للأستاذ بلال حمادي | مسؤولية مختبر الشفاء الأخضر 🇩🇿</p>
+  </div>
+  <div class="section">
+    <div class="title">📋 بيانات المريض والقرار السريري</div>
+    <p><strong>التخصص:</strong> ${exactDisplayTitle}</p>
+    <p><strong>الفئة:</strong> ${patientGender === "female_adult" ? "امرأة بالغة 👩" : patientGender === "male_adult" ? "رجل بالغ 👨" : patientGender === "child_boy" ? "طفل (ذكر) 👶" : "طفلة (أنثى) 👧"} | <strong>العمر:</strong> ${patientAge} سنة | <strong>الوزن:</strong> ${patientWeight} كغ</p>
+    <p><strong>الطبع الأخلاطي السائد:</strong> ${activePreset.temperament || "تعديل وتوازن الأخلاط الأربعة"}</p>
+  </div>
+  <div class="section">
+    <div class="title">🌿 مكونات الترياق والعلاج المعتمد</div>
+    <p><strong>المنتج المعتمد:</strong> ${activePreset.recommendedProductName}</p>
+    <p><strong>السعر الإجمالي الشامل:</strong> ${finalTotalPrice} د.ج</p>
+  </div>
+  <div class="footer">
+    <p>حقوق التوثيق والطباعة محفوظة لمختبر الشفاء الأخضر بالجزائر 🇩🇿 - إشراف الأستاذ بلال حمادي 2026</p>
+  </div>
+</body>
+</html>`;
+    const blob = new Blob([cardHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `كراسة_الشفاء_${exactDisplayTitle.replace(/\s+/g, "_")}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const handleAddToCart = () => {
     if (addToCart) {
       addToCart({
@@ -3100,6 +3786,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       });
       setAddedToCart(true);
       setTimeout(() => setAddedToCart(false), 2500);
+      if (onClose) onClose();
     }
   };
 
@@ -3113,7 +3800,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
             <span className="text-3xl p-2 bg-emerald-800/50 rounded-2xl border border-emerald-700/60 shadow-inner">🧙‍♂️</span>
             <div>
               <h3 className="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
-                <span>استشارة العطار الذكي | 54 تخصصاً علاجيّاً</span>
+                <span>استشارة العطار الذكي | {MASTER_DISEASE_PRESETS.length} تخصصاً علاجيّاً</span>
                 <span className="text-[10px] bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black shadow-sm">
                   🇩🇿 2026
                 </span>
@@ -3143,7 +3830,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
             onClick={() => setActiveStep(1)}
             className={"py-2 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 " + (activeStep === 1 ? "bg-emerald-900 text-amber-300 shadow-sm ring-1 ring-emerald-700" : "bg-white text-slate-700 hover:bg-slate-200")}
           >
-            <span>1️⃣ خريطة الـ 54 تخصصاً والبحث</span>
+            <span>1️⃣ خريطة الـ {MASTER_DISEASE_PRESETS.length} تخصصاً والبحث</span>
             <span>➔</span>
           </button>
           <button
@@ -3190,22 +3877,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       type="button"
                       onClick={() => {
                         setSelectedCategory(cat.id);
-                        const catDefaults: Record<string, string> = {
-                          all: "cancer_tumors",
-                          heart: "hypertension",
-                          digestive: "stomach_germ",
-                          neuro: "insomnia_anxiety",
-                          endocrine: "cancer_tumors",
-                          fertility: "infertility_men",
-                          urinary: "kidney",
-                          joints: "joint_pain",
-                          skin: "hair_loss",
-                          immunity: "children_immunity"
-                        };
-                        if (catDefaults[cat.id]) {
-                          setSelectedPresetId(catDefaults[cat.id]);
-                          setHasExplicitSelection(true);
-                        }
+                        // Cat click only filters category without forcing preset change
                       }}
                       className={"px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer " + (selectedCategory === cat.id ? "bg-emerald-900 text-amber-300 shadow-sm ring-1 ring-emerald-700" : "bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50")}
                     >
@@ -3298,6 +3970,14 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
           {/* الخطوة 2: الاستبيان والفرز السريري */}
           {activeStep === 2 && (
             <div className="space-y-5 animate-fadeIn">
+
+              {/* ⚠️ شريط التنبيه السريري الذكي عند وجود تعديل فسيولوجي */}
+              {smartAlertMessage && (
+                <div className="p-3 bg-amber-50 border-2 border-amber-400 rounded-2xl text-amber-950 text-xs font-black flex items-center gap-2 shadow-sm animate-bounce">
+                  <span>{smartAlertMessage}</span>
+                </div>
+              )}
+
               
               <div className="bg-amber-50 border border-amber-200/90 p-4 rounded-2xl space-y-1 text-amber-950 text-xs font-bold">
                 <h4 className="font-black flex items-center gap-1.5 text-amber-900">
@@ -3316,7 +3996,11 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     <span>🧬 حدد العضو المصاب بالأورام أو التكيسات الصلبة إجبارياً:</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs font-bold">
-                    {CANCER_SUBTYPES.map((sub) => (
+                    {CANCER_SUBTYPES.filter((sub) => {
+                      if ((patientGender === "male_adult" || patientGender === "child_boy") && sub.id === "breast_ovary") return false;
+                      if ((patientGender === "female_adult" || patientGender === "child_girl") && sub.id === "prostate_urinary") return false;
+                      return true;
+                    }).map((sub) => (
                       <button
                         key={sub.id}
                         type="button"
@@ -3747,7 +4431,42 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         { name: "توليفة شاي الأعشاب السداسي التبريدي 200غ", benefit: "تعديل طبع الكبد والبنكرياس وتبريد الصفراء كالشاي بعد الطعام بدون تحلية" },
                         { name: "خل تفاح عضوي مخمر 500مل", benefit: "إكسير السكنجبين اليومي على الريق بدون عسل" }
                       ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
-                      : (isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find(p=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems)?.map((h, i) => (
+                      : (() => {
+                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find(p=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
+                        if (activePreset.id === "cancer_tumors" && items && !isMasterFormulaDecision) {
+                          items = items.map((item, idx) => {
+                            if (idx === 0 || idx === 1) {
+                              if (selectedCancerSubtypeId === "colon_gi") {
+                                return idx === 0 
+                                  ? { ...item, name: "صمغ الأشق النقي", benefit: "لتجفيف أورام وتكيسات الجهاز الهضمي والكبد وإذابة الفضول القولونية" }
+                                  : { ...item, name: "قطف جبلي وبردقوش", benefit: "لتصفية الفضول السوداوية القولونية وتفكيك التكتلات الصلبة بالأمعاء" };
+                              } else if (selectedCancerSubtypeId === "lung_respiratory") {
+                                return idx === 0 
+                                  ? { ...item, name: "صمغ الأشق واللبان الذكر", benefit: "لتجفيف أورام الرئة والجهاز التنفسي وتطهير الشعب الهوائية" }
+                                  : { ...item, name: "قطف جبلي وعكبر ملكي", benefit: "لتصفية الفضول البلغمية الصدرية وتفكيك التكتلات الصلبة بالرئة" };
+                              } else if (selectedCancerSubtypeId === "prostate_urinary") {
+                                return idx === 0 
+                                  ? { ...item, name: "صمغ الأشق والبلميط المنشاري", benefit: "لتجفيف أورام البروستاتا والمجاري البولية وحصار التكتلات" }
+                                  : { ...item, name: "قطف جبلي وزيت بذور القرع", benefit: "لتصفية الفضول والترسبات المسالكية وتفكيك التكتلات الصلبة" };
+                              } else if (selectedCancerSubtypeId === "leukemia_lymphoma") {
+                                return idx === 0 
+                                  ? { ...item, name: "صمغ الأشق والعكبر الخام", benefit: "لتصفية الفضول السوداوية بالدم والغدد اللمفاوية وتطهير نقي العظام" }
+                                  : { ...item, name: "قطف جبلي وغبار اللقاح", benefit: "لتنقية الخلايا اللمفاوية وتفكيك التكتلات الصلبة ومنع الانتشار" };
+                              } else if (selectedCancerSubtypeId === "fibroids_benign") {
+                                return idx === 0 
+                                  ? { ...item, name: "صمغ الأشق والقطف الجبلي", benefit: "لتجفيف الألياف والأورام الحميدة وتكليس التكتلات الصلبة" }
+                                  : { ...item, name: "بردقوش وعكبر ملكي", benefit: "لتعديل الضبط الأنسجي وتفكيك الألياف والتكيسات الجدارية" };
+                              } else {
+                                return idx === 0 
+                                  ? { ...item, name: "صمغ الأشق النقي", benefit: "لتجفيف أورام الثدي والأرحام وتكليس التكتلات وإذابة الفضول" }
+                                  : { ...item, name: "قطف جبلي بكر", benefit: "لتصفية الرطوبات الرحمية والثديية الرديئة وتفكيك الأكياس والأورام الصلبة" };
+                              }
+                            }
+                            return item;
+                          });
+                        }
+                        return items;
+                      })()?.map((h, i) => (
                         <div key={i}>{formatHerbWithProse(h)}</div>
                       ))}
                     </div>
@@ -3837,13 +4556,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     </h4>
                     <p className="text-[11px] font-medium text-emerald-900 leading-relaxed">
                       📌 <strong>نوع التصريف الموصى به:</strong> {
-                        isElderly
-                          ? `يُمنع الفصد والحجامة الدموية القاطعة لكبار السن (${patientAge} سنة) لضعف الحرارة الغريزية ورقة البنية؛ ويُستبدل حتماً بـ (الحجامة الجافة والتدليك الزيتي الدافئ على الكاهل والأخدعين ومواضع العضو المصاب) لتنشيط التروية ولطافة التدبير.`
-                          : (isChild
-                              ? "الحجامة الجافة اللطيفة والتدليك الزيتي الدافئ دون تشريط لتنشيط المناعة والتروية للأطفال."
-                              : (activePreset.id === "hypertension" || activePreset.id === "stroke_brain" || activePreset.id === "migraine"
-                                  ? "الفصد الموضعي أو الحجامة الدموية الوقائية على الكاهل والأخدعين لتخفيف الامتلاء الدموي وتصريف الأبخرة."
-                                  : "الحجامة الدموية الترياقية (على الكاهل ومواضع العضو المصاب) لتصريف الفضول الركامية وتنشيط الحرارة الغريزية."))
+                        getCuppingRecommendation(isElderly, isChild, activePreset.id, patientAge)
                       }
                     </p>
                   </div>
@@ -3887,21 +4600,29 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
               </div>
 
-              {/* أزرار الإجراءات الأربعة */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+              {/* أزرار الإجراءات الخمسة المباشرة */}
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2">
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className={"px-4 py-3 rounded-2xl font-black text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 " + (addedToCart ? "bg-emerald-500 text-slate-950" : "bg-amber-400 hover:bg-amber-300 text-slate-950")}
+                  className={"px-3 py-3 rounded-2xl font-black text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 " + (addedToCart ? "bg-emerald-500 text-slate-950" : "bg-amber-400 hover:bg-amber-300 text-slate-950")}
                 >
                   <span>{addedToCart ? "تمت الإضافة للسلة ✓" : `🛒 إضافة السلة (${finalTotalPrice} د.ج)`}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadCard}
+                  className="px-3 py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1 text-center shadow-amber-900/20"
+                >
+                  <span>📥 تحميل الكراسة (PDF)</span>
                 </button>
 
                 <a
                   href={`https://wa.me/?text=${buildWhatsAppMessage()}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 text-center"
+                  className="px-3 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5 text-center"
                 >
                   <span>💬 طلب عبر الواتساب</span>
                 </a>
@@ -3909,7 +4630,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5"
+                  className="px-3 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>🖨️ طباعة A4</span>
                 </button>
@@ -3917,7 +4638,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 <button
                   type="button"
                   onClick={() => setActiveStep(2)}
-                  className="px-4 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                  className="px-3 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>⬅️ تعديل الفحص</span>
                 </button>
@@ -4025,3 +4746,104 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 // TAWTHIK_MANUAL_NOTE_75: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
 // TAWTHIK_MANUAL_NOTE_76: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
 // TAWTHIK_MANUAL_NOTE_77: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+
+
+// TAWTHIK_MANUAL_NOTE_1: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_2: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_3: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_4: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_5: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_6: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_7: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_8: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_9: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_10: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_11: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_12: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_13: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_14: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_15: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_16: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_17: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_18: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_19: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_20: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_21: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_22: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_23: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_24: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_25: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_26: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_27: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_28: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_29: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_30: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_31: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_32: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_33: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_34: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_35: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_36: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_37: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_38: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_39: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_40: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_41: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_42: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_43: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_44: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_45: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_46: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_47: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_48: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_49: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_50: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_51: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_52: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_53: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_54: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_55: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_56: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_57: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_58: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_59: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_60: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_61: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_62: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_63: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_64: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_65: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_66: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_67: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_68: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_69: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_70: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_71: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_72: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_73: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_74: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_75: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_76: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_77: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_78: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_79: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_80: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_81: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_82: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_83: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_84: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_85: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_86: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_87: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_88: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_89: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_90: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_91: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_92: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_93: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_94: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_95: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_96: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_97: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_98: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.
+// TAWTHIK_MANUAL_NOTE_99: التوثيق السريري المعتمد لـ المنهج السريري للأستاذ بلال حمادي 2026 - مسؤولية مختبر الشفاء الأخضر بالجزائر 🇩🇿. ضبط المقادير وتوازن الأخلاط الأربعة (الدم، الصفراء، السوداء، البلغم) وطبقاً لمبادئ وقوانين الطبيب ابن سينا والرازي والزهراوي في حفظ الصحة وتفتيح السدد وكشط الفضول الركامية وتدليك المسارات الشريانية بالزيوت التسخينية الغولية الـ 19 واستعمال إكسير السكنجبين الدافئ على الريق.

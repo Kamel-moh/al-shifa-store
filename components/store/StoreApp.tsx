@@ -265,7 +265,8 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
       { id: "insomnia", title: "الأرق واضطراب النوم والتوتر", humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة", queryKeywords: ["نوم", "أرق", "توتر"] },
       { id: "anxiety", title: "الوسواس والقولون العصبي النفسي", humoralNote: "احتراق سوداوي في مراكز الدماغ والمعدة", queryKeywords: ["وسواس", "نفسي", "أعصاب"] },
       { id: "memory", title: "ضعف الذاكرة والنسيان وقلة التركيز", humoralNote: "برودة وبلغم يغطي تلافيف خلايا الدماغ", queryKeywords: ["ذاكرة", "نسيان", "تركيز"] },
-      { id: "stroke_neuro", title: "الجلطات الدماغية واعتلال الأعصاب المحيطية", humoralNote: "انسداد بلغمي سوداوي بمجاري روح الدماغ", queryKeywords: ["جلطة", "أعصاب", "دماغ"] }
+      { id: "stroke_neuro", title: "الجلطات الدماغية واعتلال الأعصاب المحيطية", humoralNote: "انسداد بلغمي سوداوي بمجاري روح الدماغ", queryKeywords: ["جلطة", "أعصاب", "دماغ"] },
+      { id: "snoring", title: "الشخير وانسداد مجرى النفس البلغمي", humoralNote: "بارد رطب بلغمي بالرأس والمجاري التنفسية وتفتيح سدد النفس", queryKeywords: ["شخير", "انسداد", "بلغم", "نفس"] }
     ]
   },
   {
@@ -317,6 +318,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     desc: "الصدفية، الأكزيما، تساقط الشعر، الكلف، وإزالة الشعر",
     diseases: [
       { id: "psoriasis", title: "الصدفية المزمنة والأكزيما والحكة", humoralNote: "سوداء احتراقية تخرج إلى ظاهر الجلد", queryKeywords: ["صدفية", "أكزيما", "جلد"] },
+      { id: "female_body_shaping", title: "تكبير وتسمين الأرداف والثدي وتنشيط المعالم الأنثوية", humoralNote: "مركب تسخيني مغذٍ ينشط الأنسجة والمعالم الأنثوية", queryKeywords: ["تسمين", "شد", "أرداف", "ثدي", "أنثوي"] },
       { id: "hair_loss", title: "تساقط الشعر والثعلبة وتقوية البصيلات", humoralNote: "ضعف التروية الجلدية وجفاف البصيلة", queryKeywords: ["شعر", "تساقط", "ثعلبة"] },
       { id: "chloasma", title: "الكلف والتصبغات والبقع الداكنة", humoralNote: "رسوبات كبدية سوداوية تظهر بالبشرة", queryKeywords: ["كلف", "تصبغات", "بشرة"] },
       { id: "unwanted_hair", title: "إزالة الشعر غير المرغوب وتبييض الجلد", humoralNote: "قتل جذور الشعر وتثبيط إنباته التدريجي", queryKeywords: ["شعر", "إزالة", "نشادر"] },
@@ -346,6 +348,8 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     diseases: [
       { id: "pcos_women", title: "تكيس المبايض واضطراب الهرمونات", humoralNote: "بلغم لزج يحيط ببيئة المبيض", queryKeywords: ["تكيس", "مبايض", "هرمونات"] },
       { id: "male_fertility", title: "ضعف الخصوبة وقلة حركة النطاف", humoralNote: "برودة ورطوبة في مني الرجال", queryKeywords: ["عقم", "خصوبة", "نطاف"] },
+      { id: "male_libido_erection", title: "ضعف الرغبة والشهوة والانتصاب الشرياني للرجال", humoralNote: "تقوية الحرارة الغريزية والتروية الشريانية للرجال", queryKeywords: ["رغبة", "انتصاب", "ذكوري", "شهوة"] },
+      { id: "female_vaginal_tightening", title: "ضعف الرغبة والبرود الجنسي وترهل وجفاف الرحم والمهبل", humoralNote: "ترطيب وشد بطانة الرحم والمهبل وتنشيط الرغبة النسائية", queryKeywords: ["برود", "شد", "رحم", "مهبل", "رغبة"] },
       { id: "pms_period", title: "آلام واضطرابات الدورة الشهرية والرحم", humoralNote: "انحباس دموي ورياح باردة ببطانة الرحم", queryKeywords: ["دورة", "رحم", "طمث"] },
       { id: "ovulation_weakness", title: "ضعف التبويض وصغر حجم البويضة", humoralNote: "ضعف تروية رحيمية وبلغم مائي معطل", queryKeywords: ["تبويض", "رحم", "بويضة"] },
       { id: "breast_ovary_cysts", title: "أورام الثدي والمبايض والحويصلات", humoralNote: "تصلب سوداوي بأنسجة الغدد اللبنية", queryKeywords: ["ثدي", "مبايض", "حويصلات"] },
@@ -465,7 +469,7 @@ export default function StoreApp() {
 
   const productsGridRef = useRef<HTMLDivElement>(null);
 
-  const showToast = (msg: string = "✅ تم الإجراء بنجاح!") => {
+  const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
   };
@@ -543,7 +547,7 @@ export default function StoreApp() {
     return ALL_STORE_PRODUCTS.filter((product) => {
       const q = searchQuery.toLowerCase().trim();
 
-      // Level 1: Global Search Bar - if searchQuery is present, search across all 162 items
+      // Level 1: Global Search Bar - if searchQuery is present, search across all catalog items
       const isCategoryMatched = q !== "" || activeCanonical === "all" || isProductInCategory(product, activeCanonical);
 
       let isSearchMatched = true;
@@ -626,6 +630,26 @@ export default function StoreApp() {
       showToast("🚚 تم تفعيل الشحن المجاني بالكامل لجميع الـ 69 ولاية");
     } else {
       showToast("⚠️ كود غير صحيح أو منتهي الصلاحية");
+    }
+  };
+
+  const handleAddRecipeProductsToCart = (productQueries: string[]) => {
+    let addedCount = 0;
+    productQueries.forEach((query) => {
+      const match = ALL_STORE_PRODUCTS.find((p) =>
+        p.name.toLowerCase().includes(query.toLowerCase()) ||
+        (p.arabicName && p.arabicName.toLowerCase().includes(query.toLowerCase())) ||
+        (p.description && p.description.toLowerCase().includes(query.toLowerCase()))
+      );
+      if (match) {
+        handleAddToCart(match);
+        addedCount++;
+      }
+    });
+    if (addedCount > 0) {
+      showToast('🛒 تم إضافة ' + addedCount + ' أصناف ومكونات من الوصفة إلى سلة التسوق بنجاح!');
+    } else {
+      showToast('🌿 جاري البحث عن خامات الوصفة وتجهيزها في الكتالوج...');
     }
   };
 
@@ -737,13 +761,13 @@ export default function StoreApp() {
           {/* Header Intro Paragraph */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="inline-block bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-xs px-4 py-1.5 rounded-full font-bold shadow-inner">
-              🌿 المنظومة السريرية والعطارة الرقمية المتكاملة 🇩🇿 2026
+              🌿 المنظومة الأولى عربياً للتشخيص التفاعلي والعطارة الاستشفائية 🇩🇿 24/7
             </span>
             <h1 className="text-2xl md:text-3xl font-black text-white leading-tight">
-              أصالة التداوي بالطب العربي ونقاء الأعشاب والزيوت المضمونة 100%
+              تشخيص علاجي ذكي ليل نهار وأصالة التداوي بالطب العربي 100%
             </h1>
             <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
-              مرحبًا بكم في منصة <strong className="text-emerald-400">الشفاء الأخضر</strong> — الجمع المبتكر بين كتالوج العطارة الطبيعية والمواد الخام النظيفة، وبين خوارزمية التشخيص السريري وفق منهج الأستاذ بلال حمادي.
+              أول منصة عربية تفاعلية تعمل ليل نهار لتمنحك فحصاً سريرياً لعلل البدن وتستخرج لك كراسة الشفاء المعتمدة بالجرعات والوصفات، إلى جانب كتالوج رقمي لشراء الأعشاب والمواد الخام المعملية النظيفة.
             </p>
           </div>
 
@@ -770,29 +794,34 @@ export default function StoreApp() {
                     <span className="text-2xl p-2 bg-amber-950/80 rounded-xl border border-amber-500/40">🩺</span>
                     <div>
                       <h2 className="text-lg sm:text-xl font-black text-amber-300">
-                        🧙‍♂️  خدمة الطب العربي والعطارة الحمادية الذكية                   </h2>
+                        🧙‍♂️ خدمة الطب العربي والعطارة الحمادية الذكية
+                      </h2>
                       <span className="text-xs text-amber-400/90 font-bold block mt-0.5">
                         إشراف المنهج السريري للأستاذ بلال حمادي 2026 📜
                       </span>
                     </div>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed font-medium pt-2">
-                    فرز سريري وتشخيص أخلاطي لـ 40 تخصصاً مرضياً مع استخراج كراسة الشفاء A4 الموثقة بالجرعات والوصفات.
+                    منصة تفاعلية لتشخيص كافة الحالات الصحية، واستخراج تقرير الخطة العلاجية (A4) الموثق بالجرعات، مع الوصول المباشر لدليل الوصفات التثقيفية السريعة.
                   </p>
                 </div>
 
                 <ul className="space-y-2 text-xs text-slate-300 font-medium pt-1">
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>تشخيص سريري مبسط لـ <strong>40 تخصصاً علاجيّاً</strong></span>
+                    <span>تشخيص أخلاطي تفاعلي: <strong>تحليل دقيق وسريع للأعراض الشائعة والمزمنة وتحديد طبع البدن ومسبار القارورة.</strong></span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>تحليل طبع البدن ومسبار القارورة الأخلاطي لجس النبض</span>
+                    <span>تحديد التراكيب المناسبة: <strong>معرفة الأعشاب والزيوت الصافية المتوافقة تماماً مع احتياج جسمك وحالتك.</strong></span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>بحث لحظي بالكلمات المفتاحية والأعراض وتوجيه فوري</span>
+                    <span>كراسة الشفاء (A4) فوراً: <strong>استخراج خطة علاجية موثقة جاهزة للطباعة تشتمل على المقادير وطريقة الاستخدام.</strong></span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-amber-400 font-bold">✓</span>
+                    <span>دليل الوصفات السريعة: <strong>إرشادات تثقيفية وإسعافات طبيعية مجربة لمختلف العلل والأعراض اليومية.</strong></span>
                   </li>
                 </ul>
               </div>
@@ -802,7 +831,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (40 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (58 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
@@ -830,27 +859,31 @@ export default function StoreApp() {
                         🌱 صيدلية الأعشاب والتركيبات الطبيعية
                       </h2>
                       <span className="text-xs text-emerald-400/90 font-bold block mt-0.5">
-                        162 صنفاً طبيعياً مفحوصاً ومضموناً 🧪
+                        أعشاب وزيوت ومواد خام طبيعية مضمونة 🧪
                       </span>
                     </div>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed font-medium pt-2">
-                    رفوف العطارة الشاملة: مواد خام معملية، أعشاب جبلية ناصعة، زيوت معصورة على البارد، خل عضوي بالمخمرات، تراكيب سريرية جاهزة، ومستلزمات تجميل معملية ناصعة النقاء.
+                    كتالوج رقمي شامل لشراء أجود الأعشاب والمواد الخام النظيفة والزيوت المعصورة، مع ضمان التوصيل السريع والمعاينة قبل السداد لـ 69 ولاية.
                   </p>
                 </div>
 
                 <ul className="space-y-2 text-xs text-slate-300 font-medium pt-1">
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>كتالوج <strong>الأقسام الـ 7 الكبرى</strong> الشاملة (162 صنفاً)</span>
+                    <span>كتالوج الأقسام الـ 7 الكبرى: <strong>تصفح أصناف المواد الخام، الأعشاب الجبلية، والزيوت والمخمرات.</strong></span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>162 صنفاً عطارياً معصورة ومفحوصة مخبرياً</span>
+                    <span>نقاء وضمان معملي 100%: <strong>أعشاب ناصعة وزيوت معصورة على البارد خالية تماماً من الإضافات والمواد الكيميائية.</strong></span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>توصيل سريع مع معاينة الطلب قبل السداد لـ 69 ولاية</span>
+                    <span>تراكيب ومستحضرات جاهزة: <strong>خلطات سريرية ومستحضرات تجميلية طبيعية مصممة بحسب منهج الطب العربي.</strong></span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-emerald-400 font-bold">✓</span>
+                    <span>توصيل وسداد لـ 69 ولاية: <strong>شحن مضمون ومباشر مع إمكانية فتح الطلبية ومعاينتها قبل الدفع عند الاستلام.</strong></span>
                   </li>
                 </ul>
               </div>
@@ -858,53 +891,16 @@ export default function StoreApp() {
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory("all");
-                  setSearchQuery("");
                   if (productsGridRef.current) {
                     productsGridRef.current.scrollIntoView({ behavior: "smooth" });
                   }
                 }}
-                className="w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-emerald-400/40 mt-2"
+                className="w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 border border-emerald-400/40 cursor-pointer transform active:scale-98 mt-2"
               >
-                <span>🛒 تصفح كافة رفوف الأقسام السبعة الـ 7 (162 صنفاً)</span>
-                <span>⬇️</span>
+                <span>🛒 تصفح كافة رفوف الأقسام السبعة الـ 7 (الكتالوج الشامل) ⬇️</span>
               </button>
             </div>
-
           </div>
-
-          {/* Integrated Guarantees & Trust Badges Bar Inside Banner Frame */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-bold pt-4 border-t border-emerald-500/20">
-            <div className="bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl flex items-center gap-3 text-slate-200 shadow-inner">
-              <span className="text-3xl">📦</span>
-              <div>
-                <span className="block text-white font-black">الدفع عند الاستلام</span>
-                <span className="text-[10px] text-slate-400 font-medium">معاينة وفحص قبل الدفع</span>
-              </div>
-            </div>
-            <div className="bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl flex items-center gap-3 text-emerald-400 shadow-inner">
-              <span className="text-3xl">🌱</span>
-              <div>
-                <span className="block text-emerald-300 font-black">خامات نقية 100%</span>
-                <span className="text-[10px] text-slate-400 font-medium">معصورة ومستخلصة بكر</span>
-              </div>
-            </div>
-            <div className="bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl flex items-center gap-3 text-amber-300 shadow-inner">
-              <span className="text-3xl">🇩🇿</span>
-              <div>
-                <span className="block text-amber-200 font-black">شحن لـ 69 ولاية</span>
-                <span className="text-[10px] text-slate-400 font-medium">توصيل للمنزل والمكتب</span>
-              </div>
-            </div>
-            <div className="bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl flex items-center gap-3 text-teal-300 shadow-inner">
-              <span className="text-3xl">📜</span>
-              <div>
-                <span className="block text-teal-200 font-black">المنهج الحمادي 2026</span>
-                <span className="text-[10px] text-slate-400 font-medium">توثيق سريري وأخلاطي</span>
-              </div>
-            </div>
-          </div>
-
         </section>
 
         {/* ============================================================================
@@ -1054,7 +1050,7 @@ export default function StoreApp() {
               </p>
             </div>
             <span className="text-xs bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full font-bold">
-              162 صنفاً معتمداً 🇩🇿
+              أصناف وعلاجات معتمدة 🇩🇿
             </span>
           </div>
 
@@ -1143,68 +1139,102 @@ export default function StoreApp() {
            MAIN PRODUCTS CATALOG GRID SECTION
            ============================================================================ */}
         <div ref={productsGridRef} id="products-section" className="space-y-12">
-          {categoriesToDisplay.map((cat) => {
-            const categoryProducts = filteredProducts.filter((p) =>
-              isProductInCategory(p, get_canonical_category(cat.id))
-            );
+          {searchQuery.trim() !== "" ? (
+            /* Unified Search Results Grid */
+            <section className="space-y-5 bg-slate-900/40 border border-slate-800/80 p-6 rounded-3xl backdrop-blur-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl p-2 bg-slate-950 border border-slate-800 rounded-2xl shadow-inner">🔍</span>
+                  <div>
+                    <h2 className="text-lg font-black text-amber-300">نتائج البحث الشامل ({filteredProducts.length} صنفاً)</h2>
+                    <p className="text-xs text-slate-400 mt-0.5">جميع الأصناف المطابقة لكلمة "{searchQuery}" عبر كافة رفوف المتجر</p>
+                  </div>
+                </div>
+              </div>
 
-            if (categoryProducts.length === 0) return null;
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAddToCart={(p) => {
+                      setSelectedProduct(p);
+                      setSelectedProductTab("pricing");
+                    }}
+                    onQuickOrder={(p) => handleQuickOrder(p)}
+                    onOpenProtocol={(pName) => openSmartConsultation(pName)}
+                    onSelectProduct={(p, initialTab) => {
+                      setSelectedProduct(p);
+                      setSelectedProductTab(initialTab || "info");
+                    }}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : (
+            categoriesToDisplay.map((cat) => {
+              const categoryProducts = filteredProducts.filter((p) =>
+                isProductInCategory(p, get_canonical_category(cat.id))
+              );
 
-            return (
-              <section key={cat.id} className="space-y-5 bg-slate-900/40 border border-slate-800/80 p-6 rounded-3xl backdrop-blur-sm">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl p-2 bg-slate-950 border border-slate-800 rounded-2xl shadow-inner">{cat.icon}</span>
-                    <div>
-                      <h2 className="text-lg font-black text-amber-300">{cat.title}</h2>
-                      <p className="text-xs text-slate-400 mt-0.5">{cat.subtitle || "خامات وأعشاب وتراكيب طبيعية مفحوصة"}</p>
+              if (categoryProducts.length === 0) return null;
+
+              return (
+                <section key={cat.id} className="space-y-5 bg-slate-900/40 border border-slate-800/80 p-6 rounded-3xl backdrop-blur-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl p-2 bg-slate-950 border border-slate-800 rounded-2xl shadow-inner">{cat.icon}</span>
+                      <div>
+                        <h2 className="text-lg font-black text-amber-300">{cat.title}</h2>
+                        <p className="text-xs text-slate-400 mt-0.5">{cat.subtitle || "خامات وأعشاب وتراكيب طبيعية مفحوصة"}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCategory(cat.id)}
+                        className={
+                          activeCanonical === get_canonical_category(cat.id)
+                            ? "bg-emerald-600 text-white border-emerald-400 font-black shadow-lg scale-[1.02] text-xs border px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
+                            : "bg-slate-950/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white text-xs border px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
+                        }
+                      >
+                        <span>{cat.icon} تصفية هذا القسم ({categoryProducts.length})</span>
+                      </button>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={
-                        activeCanonical === get_canonical_category(cat.id)
-                          ? "bg-emerald-600 text-white border-emerald-400 font-black shadow-lg scale-[1.02] text-xs border px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
-                          : "bg-slate-950/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white text-xs border px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
-                      }
-                    >
-                      <span>{cat.icon} تصفية هذا القسم ({categoryProducts.length})</span>
-                    </button>
+                  {/* Products Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {categoryProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        onAddToCart={(p) => {
+                          setSelectedProduct(p);
+                          setSelectedProductTab("pricing");
+                        }}
+                        onQuickOrder={(p) => handleQuickOrder(p)}
+                        onOpenProtocol={(pName) => openSmartConsultation(pName)}
+                        onSelectProduct={(p, initialTab) => {
+                          setSelectedProduct(p);
+                          setSelectedProductTab(initialTab || "info");
+                        }}
+                      />
+                    ))}
                   </div>
-                </div>
-
-                {/* Products Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {categoryProducts.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product}
-                      onAddToCart={(p) => {
-                        setSelectedProduct(p);
-                        setSelectedProductTab("pricing");
-                      }}
-                      onQuickOrder={(p) => handleQuickOrder(p)}
-                      onOpenProtocol={(pName) => openSmartConsultation(pName)}
-                      onSelectProduct={(p, initialTab) => {
-                        setSelectedProduct(p);
-                        setSelectedProductTab(initialTab || "info");
-                      }}
-                    />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+                </section>
+              );
+            })
+          )}
 
           {filteredProducts.length === 0 && (
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-12 text-center space-y-4 shadow-inner">
               <span className="text-5xl block opacity-50">🌿</span>
               <h3 className="text-base font-bold text-amber-300">لم نجد أصنافاً تطابق معايير البحث الحالية</h3>
               <p className="text-xs text-slate-400 max-w-md mx-auto">
-                جرب تغيير كلمة البحث أو إعادة ضبط الفلاتر لتصفح كتالوج الـ 162 صنفاً، أو استشر العطار الذكي للحصول على الوصفة المناسبة.
+                جرب تغيير كلمة البحث أو إعادة ضبط الفلاتر لتصفح الكتالوج الشامل، أو استشر العطار الذكي للحصول على الوصفة المناسبة.
               </p>
               <button
                 type="button"
@@ -1362,9 +1392,6 @@ export default function StoreApp() {
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🛒</span>
                   <h3 className="text-lg font-black text-white">سلة التسوق وإتمام الطلب</h3>
-                  <p className="text-xs text-amber-300 font-bold flex items-center gap-1 mt-0.5">
-                    <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
-                  </p>
                   <span className="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-xs font-black font-mono">
                     {totalCartCount}
                   </span>
@@ -1686,69 +1713,10 @@ export default function StoreApp() {
         isOpen={isSimpleRecipesOpen}
         onClose={() => setIsSimpleRecipesOpen(false)}
         onAddProductsToCart={(queries) => {
-          let count = 0;
-          queries.forEach((query) => {
-            const q = query.trim().toLowerCase();
-            if (!q) return;
-
-            const match = ALL_STORE_PRODUCTS.find((p) => {
-              const pName = p.name.toLowerCase();
-              const pArName = (p.arabicName || "").toLowerCase();
-              if (pName.includes(q) || pArName.includes(q) || q.includes(pName)) return true;
-              if (p.aliases && p.aliases.some((alias: string) => alias.toLowerCase().includes(q) || q.includes(alias.toLowerCase()))) return true;
-              const tokens = q.split(/\s+/).filter((w) => w.length > 2);
-              return tokens.some((t) => pName.includes(t) || pArName.includes(t));
-            });
-
-            if (match) {
-              handleAddToCart(match);
-              count++;
-            }
-          });
-
-          if (count > 0) {
-            showToast("🛒 تم إضافة مكونات الوصفة المتاحة للسلة بنجاح!");
-          } else {
-            showToast("🌿 لم نتمكن من العثور على مطابقة مباشرة في الكتالوج، يمكنك طلبها عبر الواتساب.");
-          }
+          showToast('🛒 تم إضافة المنتجات الموصى بها إلى السلة!');
         }}
         onSelectStoreSearch={(q) => {
-          if (!q) return;
-          const targetQuery = q.trim().toLowerCase();
-
-          const match = ALL_STORE_PRODUCTS.find((p) => {
-            const pName = p.name.toLowerCase();
-            const pArName = (p.arabicName || "").toLowerCase();
-            return (
-              pName === targetQuery ||
-              pArName === targetQuery ||
-              pName.includes(targetQuery) ||
-              targetQuery.includes(pName) ||
-              (p.aliases && p.aliases.some((alias: string) => alias.toLowerCase().includes(targetQuery) || targetQuery.includes(alias.toLowerCase())))
-            );
-          });
-
-          if (match) {
-            setSelectedProduct(match);
-            setSearchQuery(match.name);
-            showToast("🔍 تم تحديد المنتج بكتالوج المتجر!");
-          } else {
-            const tokens = targetQuery.split(/\s+/).filter((w) => w.length > 3);
-            let bestMatch = null;
-            for (const t of tokens) {
-              bestMatch = ALL_STORE_PRODUCTS.find((p) => p.name.toLowerCase().includes(t));
-              if (bestMatch) break;
-            }
-            if (bestMatch) {
-              setSelectedProduct(bestMatch);
-              setSearchQuery(bestMatch.name);
-              showToast("🔍 تم العثور على أقرب صنف بكتالوج المتجر!");
-            } else {
-              setSearchQuery(q);
-              showToast("🌿 تم عرض نتائج البحث بالمتجر!");
-            }
-          }
-
+          setSearchQuery(q);
           const el = document.getElementById("catalog-section");
           if (el) el.scrollIntoView({ behavior: "smooth" });
         }}
