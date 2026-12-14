@@ -308,9 +308,9 @@ export function normalizeAr(str: string): string {
 export function getSearchTokens(query: string): string[] {
   const norm = normalizeAr(query);
   if (!norm) return [];
-  const rawWords = norm.split(/\s+/).filter((w: any) => w.length > 1);
-  const filtered = rawWords.filter((w: any) => !STOP_WORDS.has(w));
-  const meaningful = filtered.filter((w: any) => !FILLER_DISEASE_WORDS.has(w));
+  const rawWords = norm.split(/\s+/).filter((w: string) => w.length > 1);
+  const filtered = rawWords.filter((w: string) => !STOP_WORDS.has(w));
+  const meaningful = filtered.filter((w: string) => !FILLER_DISEASE_WORDS.has(w));
   return meaningful.length > 0 ? meaningful : (filtered.length > 0 ? filtered : rawWords);
 }
 
@@ -342,7 +342,7 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   // 2. Direct Title, Keywords, and Symptom Matching
   const titleNorm = normalizeAr(preset.title);
   const symptomNorm = normalizeAr(preset.symptom);
-  const keywordsNorm = preset.keywords.map((k: any) => normalizeAr(k));
+  const keywordsNorm = preset.keywords.map((k: string) => normalizeAr(k));
 
   for (const token of queryTokens) {
     const isGeneric = GENERIC_MODIFIERS.has(token);
@@ -3585,7 +3585,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     }
   }, [isOpen, initialQuery]);
 
-  useEffect(() => {
+    useEffect(() => {
     const q = searchQuery.trim();
     if (!q) {
       setHasExplicitSelection(true);
@@ -3599,15 +3599,19 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
     scored.sort((a: any, b: any) => b.score - a.score);
 
-    setHasExplicitSelection(true);
+    if (scored.length > 0) {
+      setSelectedPresetId(scored[0].preset.id);
+      setHasExplicitSelection(true);
+    } else {
+      setHasExplicitSelection(true);
+    }
   }, [searchQuery]);
 
   const matchingPresets = React.useMemo(() => {
     const q = searchQuery.trim();
     if (!q) return MASTER_DISEASE_PRESETS;
 
-    const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({
-      preset: p,
+    const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({ preset: p,
       score: calculatePresetScore(p, q),
     })).filter((item: any) => item.score > 0);
 
@@ -3960,7 +3964,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 <span>
                   {hasExplicitSelection && selectedPresetId
                     ? `الفرز وتعبئة استبيان المريض (${activePreset.title}) ➔`
-                    : "👈 يرجى انقر على إحدى بطاقات التخصص أعلاه لاختيار الحالة ➔"}
+                    : "👈 يرجى النقر على إحدى بطاقات التخصص أعلاه لاختيار الحالة ➔"}
                 </span>
               </button>
 
@@ -4432,7 +4436,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         { name: "خل تفاح عضوي مخمر 500مل", benefit: "إكسير السكنجبين اليومي على الريق بدون عسل" }
                       ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       : (() => {
-                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find((p: any)=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
+                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find((p: any) => p.id === "master_formula")?.herbalItems : activePreset.herbalItems;
                         if (activePreset.id === "cancer_tumors" && items && !isMasterFormulaDecision) {
                           items = items.map((item: any, idx: number) => {
                             if (idx === 0 || idx === 1) {
