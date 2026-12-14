@@ -280,6 +280,178 @@ const ORGAN_SYNONYM_MAP: Record<string, string[]> = {
   "العضلي": ["joint_pain", "chronic_fatigue", "stroke_brain"],
   "وهن": ["joint_pain", "chronic_fatigue", "master_formula"],
   "الوهن": ["joint_pain", "chronic_fatigue", "master_formula"]
+
+  // 🌿 المفردات والروابط السريرية العشبية المحدثة للحصر الشامل 100%
+  "آس": ["hair_loss", "ibs_diarrhea"],
+  "الآس": ["hair_loss", "ibs_diarrhea"],
+  "ريحان": ["hair_loss", "insomnia_anxiety"],
+  "الريحان": ["hair_loss", "insomnia_anxiety"],
+  "سدر": ["hair_loss"],
+  "السدر": ["hair_loss"],
+  "مشاط": ["hair_loss"],
+  "المشاط": ["hair_loss"],
+  "روزماري": ["hair_loss"],
+  "إكليل": ["hair_loss"],
+  "خروع": ["hair_loss", "colon"],
+  "الخروع": ["hair_loss", "colon"],
+  "أرغان": ["hair_loss", "skin_peeling_whitening_mask"],
+  "الأرغان": ["hair_loss", "skin_peeling_whitening_mask"],
+  "جوز": ["hair_loss", "skin_peeling_whitening_mask"],
+  "أملج": ["hair_loss", "anemia"],
+  "الأملج": ["hair_loss", "anemia"],
+  "إهليلج": ["colon", "fatty_liver", "master_formula"],
+  "الإهليلج": ["colon", "fatty_liver", "master_formula"],
+  "ذيل": ["hair_loss", "kidney"],
+  "الحصان": ["hair_loss", "kidney"],
+  "ذنب": ["hair_loss", "kidney"],
+  "الخيل": ["hair_loss", "kidney"],
+
+  "لوز": ["skin_peeling_whitening_mask", "children_immunity"],
+  "اللوز": ["skin_peeling_whitening_mask", "children_immunity"],
+  "عكر": ["skin_peeling_whitening_mask"],
+  "العكر": ["skin_peeling_whitening_mask"],
+  "نيلة": ["skin_peeling_whitening_mask"],
+  "النيلة": ["skin_peeling_whitening_mask"],
+  "ودع": ["skin_peeling_whitening_mask"],
+  "الودع": ["skin_peeling_whitening_mask"],
+  "فاسي": ["skin_peeling_whitening_mask"],
+  "الفاسي": ["skin_peeling_whitening_mask"],
+  "دم": ["skin_peeling_whitening_mask", "anemia"],
+  "الغزال": ["skin_peeling_whitening_mask"],
+  "تبريمة": ["skin_peeling_whitening_mask"],
+  "العروس": ["skin_peeling_whitening_mask"],
+  "تسمين": ["children_immunity", "chronic_fatigue", "skin_peeling_whitening_mask"],
+  "خدود": ["skin_peeling_whitening_mask"],
+  "الخدود": ["skin_peeling_whitening_mask"],
+  "خميرة": ["skin_peeling_whitening_mask", "children_immunity"],
+  "الخميرة": ["skin_peeling_whitening_mask", "children_immunity"],
+  "حلبة": ["skin_peeling_whitening_mask", "children_immunity", "pcos_prolactin"],
+  "الحلبة": ["skin_peeling_whitening_mask", "children_immunity"],
+  "شيا": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "الشيا": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "فازلين": ["sciatica", "joint_pain"],
+  "الفازلين": ["sciatica", "joint_pain"],
+  "لية": ["sciatica", "joint_pain"],
+  "الألية": ["sciatica", "joint_pain"],
+  "ألية": ["sciatica", "joint_pain"],
+  "بلسم": ["skin_eczema", "hair_loss"],
+  "البلسم": ["skin_eczema", "hair_loss"],
+  "زبدة": ["skin_peeling_whitening_mask", "children_immunity", "chronic_fatigue"],
+  "ورد": ["skin_peeling_whitening_mask", "insomnia_anxiety"],
+  "الورد": ["skin_peeling_whitening_mask", "insomnia_anxiety"],
+  "مسك": ["skin_peeling_whitening_mask", "insomnia_anxiety"],
+  "المسك": ["skin_peeling_whitening_mask", "insomnia_anxiety"],
+  "زنك": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "الزنك": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "أكسيد": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "اكسيد": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "جلسرين": ["skin_peeling_whitening_mask", "skin_eczema"],
+  "الجلسرين": ["skin_peeling_whitening_mask", "skin_eczema"],
+  "صودا": ["skin_peeling_whitening_mask"],
+  "الصودا": ["skin_peeling_whitening_mask"],
+  "كاوية": ["skin_peeling_whitening_mask"],
+  "بنزوات": ["skin_peeling_whitening_mask"],
+  "ميرستات": ["skin_peeling_whitening_mask"],
+  "btms": ["skin_peeling_whitening_mask"],
+  "استحلابية": ["skin_peeling_whitening_mask"],
+  "مستحلب": ["skin_peeling_whitening_mask"],
+  "فيسكولام": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "أكسجيني": ["skin_peeling_whitening_mask"],
+  "اكسجيني": ["skin_peeling_whitening_mask"],
+
+  "فول": ["children_immunity", "chronic_fatigue"],
+  "سوداني": ["children_immunity", "chronic_fatigue"],
+  "بروتين": ["children_immunity", "chronic_fatigue"],
+  "موميان": ["chronic_fatigue", "joint_pain"],
+  "الموميان": ["chronic_fatigue", "joint_pain"],
+  "تضخيم": ["male_libido_erection"],
+  "ذكري": ["male_libido_erection"],
+  "الذكري": ["male_libido_erection"],
+  "قطن": ["male_libido_erection"],
+  "نرجس": ["male_libido_erection"],
+  "النرجس": ["male_libido_erection"],
+  "ملكاني": ["chronic_fatigue", "children_immunity"],
+  "ملكات": ["chronic_fatigue", "children_immunity"],
+
+  "سكنجبين": ["master_formula", "fatty_liver", "asthma_respiratory"],
+  "السكنجبين": ["master_formula", "fatty_liver", "asthma_respiratory"],
+  "خل": ["diabetes", "fatty_liver", "master_formula"],
+  "الخل": ["diabetes", "fatty_liver", "master_formula"],
+  "عنصل": ["asthma_respiratory", "master_formula"],
+  "العنصل": ["asthma_respiratory", "master_formula"],
+  "مخمر": ["stomach_germ", "colon", "fatty_liver"],
+  "المخمرات": ["stomach_germ", "colon", "fatty_liver"],
+  "كركم": ["stomach_germ", "colon", "fatty_liver"],
+  "الكركم": ["stomach_germ", "colon", "fatty_liver"],
+  "شبت": ["colon", "pcos_prolactin"],
+  "الشبت": ["colon", "pcos_prolactin"],
+  "كزبرة": ["colon", "diabetes"],
+  "الكزبرة": ["colon", "diabetes"],
+  "مستكة": ["stomach_germ", "colon"],
+  "المستكة": ["stomach_germ", "colon"],
+  "سنا": ["colon"],
+  "السنا": ["colon"],
+  "تمر": ["diabetes", "master_formula", "fatty_liver"],
+
+  "بواسير": ["haemorrhoids"],
+  "البواسير": ["haemorrhoids"],
+  "شرخ": ["haemorrhoids"],
+  "شروخ": ["haemorrhoids"],
+  "مقل": ["haemorrhoids"],
+  "عنزروت": ["haemorrhoids"],
+  "خلة": ["kidney"],
+  "الخلة": ["kidney"],
+  "شوشة": ["kidney"],
+  "ألماسة": ["kidney"],
+  "الألماسة": ["kidney"],
+  "حمام": ["kidney"],
+  "شاهترج": ["fatty_liver", "skin_eczema"],
+  "أخيليا": ["pcos_prolactin", "ulcerative_colitis"],
+  "الأخيليا": ["pcos_prolactin", "ulcerative_colitis"],
+  "أذريون": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "الأذريون": ["skin_eczema", "skin_peeling_whitening_mask"],
+  "بابونج": ["insomnia_anxiety", "stomach_germ"],
+  "البابونج": ["insomnia_anxiety", "stomach_germ"],
+  "حمحم": ["insomnia_anxiety", "heart_valves"],
+  "الحمحم": ["insomnia_anxiety", "heart_valves"],
+  "سمسم": ["asthma_respiratory", "ear_infections"],
+  "السمسم": ["asthma_respiratory", "ear_infections"],
+  "بنفسج": ["insomnia_anxiety", "migraine"],
+  "البنفسج": ["insomnia_anxiety", "migraine"],
+  "فراشة": ["eye_weakness", "insomnia_anxiety"],
+  "الفراشة": ["eye_weakness", "insomnia_anxiety"],
+  "دليل": ["master_formula"],
+  "أدلة": ["master_formula"],
+  "إلهي": ["master_formula"],
+  "الإلهي": ["master_formula"],
+  "مقدس": ["master_formula"],
+  "المقدس": ["master_formula"],
+  "قاعدة": ["skin_peeling_whitening_mask", "skin_eczema"],
+  "قواعد": ["skin_peeling_whitening_mask", "skin_eczema"],
+  "مستلزمات": ["skin_peeling_whitening_mask"],
+  "خام": ["skin_peeling_whitening_mask"],
+  "الأعشاب": ["master_formula"],
+  "الخلطات": ["master_formula"],
+  "الزيوت": ["hair_loss", "skin_peeling_whitening_mask"],
+  "المراهم": ["sciatica", "haemorrhoids", "skin_eczema"],
+  "عكبر": ["jamia_lemon_propolis_tonsils", "children_immunity", "infertility_men"],
+  "العكبر": ["jamia_lemon_propolis_tonsils", "children_immunity", "infertility_men"],
+  "بلميط": ["prostate"],
+  "البلميط": ["prostate"],
+  "منشاري": ["prostate"],
+  "المنشاري": ["prostate"],
+  "حروق": ["skin_eczema"],
+  "الحروق": ["skin_eczema"],
+  "جروح": ["skin_eczema"],
+  "الجروح": ["skin_eczema"],
+  "طلع": ["infertility_men", "infertility_women"],
+  "النخل": ["infertility_men", "infertility_women"],
+  "التوليفات": ["master_formula"],
+  "توليفات": ["master_formula"],
+  "الادله": ["master_formula"],
+  "التركيبات": ["master_formula"],
+  "الرقمية": ["master_formula"],
+  "يرستات": ["skin_peeling_whitening_mask"],
 };
 
 const GENERIC_MODIFIERS = new Set([
@@ -308,9 +480,9 @@ export function normalizeAr(str: string): string {
 export function getSearchTokens(query: string): string[] {
   const norm = normalizeAr(query);
   if (!norm) return [];
-  const rawWords = norm.split(/\s+/).filter((w: string) => w.length > 1);
-  const filtered = rawWords.filter((w: string) => !STOP_WORDS.has(w));
-  const meaningful = filtered.filter((w: string) => !FILLER_DISEASE_WORDS.has(w));
+  const rawWords = norm.split(/\s+/).filter((w) => w.length > 1);
+  const filtered = rawWords.filter((w) => !STOP_WORDS.has(w));
+  const meaningful = filtered.filter((w) => !FILLER_DISEASE_WORDS.has(w));
   return meaningful.length > 0 ? meaningful : (filtered.length > 0 ? filtered : rawWords);
 }
 
@@ -320,6 +492,26 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   const normQuery = normalizeAr(rawQuery);
   const queryTokens = getSearchTokens(rawQuery);
   if (queryTokens.length === 0) return 0;
+
+    const pid = preset.id;
+
+  // 🛡️ قواعد الحظر والفلترة الاستثنائية للضبط السريري المتقن
+  if (pid === "hair_removal_whitening") {
+    if (["آس", "الاس", "سدر", "السدر", "مشاط", "روزماري", "خروع", "ارغان", "املج"].some((w) => normQuery.includes(w))) return 0;
+    if (["تسمين", "خدود", "خميرة", "عكر", "نيلة", "ودع"].some((w) => normQuery.includes(w))) return 0;
+  }
+
+  if (pid === "jamia_lemon_propolis_tonsils") {
+    if (!normQuery.includes("لوزتين") && !normQuery.includes("اللوزتين")) return 0;
+  }
+
+  if (pid === "eye_weakness") {
+    if (normQuery.includes("الماء الدافئ") || normQuery.includes("الماء الفاتر") || normQuery.includes("خل") || normQuery.includes("سكنجبين")) return 0;
+  }
+
+  if (["infertility_men", "infertility_women", "pcos_prolactin"].includes(pid)) {
+    if (["خل", "الخل", "مخمر", "المخمرات"].some((w) => normQuery.includes(w))) return 0;
+  }
 
   let score = 0;
   const pid = preset.id;
@@ -342,7 +534,7 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   // 2. Direct Title, Keywords, and Symptom Matching
   const titleNorm = normalizeAr(preset.title);
   const symptomNorm = normalizeAr(preset.symptom);
-  const keywordsNorm = preset.keywords.map((k: string) => normalizeAr(k));
+  const keywordsNorm = preset.keywords.map((k) => normalizeAr(k));
 
   for (const token of queryTokens) {
     const isGeneric = GENERIC_MODIFIERS.has(token);
@@ -3585,38 +3777,34 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     }
   }, [isOpen, initialQuery]);
 
-    useEffect(() => {
+  useEffect(() => {
     const q = searchQuery.trim();
     if (!q) {
       setHasExplicitSelection(true);
       return;
     }
 
-    const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({
+    const scored = MASTER_DISEASE_PRESETS.map((p) => ({
       preset: p,
       score: calculatePresetScore(p, q),
-    })).filter((item: any) => item.score > 0);
+    })).filter((item) => item.score > 0);
 
-    scored.sort((a: any, b: any) => b.score - a.score);
+    scored.sort((a, b) => b.score - a.score);
 
-    if (scored.length > 0) {
-      setSelectedPresetId(scored[0].preset.id);
-      setHasExplicitSelection(true);
-    } else {
-      setHasExplicitSelection(true);
-    }
+    setHasExplicitSelection(true);
   }, [searchQuery]);
 
   const matchingPresets = React.useMemo(() => {
     const q = searchQuery.trim();
     if (!q) return MASTER_DISEASE_PRESETS;
 
-    const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({ preset: p,
+    const scored = MASTER_DISEASE_PRESETS.map((p) => ({
+      preset: p,
       score: calculatePresetScore(p, q),
-    })).filter((item: any) => item.score > 0);
+    })).filter((item) => item.score > 0);
 
-    scored.sort((a: any, b: any) => b.score - a.score);
-    return scored.map((item: any) => item.preset);
+    scored.sort((a, b) => b.score - a.score);
+    return scored.map((item) => item.preset);
   }, [searchQuery]);
 
   
@@ -3645,7 +3833,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       if (MALE_ONLY_DISEASE_IDS.has(selectedPresetId)) {
         const mappedId = MALE_TO_FEMALE_MAP[selectedPresetId] || "infertility_women";
         setSelectedPresetId(mappedId);
-        const mappedPreset = MASTER_DISEASE_PRESETS.find((p: any) => p.id === mappedId);
+        const mappedPreset = MASTER_DISEASE_PRESETS.find(p => p.id === mappedId);
         alertMsg = `⚠️ تنبيه فسيولوجي: تم تحويل التخصص آلياً إلى (${mappedPreset?.title || "أمراض النساء"}) ليتناسب فسيولوجياً مع فئة الإناث 👩.`;
       }
       if (selectedCancerSubtypeId === "prostate_urinary") {
@@ -3655,7 +3843,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       if (FEMALE_ONLY_DISEASE_IDS.has(selectedPresetId)) {
         const mappedId = FEMALE_TO_MALE_MAP[selectedPresetId] || "infertility_men";
         setSelectedPresetId(mappedId);
-        const mappedPreset = MASTER_DISEASE_PRESETS.find((p: any) => p.id === mappedId);
+        const mappedPreset = MASTER_DISEASE_PRESETS.find(p => p.id === mappedId);
         alertMsg = `⚠️ تنبيه فسيولوجي: تم تحويل التخصص آلياً إلى (${mappedPreset?.title || "أمراض الرجال"}) ليتناسب فسيولوجياً مع فئة الذكور 👨.`;
       }
       if (selectedCancerSubtypeId === "breast_ovary") {
@@ -3669,19 +3857,19 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
   if (!isOpen) return null;
 
-  const activePreset = MASTER_DISEASE_PRESETS.find((p: any) => p.id === selectedPresetId) || (selectedPresetId ? MASTER_DISEASE_PRESETS[0] : { id: "", title: "يرجى اختيار التخصص العلاجي من القائمة", temperament: "تعديل وتوازن الأخلاط الأربعة", recommendedProductName: "التركيبة العلاجية المخصصة بحسب الفحص", recommendedProductPrice: 0, herbalItems: [], protocolStages: [], dietaryAllowed: [], dietaryForbidden: [] } as any);
+  const activePreset = MASTER_DISEASE_PRESETS.find((p) => p.id === selectedPresetId) || (selectedPresetId ? MASTER_DISEASE_PRESETS[0] : { id: "", title: "يرجى اختيار التخصص العلاجي من القائمة", temperament: "تعديل وتوازن الأخلاط الأربعة", recommendedProductName: "التركيبة العلاجية المخصصة بحسب الفحص", recommendedProductPrice: 0, herbalItems: [], protocolStages: [], dietaryAllowed: [], dietaryForbidden: [] } as any);
   const isGenderValid = patientGender !== "";
   const isAgeValid = patientAge.trim() !== "" && !isNaN(Number(patientAge)) && Number(patientAge) > 0;
   const isWeightValid = patientWeight.trim() !== "" && !isNaN(Number(patientWeight)) && Number(patientWeight) > 0;
   const isBowelValid = bowelCondition !== "";
   const isStep2Valid = isGenderValid && isAgeValid && isWeightValid && isBowelValid;
-  const activeCancerSubtype = CANCER_SUBTYPES.find((c: any) => c.id === selectedCancerSubtypeId) || CANCER_SUBTYPES[0];
+  const activeCancerSubtype = CANCER_SUBTYPES.find((c) => c.id === selectedCancerSubtypeId) || CANCER_SUBTYPES[0];
 
   
 
   const filteredPresets = searchQuery.trim() !== ""
     ? matchingPresets
-    : MASTER_DISEASE_PRESETS.filter((p: any) => {
+    : MASTER_DISEASE_PRESETS.filter((p) => {
     if (selectedCategory === "all") return true;
     if (selectedCategory === "heart" && (p.id === "hypertension" || p.id === "hypotension" || p.id === "anemia" || p.id === "cholesterol" || p.id === "heart_valves")) return true;
     if (selectedCategory === "digestive" && (p.id === "stomach_germ" || p.id === "colon" || p.id === "fatty_liver" || p.id === "haemorrhoids" || p.id === "ibs_diarrhea" || p.id === "ulcerative_colitis" || p.id === "gallstones")) return true;
@@ -3875,7 +4063,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
               <div className="space-y-1.5">
                 <label className="block text-xs font-black text-slate-800">🗺️ تصفية التخصصات حسب أجهزة البدن الـ 9:</label>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-thin">
-                  {ORGAN_CATEGORIES.map((cat: any) => (
+                  {ORGAN_CATEGORIES.map((cat) => (
                     <button
                       key={cat.id}
                       type="button"
@@ -3918,7 +4106,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
               )}
               {/* شبكة بطاقات التخصصات (تم مسح وإلغاء الأسعار كلياً منها) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[50vh] overflow-y-auto p-1">
-                {filteredPresets.map((p: any) => (
+                {filteredPresets.map((p) => (
                   <button
                     key={p.id}
                     type="button"
@@ -3964,7 +4152,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 <span>
                   {hasExplicitSelection && selectedPresetId
                     ? `الفرز وتعبئة استبيان المريض (${activePreset.title}) ➔`
-                    : "👈 يرجى النقر على إحدى بطاقات التخصص أعلاه لاختيار الحالة ➔"}
+                    : "👈 يرجى انقر على إحدى بطاقات التخصص أعلاه لاختيار الحالة ➔"}
                 </span>
               </button>
 
@@ -4000,11 +4188,11 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     <span>🧬 حدد العضو المصاب بالأورام أو التكيسات الصلبة إجبارياً:</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs font-bold">
-                    {CANCER_SUBTYPES.filter((sub: any) => {
+                    {CANCER_SUBTYPES.filter((sub) => {
                       if ((patientGender === "male_adult" || patientGender === "child_boy") && sub.id === "breast_ovary") return false;
                       if ((patientGender === "female_adult" || patientGender === "child_girl") && sub.id === "prostate_urinary") return false;
                       return true;
-                    }).map((sub: any) => (
+                    }).map((sub) => (
                       <button
                         key={sub.id}
                         type="button"
@@ -4031,7 +4219,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     { id: "male_adult", label: "رجل بالغ", icon: "👨" },
                     { id: "child_boy", label: "طفل (ذكر)", icon: "👶" },
                     { id: "child_girl", label: "طفلة (أنثى)", icon: "👧" }
-                  ].map((g: any) => (
+                  ].map((g) => (
                     <button
                       key={g.id}
                       type="button"
@@ -4078,7 +4266,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     { id: "mild_constipation", label: "إمساك خفيف 🟡", note: "(تليين بالسكنجبين)" },
                     { id: "normal", label: "طبيعي 🟢", note: "(امتصاص منتظم)" },
                     { id: "watery_diarrhea", label: "إسهال مائي 🌊", note: "(يستوجب سفوف الدبغ)" }
-                  ].map((b: any) => (
+                  ].map((b) => (
                     <button
                       key={b.id}
                       type="button"
@@ -4114,7 +4302,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       { id: "white_milky", label: "⚪ أبيض حليبي / شاحب غليظ", note: "(بلغمي / برودة ورطوبة)" },
                       { id: "saffron_orange", label: "🟧 أصفر ناري زعفراني", note: "(صفراوي / حرارة كبد)" },
                       { id: "black_muddy", label: "🟤 كدر سوداوي مائل للترسبات", note: "(سوداوي محترق)" }
-                    ].map((uc: any) => (
+                    ].map((uc) => (
                       <button
                         key={uc.id}
                         type="button"
@@ -4138,7 +4326,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     {[
                       { id: "clear_no_foam", label: "✨ صافٍ بدون رغوة", note: "(امتصاص كلي سليم)" },
                       { id: "foamy_turbid", label: "🧼 رغوة كثيفة مع عكارة", note: "(مؤشر سكري/أملاح/بروتين)" }
-                    ].map((uf: any) => (
+                    ].map((uf) => (
                       <button
                         key={uf.id}
                         type="button"
@@ -4164,7 +4352,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       { id: "white_coat", label: "⚪ طلاء أبيض", note: "(بلغمي)" },
                       { id: "yellow_coat", label: "🟡 طلاء أصفر", note: "(صفراوي)" },
                       { id: "black_cracks", label: "🟤 تشققات جافة", note: "(سوداوي)" }
-                    ].map((tc: any) => (
+                    ].map((tc) => (
                       <button
                         key={tc.id}
                         type="button"
@@ -4383,11 +4571,11 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         isSevereConstipation ? [
                           { name: "صبر سقطري، مستكة، زعفران، ناردين، قرفة سيلانية، بيلسان، وسنبل هندي (كبسولات جافة خالية من العسل 150غ)", benefit: "لتنقية الأحشاء، فتح المساريق، وتليين القولون بدون رفع سكر الدم" },
                           { name: "خل تفاح عضوي مخمر 500مل", benefit: "كشط وغسل المخاط البلغمي وتفتيح سدد الكبد دون رفع سكر الدم" }
-                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
                         : [
                           { name: "سنا مكي منقى 100غ مع تمر هندي 200غ", benefit: "تسهيل الخلط الصفراوي الحار وتنقية القولون وتليين الأحشاء (مرة أسبوعياً / كل 10-14 يوماً لكبار السن)" },
                           { name: "خل تفاح عضوي مخمر 500مل", benefit: "كشط وغسل المخاط البلغمي وتفتيح سدد الكبد دون رفع سكر الدم" }
-                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       ) : isSevereConstipation ? (
                         [
                           { name: "صبر سقطري نقي 100غ", benefit: "لتنقية الأحشاء، فتح المساريق المغلقة، وطرد الفضول البلغمية والسوداوية المتحجرة" },
@@ -4398,12 +4586,12 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                           { name: "حب أو عيدان البيلسان 100غ", benefit: "لموازنة طبع البدن وتطهير خلط العضو المصاب من الفضول العفنة" },
                           { name: "سنبل هندي/قسط 80غ", benefit: "لتنقِيَة الدماغ والأعصاب وتفتيح سدد العروق الملتوية وتصفية البلغم" },
                           { name: "عسل سدر نقي معتق وجوباً لمدة 40 يوماً 1.5كغ", benefit: "الحامل والناقل الشافي للمكونات وتأسيس غشاء البطانة وتنعيم الحرارة" }
-                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       ) : (
                         [
                           { name: "خل تفاح عضوي 500مل", benefit: "كشط وغسل المخاط البلغمي وتفتيح سدد الكبد" },
                           { name: "عسل سدر محلي 1كغ", benefit: "الناقل الشافي ومغذي البطانة والمعوية" }
-                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       )}
                     </div>
                   </div>
@@ -4434,11 +4622,11 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         { name: "قسط هندي، أفسنتين، راوند صيني، وإهليلج أسود (سفوف كبسولات 150غ)", benefit: "تطهير الدم وتصريف الفضول سوداوية وبلغمية بدون سكر" },
                         { name: "توليفة شاي الأعشاب السداسي التبريدي 200غ", benefit: "تعديل طبع الكبد والبنكرياس وتبريد الصفراء كالشاي بعد الطعام بدون تحلية" },
                         { name: "خل تفاح عضوي مخمر 500مل", benefit: "إكسير السكنجبين اليومي على الريق بدون عسل" }
-                      ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                      ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       : (() => {
-                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find((p: any) => p.id === "master_formula")?.herbalItems : activePreset.herbalItems;
+                        let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find(p=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
                         if (activePreset.id === "cancer_tumors" && items && !isMasterFormulaDecision) {
-                          items = items.map((item: any, idx: number) => {
+                          items = items.map((item, idx) => {
                             if (idx === 0 || idx === 1) {
                               if (selectedCancerSubtypeId === "colon_gi") {
                                 return idx === 0 
@@ -4470,7 +4658,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                           });
                         }
                         return items;
-                      })()?.map((h: any, i: number) => (
+                      })()?.map((h, i) => (
                         <div key={i}>{formatHerbWithProse(h)}</div>
                       ))}
                     </div>
@@ -4529,7 +4717,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                             <span>🟢 المسموحات والأغذية النافعة (الجابرة لطبع المرض):</span>
                           </h5>
                           <ul className="list-disc list-inside space-y-0.5 text-[11px] font-medium text-emerald-900">
-                            {activePreset.dietaryAllowed.map((item: any, idx: number) => (
+                            {activePreset.dietaryAllowed.map((item, idx) => (
                               <li key={idx}>{item}</li>
                             ))}
                           </ul>
@@ -4541,7 +4729,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                             <span>🔴 الممنوعات والأغذية الضارة (المولدة للخلط الرديء):</span>
                           </h5>
                           <ul className="list-disc list-inside space-y-0.5 text-[11px] font-medium text-rose-900">
-                            {activePreset.dietaryForbidden.map((item: any, idx: number) => (
+                            {activePreset.dietaryForbidden.map((item, idx) => (
                               <li key={idx}>{item}</li>
                             ))}
                           </ul>
