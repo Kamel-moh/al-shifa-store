@@ -4379,11 +4379,11 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         isSevereConstipation ? [
                           { name: "صبر سقطري، مستكة، زعفران، ناردين، قرفة سيلانية، بيلسان، وسنبل هندي (كبسولات جافة خالية من العسل 150غ)", benefit: "لتنقية الأحشاء، فتح المساريق، وتليين القولون بدون رفع سكر الدم" },
                           { name: "خل تفاح عضوي مخمر 500مل", benefit: "كشط وغسل المخاط البلغمي وتفتيح سدد الكبد دون رفع سكر الدم" }
-                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                         : [
                           { name: "سنا مكي منقى 100غ مع تمر هندي 200غ", benefit: "تسهيل الخلط الصفراوي الحار وتنقية القولون وتليين الأحشاء (مرة أسبوعياً / كل 10-14 يوماً لكبار السن)" },
                           { name: "خل تفاح عضوي مخمر 500مل", benefit: "كشط وغسل المخاط البلغمي وتفتيح سدد الكبد دون رفع سكر الدم" }
-                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       ) : isSevereConstipation ? (
                         [
                           { name: "صبر سقطري نقي 100غ", benefit: "لتنقية الأحشاء، فتح المساريق المغلقة، وطرد الفضول البلغمية والسوداوية المتحجرة" },
@@ -4394,12 +4394,12 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                           { name: "حب أو عيدان البيلسان 100غ", benefit: "لموازنة طبع البدن وتطهير خلط العضو المصاب من الفضول العفنة" },
                           { name: "سنبل هندي/قسط 80غ", benefit: "لتنقِيَة الدماغ والأعصاب وتفتيح سدد العروق الملتوية وتصفية البلغم" },
                           { name: "عسل سدر نقي معتق وجوباً لمدة 40 يوماً 1.5كغ", benefit: "الحامل والناقل الشافي للمكونات وتأسيس غشاء البطانة وتنعيم الحرارة" }
-                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       ) : (
                         [
                           { name: "خل تفاح عضوي 500مل", benefit: "كشط وغسل المخاط البلغمي وتفتيح سدد الكبد" },
                           { name: "عسل سدر محلي 1كغ", benefit: "الناقل الشافي ومغذي البطانة والمعوية" }
-                        ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                        ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       )}
                     </div>
                   </div>
@@ -4430,7 +4430,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                         { name: "قسط هندي، أفسنتين، راوند صيني، وإهليلج أسود (سفوف كبسولات 150غ)", benefit: "تطهير الدم وتصريف الفضول سوداوية وبلغمية بدون سكر" },
                         { name: "توليفة شاي الأعشاب السداسي التبريدي 200غ", benefit: "تعديل طبع الكبد والبنكرياس وتبريد الصفراء كالشاي بعد الطعام بدون تحلية" },
                         { name: "خل تفاح عضوي مخمر 500مل", benefit: "إكسير السكنجبين اليومي على الريق بدون عسل" }
-                      ].map((h, i) => <div key={i}>{formatHerbWithProse(h)}</div>)
+                      ].map((h: any, i: number) => <div key={i}>{formatHerbWithProse(h)}</div>)
                       : (() => {
                         let items = isMasterFormulaDecision ? MASTER_DISEASE_PRESETS.find(p=>p.id==="master_formula")?.herbalItems : activePreset.herbalItems;
                         if (activePreset.id === "cancer_tumors" && items && !isMasterFormulaDecision) {
@@ -4466,7 +4466,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                           });
                         }
                         return items;
-                      })()?.map((h, i) => (
+                      })()?.map((h: any, i: number) => (
                         <div key={i}>{formatHerbWithProse(h)}</div>
                       ))}
                     </div>
