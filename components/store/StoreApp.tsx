@@ -856,27 +856,27 @@ export default function StoreApp() {
                       </span>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed font-medium pt-2">
+                  <p className="text-sm text-slate-300 leading-relaxed font-medium pt-2">
                     منصة تفاعلية لتشخيص كافة الحالات الصحية، واستخراج تقرير الخطة العلاجية (A4) الموثق بالجرعات، مع الوصول المباشر لدليل الوصفات التثقيفية السريعة.
                   </p>
                 </div>
 
-                <ul className="space-y-2 text-xs text-slate-300 font-medium pt-1">
+                <ul className="space-y-2 text-sm text-slate-300 font-medium pt-1">
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>تشخيص أخلاطي تفاعلي: <strong>تحليل دقيق وسريع للأعراض الشائعة والمزمنة وتحديد طبع البدن ومسبار القارورة.</strong></span>
+                    <span>تحليل دقيق وسريع للأعراض الشائعة والمزمنة وتحديد طبع البدن ومسبار القارورة.</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>تحديد التراكيب المناسبة: <strong>معرفة الأعشاب والزيوت الصافية المتوافقة تماماً مع احتياج جسمك وحالتك.</strong></span>
+                    <span>معرفة الأعشاب والزيوت الصافية المتوافقة تماماً مع احتياج جسمك وحالتك.</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>كراسة الشفاء (A4) فوراً: <strong>استخراج خطة علاجية موثقة جاهزة للطباعة تشتمل على المقادير وطريقة الاستخدام.</strong></span>
+                    <span>استخراج خطة علاجية موثقة جاهزة للطباعة تشتمل على المقادير وطريقة الاستخدام.</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-amber-400 font-bold">✓</span>
-                    <span>دليل الوصفات السريعة: <strong>إرشادات تثقيفية وإسعافات طبيعية مجربة لمختلف العلل والأعراض اليومية.</strong></span>
+                    <span>إرشادات تثقيفية وإسعافات طبيعية مجربة لمختلف العلل والأعراض اليومية.</span>
                   </li>
                 </ul>
               </div>
@@ -918,27 +918,27 @@ export default function StoreApp() {
                       </span>
                     </div>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed font-medium pt-2">
+                  <p className="text-sm text-slate-300 leading-relaxed font-medium pt-2">
                     كتالوج رقمي شامل لشراء أجود الأعشاب والمواد الخام النظيفة والزيوت المعصورة، مع ضمان التوصيل السريع والمعاينة قبل السداد لـ 69 ولاية.
                   </p>
                 </div>
 
-                <ul className="space-y-2 text-xs text-slate-300 font-medium pt-1">
+                <ul className="space-y-2 text-sm text-slate-300 font-medium pt-1">
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>كتالوج الأقسام الـ 7 الكبرى: <strong>تصفح أصناف المواد الخام، الأعشاب الجبلية، والزيوت والمخمرات.</strong></span>
+                    <span>تصفح أصناف المواد الخام، الأعشاب الجبلية، والزيوت والمخمرات.</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>نقاء وضمان معملي 100%: <strong>أعشاب ناصعة وزيوت معصورة على البارد خالية تماماً من الإضافات والمواد الكيميائية.</strong></span>
+                    <span>أعشاب ناصعة وزيوت معصورة على البارد خالية تماماً من الإضافات والمواد الكيميائية.</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>تراكيب ومستحضرات جاهزة: <strong>خلطات سريرية ومستحضرات تجميلية طبيعية مصممة بحسب منهج الطب العربي.</strong></span>
+                    <span>خلطات سريرية ومستحضرات تجميلية طبيعية مصممة بحسب منهج الطب العربي.</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">✓</span>
-                    <span>توصيل وسداد لـ 69 ولاية: <strong>شحن مضمون ومباشر مع إمكانية فتح الطلبية ومعاينتها قبل الدفع عند الاستلام.</strong></span>
+                    <span>شحن مضمون ومباشر مع إمكانية فتح الطلبية ومعاينتها قبل الدفع عند الاستلام.</span>
                   </li>
                 </ul>
               </div>
