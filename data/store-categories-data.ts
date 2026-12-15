@@ -70,47 +70,71 @@ export const CANONICAL_ALIASES: Record<string, string[]> = {
     "ready-formulas",
     "ready_formulas_category",
     "الخلطات والتركيبات الجاهزة الشافية",
-    "الخلطات والتركيبات الجاهزة"
+    "الخلطات والتركيبات الجاهزة",
+    "خلطات",
+    "تركيبات جاهزة",
+    "باقات"
   ],
   "herbs": [
     "herbs",
     "herbs-plants",
     "herbs_plants",
     "الأعشاب الورقية",
-    "الأعشاب والنباتات الطبية والورقية"
+    "الأعشاب والنباتات الطبية والورقية",
+    "الأعشاب والورقيات",
+    "herbal plants & leaves",
+    "أعشاب",
+    "نباتات"
   ],
   "oils": [
     "oils",
     "oils-distilled",
     "oils_distilled",
     "الزيوت والهيدروسولات",
-    "الزيوت المعصورة والمنقوعة والهيدروسولات"
+    "الزيوت المعصورة والمنقوعة والهيدروسولات",
+    "pressed oils & hydrosols",
+    "زيوت",
+    "مقطرات"
   ],
   "vinegar": [
     "vinegar",
     "vinegar-fermented",
     "vinegar_fermented",
     "الخل العضوي والمخمرات",
-    "الخل العضوي والمخمرات الطبيعية"
+    "الخل العضوي والمخمرات الطبيعية",
+    "organic vinegar & ferments",
+    "خل",
+    "مخمرات"
   ],
   "formulations": [
     "formulations",
     "ointments-soaps",
     "ointments_soaps",
     "المراهم والصابون",
-    "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة"
+    "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+    "herbal ointments & soaps",
+    "مراهم",
+    "صابون",
+    "زبدة"
   ],
   "raw_materials": [
     "raw_materials",
     "raw-materials",
     "مواد الصنع والتركيبات",
-    "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)"
+    "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)",
+    "raw materials & ingredients",
+    "مواد خام",
+    "مواد"
   ],
   "digital_guides": [
     "digital_guides",
     "digital-guides",
     "الأدلة الرقمية pdf",
-    "الأدلة والتركيبات والتوليفات الرقمية (pdf)"
+    "الأدلة الرقمية",
+    "الأدلة والتركيبات والتوليفات الرقمية (pdf)",
+    "digital guides & recipes",
+    "أدلة",
+    "كتيبات"
   ]
 };
 
@@ -132,8 +156,26 @@ export function isProductInCategory(product: any, targetCategory: string): boole
   if (targetCanon === "all") return true;
   
   const pCat = get_canonical_category(product.category || product.categorySlug || product.categoryId || product.type);
-  return pCat === targetCanon;
+  if (pCat === targetCanon) return true;
+  
+  // Strict check: if product has explicit primary category different from target, reject immediately
+  if (pCat && pCat !== "all" && pCat !== targetCanon) {
+    return false;
+  }
+  
+  if (Array.isArray(product.aliases)) {
+    for (const a of product.aliases) {
+      if (typeof a === "string") {
+        const aCanon = get_canonical_category(a);
+        if (aCanon === targetCanon && aCanon !== "all" && a === targetCanon) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
 }
+
 
 const RAW_STORE_CATEGORIES: StoreCategory[] = [
   {
@@ -147,7 +189,7 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": "28 تركيبة وباقة متوفرة",
+    "badge": "15 تركيبة وباقة متوفرة",
     "color": "amber",
     "productsCount": 28,
     "productCount": 28,
@@ -157,7 +199,7 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
     "iconImage": "/images/categories/ready-formulas.png",
-    "aliases": ["الخلطات والتركيبات الجاهزة", "ready_formulas", "ready-formulas"]
+    "aliases": ["الخلطات والتركيبات الجاهزة", "ready_formulas", "ready-formulas", "خلطات", "تركيبات", "باقات", "🥣"]
   },
   {
     "id": "herbs",
@@ -180,7 +222,19 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "imageUrl": "/images/categories/herbs-plants.png",
     "img": "/images/categories/herbs-plants.png",
     "iconImage": "/images/categories/herbs-plants.png",
-    "aliases": ["الأعشاب الورقية", "herbs", "herbs-plants"]
+    "aliases": [
+      "الأعشاب الورقية",
+      "herbs",
+      "herbs-plants",
+      "herbs_plants",
+      "نباتات",
+      "🌱",
+      "الأعشاب والورقيات",
+      "أعشاب",
+      "الأعشاب والنباتات الطبية والورقية",
+      "Herbal Plants & Leaves",
+      "herbs-plant"
+    ]
   },
   {
     "id": "oils",
@@ -192,7 +246,7 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "title": "الزيوت المعصورة والمنقوعة والهيدروسولات",
     "shortName": "الزيوت والهيدروسولات",
     "icon": "🫒",
-    "subtitle": "زيوت بكر معصورة على البارد ومقطرات زهرية وعشبية ناصعة النقاء",
+    "subtitle": "زيوت على البارد، مقطرات الورد واللبان، وتوليفات مسخنة للباه والذاكرة والمفاصل",
     "badge": "24 منتجاً متوفراً",
     "color": "amber",
     "productsCount": 24,
@@ -203,7 +257,19 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "imageUrl": "/images/categories/oils-distilled.png",
     "img": "/images/categories/oils-distilled.png",
     "iconImage": "/images/categories/oils-distilled.png",
-    "aliases": ["الزيوت والهيدروسولات", "oils", "oils-distilled"]
+    "aliases": [
+      "الزيوت المعصورة والمنقوعة والهيدروسولات",
+      "oils-distilled",
+      "مقطرات",
+      "الزيوت والهيدروسولات",
+      "زيوت",
+      "Pressed Oils & Hydrosols",
+      "🫒",
+      "oils_distilled",
+      "oils",
+      "oils-hydrosols",
+      "هيدروسولات"
+    ]
   },
   {
     "id": "vinegar",
@@ -215,7 +281,7 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "title": "الخل العضوي والمخمرات الطبيعية",
     "shortName": "الخل العضوي والمخمرات",
     "icon": "🍎",
-    "subtitle": "إكسيرات الخل المعتق والمخمرات الحية لتفتيح سدد الكبد والأمعاء",
+    "subtitle": "شراب السكنجبين الترياقي، الخل الملكي، والخل المعتق لفتح سدد الكبد وتطهير القولون",
     "badge": "11 منتجاً متوفراً",
     "color": "rose",
     "productsCount": 11,
@@ -226,7 +292,18 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "imageUrl": "/images/categories/vinegar-fermented.png",
     "img": "/images/categories/vinegar-fermented.png",
     "iconImage": "/images/categories/vinegar-fermented.png",
-    "aliases": ["الخل العضوي والمخمرات", "vinegar", "vinegar-fermented"]
+    "aliases": [
+      "الخل العضوي والمخمرات",
+      "vinegar_fermented",
+      "🍎",
+      "vinegar",
+      "الخل العضوي والمخمرات الطبيعية",
+      "vinegar-fermented",
+      "Organic Vinegar & Ferments",
+      "مخمرات",
+      "vinegars-ferments",
+      "خل"
+    ]
   },
   {
     "id": "formulations",
@@ -238,18 +315,31 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "title": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "shortName": "المراهم والصابون",
     "icon": "🧼",
-    "subtitle": "مراهم استشفائية، زبدات تجميلية، وصابون علاجي طبيعي معجون بزيوت الأعشاب",
-    "badge": "29 منتجاً متوفراً",
-    "color": "purple",
-    "productsCount": 29,
-    "productCount": 29,
-    "count": 29,
-    "itemsCount": 29,
+    "subtitle": "معاجين العكبر، زبدة الطاقة للرياضيين، مراهم الضرو والصدفية، وصابون الدلال السريري",
+    "badge": "37 منتجاً متوفراً",
+    "color": "teal",
+    "productsCount": 37,
+    "productCount": 37,
+    "count": 37,
+    "itemsCount": 37,
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["المراهم والصابون", "formulations", "ointments-soaps"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "raw_materials",
@@ -259,11 +349,11 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "name": "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)",
     "arabicName": "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)",
     "title": "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)",
-    "shortName": "المواد الخام والمستلزمات",
+    "shortName": "مواد الصنع والتركيبات",
     "icon": "🧪",
-    "subtitle": "قواعد كريمات ناصعة، زبدات بكر، شموع نهارية، ومواد تركيب معملية عالية النقاء",
+    "subtitle": "قواعد المستحلبات، الفيتامينات النقية، الشموع الطبيعية، وأكسيد الزنك غير النانوي",
     "badge": "18 منتجاً متوفراً",
-    "color": "teal",
+    "color": "purple",
     "productsCount": 18,
     "productCount": 18,
     "count": 18,
@@ -272,7 +362,19 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "imageUrl": "/images/categories/raw-materials.png",
     "img": "/images/categories/raw-materials.png",
     "iconImage": "/images/categories/raw-materials.png",
-    "aliases": ["المواد الخام والمستلزمات", "raw_materials", "raw-materials"]
+    "aliases": [
+      "raw-ingredients",
+      "مواد خام",
+      "Raw Materials & Ingredients",
+      "مواد",
+      "raw_ingredients",
+      "مواد الصنع والتركيبات",
+      "🧪",
+      "raw-materials",
+      "تركيبات",
+      "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)",
+      "raw_materials"
+    ]
   },
   {
     "id": "digital_guides",
@@ -283,10 +385,10 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "arabicName": "الأدلة والتركيبات والتوليفات الرقمية (PDF)",
     "title": "الأدلة والتركيبات والتوليفات الرقمية (PDF)",
     "shortName": "الأدلة الرقمية PDF",
-    "icon": "📄",
-    "subtitle": "كتيبات تعليمية، أسرار التركيب التجاري، وبروتوكولات التداوي بالأعشاب بصيغة PDF",
+    "icon": "📘",
+    "subtitle": "كتيبات التحضير السريري، بروتوكولات القولون، وكراسة الشفاء A4 المشفرة",
     "badge": "6 أدلة رقمية",
-    "color": "sky",
+    "color": "blue",
     "productsCount": 6,
     "productCount": 6,
     "count": 6,
@@ -295,11 +397,329 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "imageUrl": "/images/categories/digital-guides.png",
     "img": "/images/categories/digital-guides.png",
     "iconImage": "/images/categories/digital-guides.png",
-    "aliases": ["الأدلة الرقمية PDF", "digital_guides", "digital-guides"]
+    "aliases": [
+      "digital_guides",
+      "digital-recipes",
+      "الأدلة الرقمية",
+      "Digital Guides & Recipes",
+      "digital_recipes",
+      "الأدلة والتركيبات والتوليفات الرقمية (PDF)",
+      "كتيبات",
+      "📘",
+      "📑",
+      "أدلة",
+      "الأدلة الرقمية PDF",
+      "digital-guides"
+    ]
   }
 ];
 
 const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
+{
+  "id": "prod-rf-snoring-oil-tea-bundle",
+  "name": "باقة قطارة الشخير الزيتية وتوليفة الشاي المنقي التنفسي",
+  "arabicName": "باقة قطارة الشخير الزيتية وتوليفة الشاي المنقي التنفسي",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 2800,
+  "priceDZD": 2800,
+  "unit": "طقم مكتمل (قطارة + شاي 100غ)",
+  "stock": 45,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس قاطع للبلغم ومفتح لانسداد المسالك التنفسية",
+  "salesCount": 110,
+  "rating": 5.0,
+  "description": "باقة سريرية متكاملة وفق منهج الأستاذ بلال حمادي 2026، تضم قطارة زيت الحبة السوداء والقسط الهندي المقطرة لفتح مجرى الأنف، مع توليفة الشاي المنقي لتهدئة التنفس وتصفية الصوت ومنع نوبات الشخير واختناق النوم.",
+  "badge": "مخصص للشخير 😴",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "تفتيح مجرى الهواء وتسهيل التنفس العميق أثناء النوم",
+    "إيقاف صوت الشخير ومنع انقطاع النفس واختناق النوم",
+    "قطع البلغم وتهدئة الحبال الصوتية والمجاري التنفسية"
+  ],
+  "safetyNotes": "يُقطر قطرتان في كل فتحة أنف قبل النوم بساعة، مع شرب كوب شاي دافئ بعد العشاء وإلغاء وجبات السهر المتأخرة.",
+  "weightVariants": [
+    {
+      "weight": "طقم مكتمل",
+      "price": 2800
+    }
+  ],
+  "categoryName": "الخلطات والتركيبات الجاهزة",
+  "arabicCategory": "الخلطات والتركيبات الجاهزة",
+  "image": "/images/products/snoring_bundle.png",
+  "imageUrl": "/images/products/snoring_bundle.png",
+  "img": "/images/products/snoring_bundle.png",
+  "iconImage": "😴",
+  "aliases": [
+    "شخير",
+    "الشخير",
+    "انسداد الأنف",
+    "انقطاع النفس",
+    "صوت النوم",
+    "قطارة الشخير",
+    "شاي الشخير",
+    "ready_formulas"
+  ]
+},
+{
+  "id": "prod-rf-male-libido-erection-paste",
+  "name": "معجون العسل الموثق والجنسنج والغذاء الملكي للتروية والشهوة الذكرية 500غ",
+  "arabicName": "معجون العسل الموثق والجنسنج والغذاء الملكي للتروية والشهوة الذكرية 500غ",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 3800,
+  "priceDZD": 3800,
+  "unit": "500غ",
+  "stock": 35,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس مسخن ومقوٍ للحرارة الغريزية ومعدل للبلغم البارد",
+  "salesCount": 185,
+  "rating": 5.0,
+  "description": "معجون سريري ترياقي فاخر من عسل السدر المعتق والجنسنج الأحمر وغذاء الملكات البكر وحبوب اللقاح والقسط الهندي والزنجبيل، لتنشيط التروية الشريانية والسيال العصبي وزيادة الرغبة والشهوة الذكرية وتكثير المنّي.",
+  "badge": "تروية وشهوة ذكورية ⚡",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "تنشيط التروية الشريانية والسيال العصبي بالمنطقة العجزية",
+    "رفع مستويات الطاقة والشهوة الذكرية وتعديل البرودة البلغمية",
+    "تكثير النطاف والمني وتقوية القوة الحيوية للرجال"
+  ],
+  "safetyNotes": "تُتناول ملعقة صغيرة مرتين يومياً صباحاً على الريق وقبل الجماع أو النوم بساعة.",
+  "weightVariants": [
+    {
+      "weight": "500غ",
+      "price": 3800
+    },
+    {
+      "weight": "250غ",
+      "price": 2200
+    }
+  ],
+  "categoryName": "الخلطات والتركيبات الجاهزة",
+  "arabicCategory": "الخلطات والتركيبات الجاهزة",
+  "image": "/images/products/male_libido_paste.png",
+  "imageUrl": "/images/products/male_libido_paste.png",
+  "img": "/images/products/male_libido_paste.png",
+  "iconImage": "⚡",
+  "aliases": [
+    "انتصاب",
+    "ضعف الانتصاب",
+    "شهوة",
+    "رغبة ذكورية",
+    "ضعف جنسي",
+    "تروية ذكورية",
+    "قوة ذكورية",
+    "معجون الجنسنج",
+    "ready_formulas"
+  ]
+},
+{
+  "id": "prod-form-women-vaginal-tightening-sitz",
+  "name": "توليفة مغطس العفص وقشر الرمان والآس لتضييق وشد الرحم والمهبل 200غ",
+  "arabicName": "توليفة مغطس العفص وقشر الرمان والآس لتضييق وشد الرحم والمهبل 200غ",
+  "category": "formulations",
+  "categorySlug": "ointments-soaps",
+  "categoryId": "formulations",
+  "type": "formulations",
+  "price": 1800,
+  "priceDZD": 1800,
+  "unit": "200غ",
+  "stock": 50,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "بارد يابس قابض ومجفف للرطوبات والفضول الرحمية",
+  "salesCount": 140,
+  "rating": 5.0,
+  "description": "تركيبة عشبية ومغطس دافئ سريري مكون من العفص وقشر الرمان وورق الآس والخزامى، لكشط وتجفيف الرطوبات والفضول البلغمية بالأرحام، تنظيف الرحم، وإعادة الصلابة والانقباض لأنسجة المهبل والرحم بعد الولادة.",
+  "badge": "تضييق وشد الرحم 🌸",
+  "origin": "الجزائر / تركيب حصري",
+  "benefits": [
+    "تضييق وشد أنسجة المهبل والرحم وإعادة انقباضها الطبيعي",
+    "تجفيف الرطوبات والفضول البلغمية والإفرازات الباردة الزائدة",
+    "تطهير الرحم وتعقيم المنطقة الأنثوية وطرد غازات الرحم"
+  ],
+  "safetyNotes": "تُغلى 3 ملاعق كبيرة في 3 لتر ماء ويُستخدم كمغطس دافئ لمدة 20 دقيقة مرتين أسبوعياً.",
+  "weightVariants": [
+    {
+      "weight": "200غ",
+      "price": 1800
+    }
+  ],
+  "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+  "arabicCategory": "المراهم والصابون",
+  "image": "/images/categories/ointments-soaps.png",
+  "imageUrl": "/images/categories/ointments-soaps.png",
+  "img": "/images/categories/ointments-soaps.png",
+  "iconImage": "🌸",
+  "aliases": [
+    "تضييق المهبل",
+    "تضييق الرحم",
+    "شد المهبل",
+    "ترهل الرحم",
+    "رطوبات الأرحام",
+    "مغطس العفص",
+    "العفص",
+    "قشر الرمان",
+    "ointments-soaps",
+    "formulations"
+  ]
+},
+{
+  "id": "prod-form-female-body-shaping-oils",
+  "name": "مركب زيوت القطران والحلبة والسمسم لتسمين الأرداف والثدي 150مل + زبدة الشيا",
+  "arabicName": "مركب زيوت القطران والحلبة والسمسم لتسمين الأرداف والثدي 150مل + زبدة الشيا",
+  "category": "formulations",
+  "categorySlug": "ointments-soaps",
+  "categoryId": "formulations",
+  "type": "formulations",
+  "price": 2400,
+  "priceDZD": 2400,
+  "unit": "150مل + 100غ",
+  "stock": 40,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار معتدل منشط للتغذية الموضعية وجاذب للتروية",
+  "salesCount": 160,
+  "rating": 5.0,
+  "description": "مركب زيوت مسخنة ومغذية من القطران البكر وزيت الحلبة المركّز وزيت السمسم والقثاء والورد مع زبدة الشيا المعتقة، يُدهن موضعياً بعد التمسيد والشفط الدافي لجذب الدم وتنشيط نمو وتسمين خلايا الأرداف والثدي وتجميل المعالم الأنثوية.",
+  "badge": "تسمين وتكبير أنثوي ✨",
+  "origin": "الجزائر / تركيب حصري",
+  "benefits": [
+    "جذب التروية الدموية وتنشيط نمو خلايا الأرداف والثدي موضعياً",
+    "تسمين وتعبئة المناطق الأنثوية مع شد البشرة ومنع الترهلات",
+    "ترطيب وتنعيم الجلد وإكسابه المرونة والامتلاء الطبيعي"
+  ],
+  "safetyNotes": "تُجرى حجامة جافة (شفط دافئ) لمدة 3-5 دقائق أولاً، ثم يُدلك الموضع بالزيوت الدافئة بحركات دائرية يومياً قبل النوم.",
+  "weightVariants": [
+    {
+      "weight": "150مل + 100غ",
+      "price": 2400
+    }
+  ],
+  "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+  "arabicCategory": "المراهم والصابون",
+  "image": "/images/categories/ointments-soaps.png",
+  "imageUrl": "/images/categories/ointments-soaps.png",
+  "img": "/images/categories/ointments-soaps.png",
+  "iconImage": "✨",
+  "aliases": [
+    "تكبير الأرداف",
+    "تكبير الثدي",
+    "تسمين الأرداف",
+    "تسمين الثدي",
+    "زيوت التسمين الموضعي",
+    "زبدة الشيا للتسمين",
+    "ointments-soaps",
+    "formulations"
+  ]
+},
+{
+  "id": "prod-form-yeast-elixir-face-fattening",
+  "name": "زبدة إكسير الخميرة وزيت الحلبة لتسمين الخدود وتعبئة الوجه 100غ",
+  "arabicName": "زبدة إكسير الخميرة وزيت الحلبة لتسمين الخدود وتعبئة الوجه 100غ",
+  "category": "formulations",
+  "categorySlug": "ointments-soaps",
+  "categoryId": "formulations",
+  "type": "formulations",
+  "price": 1900,
+  "priceDZD": 1900,
+  "unit": "100غ",
+  "stock": 45,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "معتدل مغذٍ للبشرة ومنشط لامتلاء الخدود",
+  "salesCount": 130,
+  "rating": 5.0,
+  "description": "زبدة تجميلية استشفائية غنية بمسحوق الخميرة الطبيعية وزبدة الشيا وزيت الحلبة وعصارة الورد الاصلي، لتسمين الخدود وتعبئة فراغات الوجه وقفل المسامات المفتوحة وإعطاء النضارة والامتلاء الفوري.",
+  "badge": "تسمين الخدود والوجه 🍏",
+  "origin": "الجزائر / تركيب حصري",
+  "benefits": [
+    "تسمين الخدود وتعبئة فراغات الوجه بشكل طبيعي ومتناسق",
+    "قفل المسامات المفتوحة وتنعيم وتغذية طبقات البشرة",
+    "منح النضارة والامتلاء والحيوية للوجه الشاحب"
+  ],
+  "safetyNotes": "تُدهن كمية بسيطة بحركات تصاعُدية على الخدود والوجه مسائياً وتُترك طوال الليل.",
+  "weightVariants": [
+    {
+      "weight": "100غ",
+      "price": 1900
+    }
+  ],
+  "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+  "arabicCategory": "المراهم والصابون",
+  "image": "/images/categories/ointments-soaps.png",
+  "imageUrl": "/images/categories/ointments-soaps.png",
+  "img": "/images/categories/ointments-soaps.png",
+  "iconImage": "🍏",
+  "aliases": [
+    "تسمين الخدود",
+    "تعبئة الوجه",
+    "تسمين الوجه",
+    "زبدة الخدود",
+    "إكسير الخميرة",
+    "ointments-soaps",
+    "formulations"
+  ]
+},
+{
+  "id": "prod-form-male-enhancement-oils",
+  "name": "مركب زيوت القطن واللبان والنرجس التخصصي للتروية والتضخيم الذكري 100مل",
+  "arabicName": "مركب زيوت القطن واللبان والنرجس التخصصي للتروية والتضخيم الذكري 100مل",
+  "category": "formulations",
+  "categorySlug": "ointments-soaps",
+  "categoryId": "formulations",
+  "type": "formulations",
+  "price": 2200,
+  "priceDZD": 2200,
+  "unit": "100مل",
+  "stock": 35,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس محرك للدورة الدموية وجاذب للشرايين",
+  "salesCount": 120,
+  "rating": 5.0,
+  "description": "مركب زيوت مسخنة ومحركة للدورة الدموية مكون من مقادير متساوية من زيت القطن البكر وزيت اللبان الذكر المقطر وزيت النرجس والقرفة، لدهن العضو الذكري والعجان موضعياً لتنشيط التروية الدموية وتغذية الأنسجة وتوسيع الشرايين.",
+  "badge": "تروية وتضخيم موضعي 🏋️",
+  "origin": "الجزائر / تركيب حصري",
+  "benefits": [
+    "تنشيط التروية الدموية الموضعية وتوسيع المسارات الشريانية",
+    "تغذية الخلايا والأنسجة الذكرية وإحداث الاستجابة السريعة",
+    "مقبول وآمن للدهن الموضعي قبل السباحة أو الجماع"
+  ],
+  "safetyNotes": "يُدهن دهان خفيف دافئ على العضو الذكري والعجان قبل السباحة أو الجماع بساعة ثم يُغسل بماء بارد.",
+  "weightVariants": [
+    {
+      "weight": "100مل",
+      "price": 2200
+    },
+    {
+      "weight": "50مل",
+      "price": 1300
+    }
+  ],
+  "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+  "arabicCategory": "المراهم والصابون",
+  "image": "/images/categories/ointments-soaps.png",
+  "imageUrl": "/images/categories/ointments-soaps.png",
+  "img": "/images/categories/ointments-soaps.png",
+  "iconImage": "🏋️",
+  "aliases": [
+    "تضخيم ذكري",
+    "تروية ذكورية موضعية",
+    "زيوت التضخيم",
+    "زيوت الانتصاب الموضعية",
+    "زيت القطن",
+    "زيت النرجس",
+    "ointments-soaps",
+    "formulations"
+  ]
+},
+
   {
     "id": "prod-rf-date-seed-coffee",
     "name": "قهوة بذور التمر والخروب السريرية (خالية من الكافيين والسكر)",
@@ -383,9 +803,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
     "arabicCategory": "الخلطات والتركيبات الجاهزة الشافية",
-    "image": "/images/products/paste_liver_triyaq.png",
-    "imageUrl": "/images/products/paste_liver_triyaq.png",
-    "img": "/images/products/paste_liver_triyaq.png",
+    "image": "/images/products/paste_triyaq_azam.png",
+    "imageUrl": "/images/products/paste_triyaq_azam.png",
+    "img": "/images/products/paste_triyaq_azam.png",
     "iconImage": "🥣",
     "aliases": [
       "الترياق الأعظم",
@@ -427,9 +847,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
     "arabicCategory": "الخلطات والتركيبات الجاهزة الشافية",
-    "image": "/images/products/powder_colon_herbal.png",
-    "imageUrl": "/images/products/powder_colon_herbal.png",
-    "img": "/images/products/powder_colon_herbal.png",
+    "image": "/images/products/safoof_khomasi.png",
+    "imageUrl": "/images/products/safoof_khomasi.png",
+    "img": "/images/products/safoof_khomasi.png",
     "iconImage": "🥣",
     "aliases": [
       "سفوف القولون",
@@ -515,9 +935,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
     "arabicCategory": "الخلطات والتركيبات الجاهزة الشافية",
-    "image": "/images/products/ghee_honey_frankincense.png",
-    "imageUrl": "/images/products/ghee_honey_frankincense.png",
-    "img": "/images/products/ghee_honey_frankincense.png",
+    "image": "/images/products/memory_ghee_paste.png",
+    "imageUrl": "/images/products/memory_ghee_paste.png",
+    "img": "/images/products/memory_ghee_paste.png",
     "iconImage": "🥣",
     "aliases": [
       "معجون الذاكرة",
@@ -6491,9 +6911,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/paste_propolis_pollen_royal.png",
+    "imageUrl": "/images/products/paste_propolis_pollen_royal.png",
+    "img": "/images/products/paste_propolis_pollen_royal.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -6544,9 +6964,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/paste_ghee_honey_frankincense.png",
+    "imageUrl": "/images/products/paste_ghee_honey_frankincense.png",
+    "img": "/images/products/paste_ghee_honey_frankincense.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -6703,9 +7123,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/powder_divine_dry_formula.png",
+    "imageUrl": "/images/products/powder_divine_dry_formula.png",
+    "img": "/images/products/powder_divine_dry_formula.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -6968,9 +7388,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/bundle_tabrema_competitive.png",
+    "imageUrl": "/images/products/bundle_tabrema_competitive.png",
+    "img": "/images/products/bundle_tabrema_competitive.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7021,9 +7441,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/bundle_sidr_mashat_hair.png",
+    "imageUrl": "/images/products/bundle_sidr_mashat_hair.png",
+    "img": "/images/products/bundle_sidr_mashat_hair.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7074,9 +7494,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/bundle_licorice_whitening.png",
+    "imageUrl": "/images/products/bundle_licorice_whitening.png",
+    "img": "/images/products/bundle_licorice_whitening.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7286,9 +7706,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/paste_liver_detox_triyaq.png",
+    "imageUrl": "/images/products/paste_liver_detox_triyaq.png",
+    "img": "/images/products/paste_liver_detox_triyaq.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7339,9 +7759,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/powder_colon_five_herbs.png",
+    "imageUrl": "/images/products/powder_colon_five_herbs.png",
+    "img": "/images/products/powder_colon_five_herbs.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7710,9 +8130,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/paste_immunity_triplet_blackseed.png",
+    "imageUrl": "/images/products/paste_immunity_triplet_blackseed.png",
+    "img": "/images/products/paste_immunity_triplet_blackseed.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7763,9 +8183,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/powder_yellow_bile_cooling.png",
+    "imageUrl": "/images/products/powder_yellow_bile_cooling.png",
+    "img": "/images/products/powder_yellow_bile_cooling.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7816,9 +8236,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/bundle_joint_therapy_complete.png",
+    "imageUrl": "/images/products/bundle_joint_therapy_complete.png",
+    "img": "/images/products/bundle_joint_therapy_complete.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -9301,9 +9721,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/categories/ointments-soaps.png",
-    "imageUrl": "/images/categories/ointments-soaps.png",
-    "img": "/images/categories/ointments-soaps.png",
+    "image": "/images/products/talbina_barley_royal_nuts.png",
+    "imageUrl": "/images/products/talbina_barley_royal_nuts.png",
+    "img": "/images/products/talbina_barley_royal_nuts.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "تلبينة",
@@ -9313,294 +9733,6 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "تلبينة المكسرات",
       "تلبينة الكلى",
       "prod-talbina-barley-nuts"
-    ]
-  },
-  {
-    "id": "prod-rf-snoring-oil-tea-bundle",
-    "name": "باقة قطارة الشخير الزيتية وتوليفة الشاي المنقي التنفسي",
-    "arabicName": "باقة قطارة الشخير الزيتية وتوليفة الشاي المنقي التنفسي",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
-    "categoryId": "ready_formulas",
-    "type": "ready_formulas",
-    "price": 2800,
-    "priceDZD": 2800,
-    "unit": "باقة علاجية مكتملة",
-    "stock": 40,
-    "stockStatus": "in_stock",
-    "inStock": true,
-    "temperament": "بارد رطب بلغمي بالرأس والمجاري التنفسية (تصفية البلغم وفتح انسداد مجرى النفس)",
-    "salesCount": 85,
-    "rating": 5.0,
-    "description": "باقة سريرية ترياقية مكتملة تتكون من قطارة زيت الحبة السوداء والقسط الهندي المقطرة لفتح انسداد مجرى الأنف، مع توليفة الشاي المنقي لتهدئة التنفس وتصفية الصوت ومنع اختناق النوم.",
-    "badge": "ترياق التنفس 😴",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "فتح انسداد مجرى الأنف وتسهيل التنفس العميق أثناء النوم",
-      "إيقاف الشخير والحد من أصوات النوم المزعجة",
-      "تصفية الرئتين والحلق من البلغم والمخاط البلغمي"
-    ],
-    "safetyNotes": "تُقطر قطرتان في الأنف قبل النوم بساعة مع شرب كوب شاي دافئ بعد العشاء.",
-    "weightVariants": [
-      {
-        "weight": "باقة كاملة",
-        "price": 2800
-      }
-    ],
-    "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
-    "arabicCategory": "الخلطات والتركيبات الجاهزة",
-    "image": "/images/products/snoring_oil_tea.png",
-    "imageUrl": "/images/products/snoring_oil_tea.png",
-    "img": "/images/products/snoring_oil_tea.png",
-    "iconImage": "😴",
-    "aliases": [
-      "شخير",
-      "انسداد الأنف",
-      "اختناق النوم",
-      "صوت النوم",
-      "زيت حبة البركة",
-      "قسط هندي",
-      "ready_formulas"
-    ]
-  },
-  {
-    "id": "prod-rf-male-libido-erection-paste",
-    "name": "معجون العسل الموثق والجنسنج والغذاء الملكي للتروية والشهوة الذكرية 500غ",
-    "arabicName": "معجون العسل الموثق والجنسنج والغذاء الملكي للتروية والشهوة الذكرية 500غ",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
-    "categoryId": "ready_formulas",
-    "type": "ready_formulas",
-    "price": 3800,
-    "priceDZD": 3800,
-    "unit": "500غ",
-    "stock": 35,
-    "stockStatus": "in_stock",
-    "inStock": true,
-    "temperament": "بارد رطب بلغمي بالمسارات التناسلية (تعديل برودة المزاج وتنشيط التروية الذكرية)",
-    "salesCount": 120,
-    "rating": 5.0,
-    "description": "معجون سريري فاخر من عسل السدر المعتق والجنسنج الأحمر وغذاء الملكات وحبوب اللقاح والقسط الهندي لتنشيط التروية الشريانية والسيال العصبي وزيادة الشهوة الذكرية وتكثير المني.",
-    "badge": "ترياق التروية ⚡",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "تنشيط التروية الشريانية والسيال العصبي بالمنطقة العجزية",
-      "رفع مستويات الشهوة والرغبة الذكرية وتكثير المني",
-      "تعديل برودة الخلط البلغمي وطرد الركود والضعف"
-    ],
-    "safetyNotes": "تناول ملعقة صغيرة صباحاً ومساءً قبل الوجبات بعشرين دقيقة.",
-    "weightVariants": [
-      {
-        "weight": "500غ",
-        "price": 3800
-      },
-      {
-        "weight": "1 كغ",
-        "price": 6800
-      }
-    ],
-    "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
-    "arabicCategory": "الخلطات والتركيبات الجاهزة",
-    "image": "/images/products/male_libido_paste.png",
-    "imageUrl": "/images/products/male_libido_paste.png",
-    "img": "/images/products/male_libido_paste.png",
-    "iconImage": "⚡",
-    "aliases": [
-      "انتصاب",
-      "ضعف جنسي",
-      "شهوة",
-      "رغبة",
-      "تضخيم",
-      "تروية ذكورية",
-      "ready_formulas"
-    ]
-  },
-  {
-    "id": "prod-form-women-vaginal-tightening-sitz",
-    "name": "توليفة مغطس العفص وقشر الرمان والآس لتضييق وشد الرحم والمهبل 200غ",
-    "arabicName": "توليفة مغطس العفص وقشر الرمان والآس لتضييق وشد الرحم والمهبل 200غ",
-    "category": "formulations",
-    "categorySlug": "ointments-soaps",
-    "categoryId": "formulations",
-    "type": "formulations",
-    "price": 1800,
-    "priceDZD": 1800,
-    "unit": "200غ",
-    "stock": 45,
-    "stockStatus": "available",
-    "inStock": true,
-    "temperament": "بارد رطب بلغمي بالأرحام (تجفيف الرطوبات الفاسدة وشد الأنسجة)",
-    "salesCount": 110,
-    "rating": 5.0,
-    "description": "تركيبة عشبية ومغطس دافئ سريري مكون من العفص وقشر الرمان والآس والخزامى لكشط وتجفيف الرطوبات الرحمية وإعادة الانقباض والصلابة لأنسجة الرحم والمهبل.",
-    "badge": "تضييق وشد 🌸",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "تجفيف الرطوبات والفضول البلغمية والإفرازات الباردة بالأرحام",
-      "إعادة الانقباض والصلابة لأنسجة المهبل وترهلات ما بعد الولادة",
-      "تطهير الرحم وتسكين التهابات عنق الرحم والغازات"
-    ],
-    "safetyNotes": "يُغلى مقدار 3 ملاعق في 3 لتر ماء ويُستخدم كمغطس دافئ لمدة 20 دقيقة مرتين أسبوعياً.",
-    "weightVariants": [
-      {
-        "weight": "200غ",
-        "price": 1800
-      }
-    ],
-    "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-    "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/vaginal_tightening_sitz.png",
-    "imageUrl": "/images/products/vaginal_tightening_sitz.png",
-    "img": "/images/products/vaginal_tightening_sitz.png",
-    "iconImage": "🌸",
-    "aliases": [
-      "تضييق المهبل",
-      "ترهل الرحم",
-      "مهبل",
-      "رطوبات أرحام",
-      "شد المهبل",
-      "formulations"
-    ]
-  },
-  {
-    "id": "prod-form-female-body-shaping-oils",
-    "name": "مركب زيوت القطران والحلبة والسمسم لتسمين الأرداف والثدي 150مل + زبدة الشيا المعتقة",
-    "arabicName": "مركب زيوت القطران والحلبة والسمسم لتسمين الأرداف والثدي 150مل + زبدة الشيا المعتقة",
-    "category": "formulations",
-    "categorySlug": "ointments-soaps",
-    "categoryId": "formulations",
-    "type": "formulations",
-    "price": 2400,
-    "priceDZD": 2400,
-    "unit": "150مل + 100غ زبدة",
-    "stock": 40,
-    "stockStatus": "available",
-    "inStock": true,
-    "temperament": "معتدل مسخن للأنسجة الظاهرة (جذب التروية الدموية وتسمين المعالم الأنثوية)",
-    "salesCount": 95,
-    "rating": 5.0,
-    "description": "مركب زيوت مسخنة ومغذية من القطران والحلبة والسمسم والورد وزبدة الشيا لجذب التروية الدموية وتنشيط نمو خلايا الأرداف والثدي موضعياً وشد البشرة.",
-    "badge": "تسمين أنثوي ✨",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "جذب التروية الدموية وتنشيط التغذية الموضعية بكتلة الثدي والأرداف",
-      "تسمين وتعبئة الأنسجة الضامرة بطريقة طبيعية وآمنة",
-      "ترطيب البشرة ومنع الترهلات والخطوط بعد الشفط الدافي"
-    ],
-    "safetyNotes": "يُمسد الموضع دافئاً بعد الشفط الخفيف أو الحجامة الجافة لمدة 10 دقائق ليلاً.",
-    "weightVariants": [
-      {
-        "weight": "كورس كامل",
-        "price": 2400
-      }
-    ],
-    "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-    "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/female_body_shaping_oils.png",
-    "imageUrl": "/images/products/female_body_shaping_oils.png",
-    "img": "/images/products/female_body_shaping_oils.png",
-    "iconImage": "✨",
-    "aliases": [
-      "تكبير الثدي",
-      "تكبير الأرداف",
-      "تسمين الأرداف",
-      "شد الثدي",
-      "تجميل أنثوي",
-      "formulations"
-    ]
-  },
-  {
-    "id": "prod-form-yeast-elixir-face-fattening",
-    "name": "زبدة إكسير الخميرة وزيت الحلبة لتسمين الخدود وتعبئة الوجه 100غ",
-    "arabicName": "زبدة إكسير الخميرة وزيت الحلبة لتسمين الخدود وتعبئة الوجه 100غ",
-    "category": "formulations",
-    "categorySlug": "ointments-soaps",
-    "categoryId": "formulations",
-    "type": "formulations",
-    "price": 1900,
-    "priceDZD": 1900,
-    "unit": "100غ",
-    "stock": 50,
-    "stockStatus": "available",
-    "inStock": true,
-    "temperament": "معتدل تجميلي مغذٍ للخدود والبشرة (تسمين موضع الخدود وقفل المسام)",
-    "salesCount": 130,
-    "rating": 5.0,
-    "description": "زبدة تجميلية استشفائية غنية بمستخلص الخميرة الطبيعية وزبدة الشيا وزيت الحلبة والورد لتسمين الخدود، تعبئة الوجه، وقفل المسامات المفتوحة.",
-    "badge": "تسمين الخدود 🍏",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "تسمين وتعبئة خدود الوجه بشكل متناسق وطبيعي",
-      "شد نسيج البشرة وقفل المسامات المفتوحة والغائرة",
-      "إضفاء نضارة وحمرة غريزية للوجنتين"
-    ],
-    "safetyNotes": "تُدهن الخدود بحركات تصاعدية لطيفة يومياً قبل النوم وتُغسل صباحاً بماء بارد.",
-    "weightVariants": [
-      {
-        "weight": "100غ",
-        "price": 1900
-      }
-    ],
-    "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-    "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/yeast_face_fattening.png",
-    "imageUrl": "/images/products/yeast_face_fattening.png",
-    "img": "/images/products/yeast_face_fattening.png",
-    "iconImage": "🍏",
-    "aliases": [
-      "تسمين الخدود",
-      "تعبئة الوجه",
-      "زبدة الخميرة",
-      "خدود",
-      "نضارة الوجه",
-      "formulations"
-    ]
-  },
-  {
-    "id": "prod-form-male-enhancement-oils",
-    "name": "مركب زيوت القطن واللبان والنرجس التخصصي للتروية والتضخيم الذكري 100مل",
-    "arabicName": "مركب زيوت القطن واللبان والنرجس التخصصي للتروية والتضخيم الذكري 100مل",
-    "category": "formulations",
-    "categorySlug": "ointments-soaps",
-    "categoryId": "formulations",
-    "type": "formulations",
-    "price": 2200,
-    "priceDZD": 2200,
-    "unit": "100مل",
-    "stock": 45,
-    "stockStatus": "available",
-    "inStock": true,
-    "temperament": "بارد رطب بلغمي بالعضو الذكري (تسخين الأنسجة وجذب التروية الشريانية)",
-    "salesCount": 105,
-    "rating": 5.0,
-    "description": "مركب زيوت مسخنة ومحركة للدورة الدموية من زيوت القطن واللبان الذكر والنرجس والقرفة لدهن العضو الذكري والعجان موضعياً لتنشيط المسارات الشريانية وتغذية الخلايا.",
-    "badge": "تروية وتضخيم 🏋️",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "تنشيط الدورة الدموية والتروية الشريانية بالعضو الذكري",
-      "تغذية الأنسجة وتوسيع المسارات الدموية العجزية",
-      "طرد البرودة والركود البلغمي بالمنطقة التناسلية"
-    ],
-    "safetyNotes": "يُدهن دهاناً خفيفاً دافئاً قبل الاستحمام أو السباحة بساعة ثم يُغسل بماء بارد.",
-    "weightVariants": [
-      {
-        "weight": "100مل",
-        "price": 2200
-      }
-    ],
-    "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-    "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/male_enhancement_oils.png",
-    "imageUrl": "/images/products/male_enhancement_oils.png",
-    "img": "/images/products/male_enhancement_oils.png",
-    "iconImage": "🏋️",
-    "aliases": [
-      "تضخيم",
-      "تروية ذكورية",
-      "تكبير العضو",
-      "دهان العضو",
-      "زيت القطن",
-      "formulations"
     ]
   }
 ];
