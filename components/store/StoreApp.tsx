@@ -818,8 +818,8 @@ export default function StoreApp() {
             <span className="inline-block bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-xs px-4 py-1.5 rounded-full font-bold shadow-inner">
               🌿 المنظومة الأولى عربياً للتشخيص التفاعلي والعطارة الاستشفائية 🇩🇿
             </span>
-            <h1 className="text-2xl md:text-3xl font-black text-white leading-tight">
-              تشخيص علاجي ذكي على مدار الساعة بأصالة الطب العربي 100%
+            <h1 className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-200 to-teal-200 leading-tight">
+              تشخيص علاجي ذكي وموثق.. يجمع بين حكمة وأصالة الطب العربي ودقة العلوم الحديثة
             </h1>
             <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
               منصة تفاعلية متكاملة تمنحك فحصاً سريرياً دقيقاً لعلل البدن، وتستخرج لك كراسة الشفاء المعتمدة بالجرعات والوصفات، إلى جانب كتالوج رقمي متطور لشراء الأعشاب والمواد الخام المعملية النظيفة.

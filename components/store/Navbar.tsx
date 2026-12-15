@@ -51,14 +51,40 @@ export default function Navbar({
     if (onOpenSimpleRecipes) onOpenSimpleRecipes();
   };
 
-  const marqueeCss = `@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } } .marquee-track { display: flex; width: max-content; animation: marqueeScroll 45s linear infinite; } .marquee-track:hover { animation-play-state: paused; }`;
+  const marqueeCss = `@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marqueeScroll 45s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes recipePulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.4), 0 0 12px rgba(245, 158, 11, 0.2);
+    border-color: rgba(16, 185, 129, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.8), 0 0 22px rgba(245, 158, 11, 0.6);
+    border-color: rgba(245, 158, 11, 0.9);
+  }
+}
+.recipe-glow-btn {
+  animation: recipePulseGlow 3s ease-in-out infinite;
+}
+@keyframes lightbulbWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 2px #f59e0b); }
+  12% { transform: rotate(-18deg) scale(1.3); filter: drop-shadow(0 0 10px #f59e0b); }
+  24% { transform: rotate(18deg) scale(1.3); filter: drop-shadow(0 0 12px #f59e0b); }
+  36% { transform: rotate(-12deg) scale(1.2); filter: drop-shadow(0 0 8px #f59e0b); }
+  48% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 3px #f59e0b); }
+}
+.lightbulb-icon-anim {
+  display: inline-block;
+  animation: lightbulbWiggle 3.5s ease-in-out infinite;
+}`;
 
   const DEFAULT_STORE_CATEGORIES = [
-    { id: "ready_formulas", title: "الخلطات والتركيبات الجاهزة الشافية", name: "الخلطات والتركيبات الجاهزة الشافية", icon: "🥣", count: 12 },
+    { id: "ready_formulas", title: "الخلطات والتركيبات الجاهزة الشافية", name: "الخلطات والتركيبات الجاهزة الشافية", icon: "🥣", count: 28 },
     { id: "herbs", title: "الأعشاب والنباتات الطبية والورقية", name: "الأعشاب والنباتات الطبية والورقية", icon: "🌱", count: 54 },
     { id: "oils", title: "الزيوت المعصورة والمنقوعة والهيدروسولات", name: "الزيوت المعصورة والمنقوعة والهيدروسولات", icon: "🫒", count: 24 },
     { id: "vinegar", title: "الخل العضوي والمخمرات الطبيعية", name: "الخل العضوي والمخمرات الطبيعية", icon: "🍎", count: 11 },
-    { id: "formulations", title: "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة", name: "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة", icon: "🧼", count: 37 },
+    { id: "formulations", title: "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة", name: "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة", icon: "🧼", count: 29 },
     { id: "raw_materials", title: "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)", name: "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)", icon: "🧪", count: 18 },
     { id: "digital_guides", title: "الأدلة والتركيبات والتوليفات الرقمية (PDF)", name: "الأدلة والتركيبات والتوليفات الرقمية (PDF)", icon: "📄", count: 6 },
   ];
@@ -73,13 +99,18 @@ export default function Navbar({
         count: c.productsCount || c.productCount || c.count || 0,
       }));
 
-    const marqueeItems = (
+  const marqueeItems = (
     <>
       <span className="flex items-center gap-1.5 shrink-0 bg-amber-950/60 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-sm font-black">
         <span>🕊️</span> <span>قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</span>
       </span>
       <span className="text-amber-400/50">•</span>
 
+      <span className="flex items-center gap-1.5 shrink-0">
+        <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
+      </span>
+      <span className="text-amber-400/50">•</span>
+      
       <button 
         type="button"
         onClick={() => handleConsultClick()}
@@ -94,13 +125,8 @@ export default function Navbar({
         onClick={handleRecipesClick}
         className="flex items-center gap-1.5 shrink-0 hover:text-amber-300 transition-colors cursor-pointer text-emerald-300 underline decoration-emerald-400/50 font-bold"
       >
-        <span>💡</span> <span>مكتبة الوصفات السريعة والإسعافات المنزلية للأعراض اليومية</span>
+        <span className="lightbulb-icon-anim">💡</span> <span>مكتبة الوصفات السريعة والإسعافات المنزلية للأعراض اليومية</span>
       </button>
-      <span className="text-amber-400/50">•</span>
-
-      <span className="flex items-center gap-1.5 shrink-0">
-        <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
-      </span>
       <span className="text-amber-400/50">•</span>
 
       <span className="flex items-center gap-1.5 shrink-0">
@@ -179,9 +205,9 @@ export default function Navbar({
             <button
               type="button"
               onClick={handleRecipesClick}
-              className="bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 px-2.5 py-1.5 rounded-xl text-xs font-bold shadow-md flex items-center gap-1 cursor-pointer transition-all"
+              className="bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 px-2.5 py-1.5 rounded-xl text-xs font-bold shadow-md flex items-center gap-1 cursor-pointer transition-all recipe-glow-btn"
             >
-              <span>💡</span> <span>وصفات</span>
+              <span className="lightbulb-icon-anim">💡</span> <span>وصفات</span>
             </button>
 
             <button
@@ -228,10 +254,10 @@ export default function Navbar({
           <button
             type="button"
             onClick={handleRecipesClick}
-            className="hidden md:flex bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/50 hover:border-emerald-400 text-emerald-300 font-bold px-3.5 py-2 rounded-2xl text-xs items-center gap-1.5 shrink-0 transition-all cursor-pointer shadow-md transform hover:-translate-y-0.5"
+            className="hidden md:flex bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 border border-emerald-500/60 hover:border-amber-400 text-emerald-300 font-extrabold px-3.5 py-2 rounded-2xl text-xs items-center gap-1.5 shrink-0 transition-all cursor-pointer shadow-md transform hover:-translate-y-0.5 recipe-glow-btn"
             title="تصفح مكتبة الوصفات البسيطة والإرشادات السريعة"
           >
-            <span>💡</span>
+            <span className="lightbulb-icon-anim">💡</span>
             <span>وصفات سريعة</span>
           </button>
 
@@ -243,7 +269,7 @@ export default function Navbar({
           >
             <span>🩺</span>
             <span>الاستشارة الحمادية الذكية</span>
-            <span className="bg-slate-950 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-md font-mono">54 تخصصاً</span>
+            <span className="bg-slate-950 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-md font-mono">58 تخصصاً</span>
           </button>
 
           {/* Cart Button */}
@@ -260,46 +286,53 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* 3. Category Filter Navigation Bar - 2 Rows Grid (No Horizontal Scroll) */}
-      <div className="max-w-7xl mx-auto px-4 pb-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 border-t border-slate-800/90 pt-2 w-full">
-        <button
-          type="button"
-          onClick={() => handleCategoryClick("all")}
-          className={
-            selectedCategory === "all"
-              ? "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-emerald-600 text-white border-emerald-400 shadow-md font-black"
-              : "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
-          }
-        >
-          <span>🌐 كافة الأقسام الـ 7</span>
-          <span className="bg-slate-950/50 px-1.5 py-0.5 rounded-md text-[10px] text-amber-300 font-mono shrink-0">
-            {totalProductsCount} صنفاً
-          </span>
-        </button>
+      {/* 3. Category Filter Navigation Bar - 2 Luxurious Grid Rows */}
+      <div className="max-w-7xl mx-auto px-4 pb-3 border-t border-slate-800/90 pt-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={() => handleCategoryClick("all")}
+            className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all flex items-center justify-between gap-1.5 cursor-pointer border ${
+              selectedCategory === "all"
+                ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white border-amber-300/80 shadow-lg shadow-emerald-950/60 scale-[1.02] font-black"
+                : "bg-slate-900/90 hover:bg-slate-800/90 text-slate-200 border-slate-800 hover:border-emerald-500/50 hover:text-emerald-300 shadow-sm hover:shadow-md"
+            }`}
+          >
+            <div className="flex items-center gap-1.5 truncate">
+              <span className="text-sm">🌐</span>
+              <span className="truncate">كافة الأقسام الـ 7</span>
+            </div>
+            <span className="bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold shrink-0">
+              {totalProductsCount}
+            </span>
+          </button>
 
-        {categoriesList.map((cat: any) => {
-          const isSelected = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => handleCategoryClick(cat.id)}
-              className={
-                isSelected
-                  ? "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-emerald-600 text-white border-emerald-400 shadow-md font-black"
-                  : "w-full px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
-              }
-            >
-              <span>{cat.icon}</span>
-              <span className="truncate text-[11px] sm:text-xs">{cat.name || cat.title}</span>
-              {cat.count !== undefined && (
-                <span className="bg-slate-950/50 px-1.5 py-0.5 rounded-md text-[10px] text-amber-300 font-mono shrink-0">
-                  {cat.count}
-                </span>
-              )}
-            </button>
-          );
-        })}
+          {categoriesList.map((cat: any) => {
+            const isSelected = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => handleCategoryClick(cat.id)}
+                className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all flex items-center justify-between gap-1.5 cursor-pointer border ${
+                  isSelected
+                    ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white border-amber-300/80 shadow-lg shadow-emerald-950/60 scale-[1.02] font-black"
+                    : "bg-slate-900/90 hover:bg-slate-800/90 text-slate-200 border-slate-800 hover:border-emerald-500/50 hover:text-emerald-300 shadow-sm hover:shadow-md"
+                }`}
+              >
+                <div className="flex items-center gap-1.5 truncate">
+                  <span className="text-sm shrink-0">{cat.icon}</span>
+                  <span className="truncate">{cat.name || cat.title}</span>
+                </div>
+                {cat.count !== undefined && (
+                  <span className="bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold shrink-0">
+                    {cat.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </header>
   );
