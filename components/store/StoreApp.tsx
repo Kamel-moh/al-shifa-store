@@ -169,11 +169,11 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   if (name.includes("السمن والعسل واللبان") || name.includes("للذاكرة")) {
     return "الأعصاب والعين والتروية";
   }
-  if (name.includes("الترياق الأعظم") || name.includes("تنقية الكبد")) {
-    return "الهضم والقولون والمعدة";
+  if (name.includes("الترياق الأعظم") || name.includes("تنقية الكبد") || name.includes("الكبد")) {
+    return "الكبد الدهني وتنشيط إنزيمات الكبد";
   }
-  if (name.includes("الأعشاب الخماسي") || name.includes("للقولون العصبي")) {
-    return "الهضم والقولون والمعدة";
+  if (name.includes("الأعشاب الخماسي") || name.includes("للقولون العصبي") || name.includes("الدواء الإلهي")) {
+    return "القولون العصبي والانتفاخ وغازات البطن";
   }
   if (name.includes("تلبينة الشعير") || name.includes("التلبينة")) {
     return "الهضم والقولون والمعدة";
@@ -381,6 +381,61 @@ export interface Review {
 /* ============================================================================
    5. MAIN STOREAPP COMPONENT
    ============================================================================ */
+export function normalizeArSearch(s: string): string {
+  if (!s) return "";
+  let str = s.toLowerCase();
+  str = str.replace(/[ً-ْ]/g, "");
+  str = str.replace(/[أإآء]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+  str = str.replace(/[\(\)\[\]\{\}\-\+\/\,\.\:\;\!\؟\?\"\'\`\_]/g, " ");
+  return str.split(/\s+/).filter(Boolean).join(" ");
+}
+
+export function matchArabicSearch(query: string, targetText: string): boolean {
+  if (!query || !targetText) return false;
+  const qNorm = normalizeArSearch(query);
+  const tNorm = normalizeArSearch(targetText);
+  if (!qNorm || !tNorm) return false;
+
+  const qTokens = qNorm.split(/\s+/);
+  const tTokens = tNorm.split(/\s+/);
+
+  if (qNorm === "الاس" || qNorm === "اس") {
+    for (const tt of tTokens) {
+      if (tt === "الاس" || tt === "اس" || tt === "والاس" || tt === "بالاس" || tt === "للاس" || tt === "فالاس") {
+        return true;
+      }
+      const ttBase = tt.startsWith("ال") && tt.length > 3 ? tt.slice(2) : tt;
+      if (ttBase === "اس" && !tt.startsWith("است") && !tt.startsWith("الاست")) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  for (const qt of qTokens) {
+    const qtBase = qt.startsWith("ال") && qt.length > 3 ? qt.slice(2) : qt;
+    let matched = false;
+    for (const tt of tTokens) {
+      if (tt === qt) { matched = true; break; }
+      const ttBase = tt.startsWith("ال") && tt.length > 3 ? tt.slice(2) : tt;
+      if (ttBase === qtBase) { matched = true; break; }
+      if (tt.startsWith("و") && tt.length > 2) {
+        const ttW = tt.slice(1);
+        const ttWBase = ttW.startsWith("ال") && ttW.length > 3 ? ttW.slice(2) : ttW;
+        if (ttW === qt || ttWBase === qtBase) { matched = true; break; }
+      }
+      if (qt.length >= 4 && tt.includes(qt)) {
+        if (qtBase === "اس" && (tt.startsWith("است") || tt.startsWith("الاست") || tt.startsWith("الاسود") || tt.startsWith("الاسبرين"))) {
+          continue;
+        }
+        matched = true; break;
+      }
+    }
+    if (!matched) return false;
+  }
+  return true;
+}
+
 export default function StoreApp() {
   // Search & Navigation Filter States
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -545,23 +600,23 @@ export default function StoreApp() {
      ============================================================================ */
   const filteredProducts = useMemo(() => {
     return ALL_STORE_PRODUCTS.filter((product) => {
-      const q = searchQuery.toLowerCase().trim();
+      const q = searchQuery.trim();
 
       // Level 1: Global Search Bar - if searchQuery is present, search across all catalog items
       const isCategoryMatched = q !== "" || activeCanonical === "all" || isProductInCategory(product, activeCanonical);
 
       let isSearchMatched = true;
       if (q !== "") {
-        const matchName = (product.name && product.name.toLowerCase().includes(q)) || (product.arabicName && product.arabicName.toLowerCase().includes(q));
-        const matchTemp = product.temperament && product.temperament.toLowerCase().includes(q);
-        const matchDesc = product.description && product.description.toLowerCase().includes(q);
-        const matchBadge = product.badge && product.badge.toLowerCase().includes(q);
-        const matchCatName = (product as any).categoryName && (product as any).categoryName.toLowerCase().includes(q);
-        const matchCatSlug = (product as any).categorySlug && (product as any).categorySlug.toLowerCase().includes(q);
-        const matchCatId = (product as any).categoryId && (product as any).categoryId.toLowerCase().includes(q);
-        const matchAlias = Array.isArray((product as any).aliases) && (product as any).aliases.some((a: string) => a.toLowerCase().includes(q));
-        const matchSymptoms = Array.isArray((product as any).symptoms) && (product as any).symptoms.some((s: string) => s.toLowerCase().includes(q));
-        const matchBenefits = Array.isArray((product as any).benefits) && (product as any).benefits.some((b: string) => b.toLowerCase().includes(q));
+        const matchName = matchArabicSearch(q, product.name || "") || matchArabicSearch(q, product.arabicName || "");
+        const matchTemp = matchArabicSearch(q, product.temperament || "");
+        const matchDesc = matchArabicSearch(q, product.description || "");
+        const matchBadge = matchArabicSearch(q, product.badge || "");
+        const matchCatName = matchArabicSearch(q, (product as any).categoryName || "");
+        const matchCatSlug = matchArabicSearch(q, (product as any).categorySlug || "");
+        const matchCatId = matchArabicSearch(q, (product as any).categoryId || "");
+        const matchAlias = Array.isArray((product as any).aliases) && (product as any).aliases.some((a: string) => matchArabicSearch(q, a));
+        const matchSymptoms = Array.isArray((product as any).symptoms) && (product as any).symptoms.some((s: string) => matchArabicSearch(q, s));
+        const matchBenefits = Array.isArray((product as any).benefits) && (product as any).benefits.some((b: string) => matchArabicSearch(q, b));
 
         isSearchMatched = Boolean(matchName || matchTemp || matchDesc || matchBadge || matchCatName || matchCatSlug || matchCatId || matchAlias || matchSymptoms || matchBenefits);
       }
@@ -761,13 +816,13 @@ export default function StoreApp() {
           {/* Header Intro Paragraph */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="inline-block bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-xs px-4 py-1.5 rounded-full font-bold shadow-inner">
-              🌿 المنظومة الأولى عربياً للتشخيص التفاعلي والعطارة الاستشفائية 🇩🇿 24/7
+              🌿 المنظومة الأولى عربياً للتشخيص التفاعلي والعطارة الاستشفائية 🇩🇿
             </span>
             <h1 className="text-2xl md:text-3xl font-black text-white leading-tight">
-              تشخيص علاجي ذكي ليل نهار وأصالة التداوي بالطب العربي 100%
+              تشخيص علاجي ذكي على مدار الساعة بأصالة الطب العربي 100%
             </h1>
             <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
-              أول منصة عربية تفاعلية تعمل ليل نهار لتمنحك فحصاً سريرياً لعلل البدن وتستخرج لك كراسة الشفاء المعتمدة بالجرعات والوصفات، إلى جانب كتالوج رقمي لشراء الأعشاب والمواد الخام المعملية النظيفة.
+              منصة تفاعلية متكاملة تمنحك فحصاً سريرياً دقيقاً لعلل البدن، وتستخرج لك كراسة الشفاء المعتمدة بالجرعات والوصفات، إلى جانب كتالوج رقمي متطور لشراء الأعشاب والمواد الخام المعملية النظيفة.
             </p>
           </div>
 
