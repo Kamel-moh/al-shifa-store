@@ -1990,8 +1990,8 @@ export default function StoreApp() {
             handleAddToCart(p, weight, price);
             setSelectedProduct(null);
           }}
-          onQuickOrder={(p, w, pr, qty) => {
-            handleQuickOrder(p, w, pr, qty);
+          onQuickOrder={(p, w, pr) => {
+            handleQuickOrder(p, w, pr);
             setSelectedProduct(null);
           }}
           onOpenProtocol={(pName) => {
