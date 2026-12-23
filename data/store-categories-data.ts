@@ -30,6 +30,7 @@ export interface StoreProduct {
   origin?: string;
   benefits?: string[];
   safetyNotes?: string;
+  symptoms?: string[];
   weightVariants?: WeightVariant[];
   categoryName?: string;
   arabicCategory?: string;
@@ -38,6 +39,7 @@ export interface StoreProduct {
   img?: string;
   iconImage?: string;
   aliases?: string[];
+  [key: string]: any;
 }
 
 export interface StoreCategory {
@@ -7058,17 +7060,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "حبوب البهمن",
       "طحينة اللوز",
       "ointments-soaps",
-      "formulations",
-      "🧼",
-      "المراهم والصابون",
-      "Herbal Ointments & Soaps",
-      "soaps-ointments",
-      "ointments_soaps",
-      "تراكيب",
-      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-      "مراهم",
-      "صابون",
-      "معاجين"
+      "formulations"
     ],
     "benefits": [
       "تسمين البدن وتغذية الأعصاب",
@@ -7086,7 +7078,21 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
-    "iconImage": "/images/categories/ointments-soaps.png"
+    "iconImage": "/images/categories/ointments-soaps.png",
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-peanut-honey-protein",
