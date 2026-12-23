@@ -36,7 +36,7 @@ export default function Navbar({
   onOpenRecipes,
   onOpenSimpleRecipes,
   categories,
-  totalProductsCount = 170,
+  totalProductsCount = 174,
 }: NavbarProps) {
   const activeSearch = searchQuery || searchTerm;
   const handleCategoryClick = onCategorySelect || onSelectCategory || (() => {});
@@ -80,10 +80,10 @@ export default function Navbar({
 }`;
 
   const DEFAULT_STORE_CATEGORIES = [
-    { id: "ready_formulas", title: "الخلطات والتركيبات الجاهزة الشافية", name: "الخلطات والتركيبات الجاهزة الشافية", icon: "🥣", count: 28 },
+    { id: "ready_formulas", title: "الخلطات والتركيبات الجاهزة الشافية", name: "الخلطات والتركيبات الجاهزة الشافية", icon: "🥣", count: 30 },
     { id: "herbs", title: "الأعشاب والنباتات الطبية والورقية", name: "الأعشاب والنباتات الطبية والورقية", icon: "🌱", count: 54 },
-    { id: "oils", title: "الزيوت المعصورة والمنقوعة والهيدروسولات", name: "الزيوت المعصورة والمنقوعة والهيدروسولات", icon: "🫒", count: 24 },
-    { id: "vinegar", title: "الخل العضوي والمخمرات الطبيعية", name: "الخل العضوي والمخمرات الطبيعية", icon: "🍎", count: 11 },
+    { id: "oils", title: "الزيوت المعصورة والمنقوعة والهيدروسولات", name: "الزيوت المعصورة والمنقوعة والهيدروسولات", icon: "🫒", count: 25 },
+    { id: "vinegar", title: "الخل العضوي والمخمرات الطبيعية", name: "الخل العضوي والمخمرات الطبيعية", icon: "🍎", count: 12 },
     { id: "formulations", title: "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة", name: "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة", icon: "🧼", count: 29 },
     { id: "raw_materials", title: "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)", name: "مواد ومستلزمات صناعة الصابون والتجميل (المواد الخام)", icon: "🧪", count: 18 },
     { id: "digital_guides", title: "الأدلة والتركيبات والتوليفات الرقمية (PDF)", name: "الأدلة والتركيبات والتوليفات الرقمية (PDF)", icon: "📄", count: 6 },
@@ -106,18 +106,18 @@ export default function Navbar({
       </span>
       <span className="text-amber-400/50">•</span>
 
-      <span className="flex items-center gap-1.5 shrink-0">
-        <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
-      </span>
-      <span className="text-amber-400/50">•</span>
-      
       <button 
         type="button"
         onClick={() => handleConsultClick()}
         className="flex items-center gap-1.5 shrink-0 hover:text-amber-300 transition-colors cursor-pointer text-amber-200 underline decoration-amber-400/50"
       >
-        <span>🩺</span> <span>الاستشارة السريرية الذكية: تشخيص وفرز أخلاطي لـ 58 تخصصاً علاجياً مع كراسة الشفاء A4</span>
+        <span>🩺</span> <span>الاستشارة السريرية الذكية: تشخيص وفرز أخلاطي لـ 66 تخصصاً علاجياً مع كراسة الشفاء A4</span>
       </button>
+      <span className="text-amber-400/50">•</span>
+
+      <span className="flex items-center gap-1.5 shrink-0">
+        <span>🚚</span> <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية مع إمكانية معاينة الطلب قبل الدفع</span>
+      </span>
       <span className="text-amber-400/50">•</span>
 
       <button 
@@ -269,7 +269,7 @@ export default function Navbar({
           >
             <span>🩺</span>
             <span>الاستشارة الحمادية الذكية</span>
-            <span className="bg-slate-950 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-md font-mono">58 تخصصاً</span>
+            <span className="bg-slate-950 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-md font-mono">66 تخصصاً</span>
           </button>
 
           {/* Cart Button */}

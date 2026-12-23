@@ -148,6 +148,9 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   const name = productName.trim();
 
   // Explicit mappings for specific herbs and products
+  if (name.includes("سرطان") || name.includes("ورم") || name.includes("أورام") || name.includes("اورام") || name.includes("تكتل") || name.includes("تكتلات")) {
+    return "الأورام والسرطانات والتكيسات الصلبة";
+  }
   if (name.includes("لحاء الصفصاف") || name.includes("الصفصاف الأبيض")) {
     return "المفاصل والعظام والدسك وتآكل الغضاريف";
   }
@@ -225,6 +228,21 @@ export interface BodySystem {
   diseases: DiseaseCondition[];
 }
 
+export interface DiseaseCondition {
+  id: string;
+  title: string;
+  humoralNote: string;
+  queryKeywords: string[];
+}
+
+export interface BodySystem {
+  id: string;
+  name: string;
+  icon: string;
+  desc: string;
+  diseases: DiseaseCondition[];
+}
+
 export const BODY_SYSTEMS_LIST: BodySystem[] = [
   {
     id: "heart_blood",
@@ -232,12 +250,11 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🫀",
     desc: "ضغط الدم، التجلط، الدوالي، تصلب الشرايين، الكوليسترول، والأنيميا",
     diseases: [
-      { id: "htn", title: "ضغط الدم المرتفع وتصلب الشرايين", humoralNote: "حار يابس يربك الأوعية الدموية ويحبس السموم", queryKeywords: ["ضغط", "شرايين", "دورة دموية"] },
-      { id: "hypotension", title: "هبوط الضغط وضعف التروية الدموية", humoralNote: "بارد رطب يسبب الخمول والتعب وضيق التروية", queryKeywords: ["ضغط", "تروية", "ضعف"] },
-      { id: "varicose", title: "الدوالي وتجلط الأوردة والساقين", humoralNote: "انسداد سوداوي وجمود في حركة الدم الوريدي", queryKeywords: ["دوالي", "أوردة", "ساقين"] },
-      { id: "cholesterol", title: "ارتفاع الكوليسترول والدهون الثلاثية", humoralNote: "بلغم لزج يضيق مجاري الدم ويترسب بالدورة", queryKeywords: ["كوليسترول", "دهون", "دم"] },
-      { id: "heart_weakness", title: "ضعف عضلة القلب والخفقان والتروية", humoralNote: "ضعف حرارة غريزية وتراكم سوداء على القلب", queryKeywords: ["قلب", "خفقان", "تقوية"] },
-      { id: "anemia", title: "فقر الدم والأنيميا وضعف خضاب الدم", humoralNote: "برودة في الكبد ونقص توليد الدم النقي", queryKeywords: ["فقر", "دم", "أنيميا"] }
+      { id: "heart_valves", title: "ضعف عضلة القلب واعتلال الصمامات", humoralNote: "ضعف حرارة غريزية وتراكم سوداء على القلب", queryKeywords: ["قلب", "صمامات", "خفقان", "عضلة القلب"] },
+      { id: "hypertension", title: "ضغط الدم المرتفع وتصلب الشرايين", humoralNote: "حار يابس يربك الأوعية الدموية ويحبس السموم", queryKeywords: ["ضغط", "مرتفع", "شرايين", "تصلب"] },
+      { id: "hypotension", title: "هبوط الضغط وضعف التروية الشريانية", humoralNote: "بارد رطب يسبب الخمول والتعب وضيق التروية", queryKeywords: ["هبوط", "ضغط", "تروية", "خمول"] },
+      { id: "anemia", title: "فقر الدم الحاد وضعف الهيموجلوبين", humoralNote: "برودة في الكبد ونقص توليد الدم النقي", queryKeywords: ["فقر الدم", "أنيميا", "دم", "هيموجلوبين"] },
+      { id: "cholesterol", title: "ارتفاع الكولسترول والثرومبين الثلاثي", humoralNote: "بلغم لزج يضيق مجاري الدم ويترسب بالدورة", queryKeywords: ["كولسترول", "كوليسترول", "دهون ثلاثية", "دم"] }
     ]
   },
   {
@@ -246,114 +263,123 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🫁",
     desc: "القولون العصبي، جرثومة المعدة، حموضة الكبد، الإمساك، والبواسير",
     diseases: [
-      { id: "ibs", title: "القولون العصبي والانتفاخ والغازات", humoralNote: "رياح سوداوية وتشنج معوي حار يمنع الهضم", queryKeywords: ["قولون", "غازات", "انتفاخ"] },
-      { id: "hpylori", title: "جرثومة المعدة (إتش بيلوري) والحرقة", humoralNote: "عفونة صفراوية وخلل في جدار المخاطية", queryKeywords: ["جرثومة", "معدة", "حموضة"] },
-      { id: "ulcer", title: "قرحة المعدة والارتجاع المريئي المزمن", humoralNote: "حدة صفراوية تآكلية في الجدار المخاطي", queryKeywords: ["قرحة", "ارتجاع", "معدة"] },
-      { id: "fatty_liver", title: "دهون الكبد واليرقان وتنقية السموم", humoralNote: "انسداد كبدي بلغمي دهني يثقل الكبد", queryKeywords: ["كبد", "ترياق", "تنقية"] },
-      { id: "constipation", title: "الإمساك المزمن وكسل حركة الأمعاء", humoralNote: "يبوسة سوداوية وبرودة في حركة القولون", queryKeywords: ["إمساك", "أمعاء", "ملين"] },
-      { id: "hemorrhoids", title: "البواسير والشروخ الشرجية والنزيف", humoralNote: "رسوبات سوداوية تضغط أوردة المقعدة", queryKeywords: ["بواسير", "شرخ", "نزيف"] }
+      { id: "stomach_germ", title: "جرثومة المعدة (الهيلكوباكتر) والحموضة والارتجاع", humoralNote: "عفونة صفراوية وخلل في جدار المخاطية", queryKeywords: ["جرثومة", "معدة", "حموضة", "ارتجاع", "هيلكوباكتر"] },
+      { id: "colon", title: "القولون العصبي والانتفاخ وغازات البطن", humoralNote: "رياح سوداوية وتشنج معوي حار يمنع الهضم", queryKeywords: ["قولون", "غازات", "انتفاخ", "قولون عصبي"] },
+      { id: "ulcerative_colitis", title: "القولون التقرّحي وقرحة الأمعاء والنزيف الهضمي", humoralNote: "حدة صفراوية تآكلية في الجدار المخاطي", queryKeywords: ["تقرحي", "قرحة", "نزيف", "أمعاء"] },
+      { id: "fatty_liver", title: "الكبد الدهني وتنشيط إنزيمات الكبد", humoralNote: "انسداد كبدي بلغمي دهني يثقل الكبد", queryKeywords: ["كبد", "دهني", "إنزيمات", "يرقان"] },
+      { id: "gallstones", title: "حصى المرارة وانسداد القنوات الصفراوية", humoralNote: "تكلس سوداوي صفراوي بالقنوات الصفراوية", queryKeywords: ["مرارة", "حصى", "صفراوية"] },
+      { id: "haemorrhoids", title: "البواسير والشرخ الشرجي والدوالي", humoralNote: "رسوبات سوداوية تضغط أوردة المقعدة", queryKeywords: ["بواسير", "شرخ", "شرجي", "نزيف"] },
+      { id: "ibs_diarrhea", title: "القولون العصبي مفرط الإسهال والاستطلاق", humoralNote: "ضعف الماسكة واستطلاق الأمعاء البلغمي", queryKeywords: ["إسهال", "استطلاق", "أمعاء"] }
     ]
   },
   {
     id: "nervous_eye",
     name: "الأعصاب والعين والتروية",
     icon: "🧠",
-    desc: "الشقيقة، ضعف النظر، الأرق، التوتر، والذاكرة",
+    desc: "الشقيقة، ضعف النظر، الأرق، التوتر، التصلب، باركنسون، واللقوة",
     diseases: [
-      { id: "migraine", title: "الشقيقة والصداع النصفي المزمن", humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب", queryKeywords: ["صداع", "شقيقة", "رأس"] },
-      { id: "eye_strain", title: "ضعف النظر وإجهاد العين والماء الأبيض", humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري", queryKeywords: ["عين", "نظر", "رؤية"] },
-      { id: "insomnia", title: "الأرق واضطراب النوم والتوتر", humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة", queryKeywords: ["نوم", "أرق", "توتر"] },
-      { id: "anxiety", title: "الوسواس والقولون العصبي النفسي", humoralNote: "احتراق سوداوي في مراكز الدماغ والمعدة", queryKeywords: ["وسواس", "نفسي", "أعصاب"] },
-      { id: "memory", title: "ضعف الذاكرة والنسيان وقلة التركيز", humoralNote: "برودة وبلغم يغطي تلافيف خلايا الدماغ", queryKeywords: ["ذاكرة", "نسيان", "تركيز"] },
-      { id: "stroke_neuro", title: "الجلطات الدماغية واعتلال الأعصاب المحيطية", humoralNote: "انسداد بلغمي سوداوي بمجاري روح الدماغ", queryKeywords: ["جلطة", "أعصاب", "دماغ"] },
-      { id: "snoring", title: "الشخير وانسداد مجرى النفس البلغمي", humoralNote: "بارد رطب بلغمي بالرأس والمجاري التنفسية وتفتيح سدد النفس", queryKeywords: ["شخير", "انسداد", "بلغم", "نفس"] }
+      { id: "stroke_brain", title: "الجلطات وتقوية التروية الدماغية والذاكرة", humoralNote: "انسداد بلغمي سوداوي بمجاري الدم الدماغية", queryKeywords: ["جلطة", "تروية", "دماغ", "مخ"] },
+      { id: "migraine", title: "الشقيقة والصداع النصفي المزمن", humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب", queryKeywords: ["شقيقة", "صداع", "رأس"] },
+      { id: "eye_weakness", title: "ضعف النظر وإجهاد العين والماء الأبيض", humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري", queryKeywords: ["نظر", "عين", "ماء أبيض", "رؤية"] },
+      { id: "insomnia_anxiety", title: "الأرق والتوتر واعتلال المزاج والوسواس", humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة", queryKeywords: ["أرق", "توتر", "وسواس", "مزاج", "نوم"] },
+      { id: "memory_loss", title: "النسيان وضعف التركيز للطلاب وكبار السن", humoralNote: "برودة وبلغم يغطي تلافيف خلايا الدماغ", queryKeywords: ["نسيان", "ذاكرة", "تركيز"] },
+      { id: "tinnitus", title: "طنين الأذن وضعف السمع والدوخة الدهليزوية", humoralNote: "رياح احتباسية وطنين في قوقعة الأذن", queryKeywords: ["طنين", "أذن", "سمع", "دوخة"] },
+      { id: "epilepsy_seizures", title: "الصرع والتشنجات العصبية والدماغية", humoralNote: "انسداد رطوبي بلغمي حاد بمجاري الأعصاب", queryKeywords: ["صرع", "تشنج", "دماغ"] },
+      { id: "ear_infections", title: "التهاب وتقطير الأذن الوسطى وآلام الصماخ والدوخة", humoralNote: "التهاب بلغمي حار بالصماخ والأذن", queryKeywords: ["أذن", "وسطى", "صماخ"] },
+      { id: "multiple_sclerosis", title: "التصلب اللويحي والمتعدد والتصلب العصبي", humoralNote: "تصلب وجمود بلغمي سوداوي بالغلاف العصبي", queryKeywords: ["تصلب", "التصلب", "لويحي", "تصلب لويحي", "تصلب عصبي", "تصلب متعدد"] },
+      { id: "parkinsons_disease", title: "مرض باركنسون والشلل الرعاش واضطراب الحركة", humoralNote: "يبوسة سوداوية يابسة بمراكز الحركة والحس", queryKeywords: ["باركنسون", "باركينسون", "الباركنسون", "رعاش", "شلل رعاش"] },
+      { id: "bells_palsy_facial", title: "الشلل الوجهي واللقوة وانحراف الفم والعصب السابع", humoralNote: "انسداد استرخائي بالمسار العصبي السريع", queryKeywords: ["لقوة", "اللقوة", "عصب سابع", "انحراف الفم", "شلل وجهي"] },
+      { id: "snoring", title: "الشخير وانسداد مجرى النفس البلغمي", humoralNote: "ارتخاء وانسداد بلغمي باللهاة والحلق", queryKeywords: ["شخير", "نفس", "اختناق"] }
     ]
   },
   {
     id: "endocrine_tumors",
     name: "الغدد والأورام والتكيسات",
     icon: "🦋",
-    desc: "الدرقية، السكري، تكيس المبايض، وتوازن الهرمونات",
+    desc: "الدرقية، الصهدة، السكري، البرولاكتين، والأورام الصلبة",
     diseases: [
-      { id: "hypothyroid", title: "خمول الغدة الدرقية وزيادة الوزن", humoralNote: "برودة بلغمية تبطئ الأيض وحرق السعرات", queryKeywords: ["درقية", "غدة", "خمول"] },
-      { id: "hyperthyroid", title: "نشاط الغدة الدرقية والجحوظ والتأثر", humoralNote: "حرارة صفراوية مفرطة تحرق البدن", queryKeywords: ["نشاط", "درقية", "جحوظ"] },
-      { id: "diabetes", title: "مرض السكري وتنظيم جلوكوز الدم", humoralNote: "يبوسة في البنكرياس وتغير في خلط الدم", queryKeywords: ["سكري", "أنسولين", "دم"] },
-      { id: "tumors_cysts", title: "الأورام والسرطانات والتكيسات الصلبة", humoralNote: "عفونة سوداوية جامدة بالأنسجة", queryKeywords: ["أورام", "سرطان", "تيكس"] },
-      { id: "leukemia", title: "سرطان الدم والليمفوما وضعف الكريات", humoralNote: "فساد في توليد الدم بنخاع العظام", queryKeywords: ["ليمفوما", "دم", "كريات"] },
-      { id: "fibroids", title: "ألياف الرحم والأورام الحميدة", humoralNote: "تراكم بلغمي سوداوي بعضلات الرحم", queryKeywords: ["ألياف", "رحم", "أورام"] }
+      { id: "thyroid_hypo", title: "خمول الغدة الدرقية وزيادة الوزن", humoralNote: "برودة وبلغم يقلل عمليات الأيض والحرق", queryKeywords: ["خمول", "غدة", "درقية", "وزن"] },
+      { id: "thyroid_hyper", title: "فرط نشاط الغدة الدرقية والجحوظ والتوهج الحراري (الصهدة)", humoralNote: "حرارة صفراوية ملتهبة تسرع الخفقان والحرارة", queryKeywords: ["صهدة", "الصهدة", "فرط", "غدة", "توهج", "جحوظ"] },
+      { id: "diabetes", title: "السكري التراكمي ومقاومة الإنسولين", humoralNote: "احتراق صفراوي سوداوي يضعف البنكرياس", queryKeywords: ["سكري", "تراكمي", "إنسولين", "سكر"] },
+      { id: "pcos_prolactin", title: "فرط نشاط الغدة النخامية وارتفاع البرولاكتين", humoralNote: "انسداد نخامي ورطوبة بالأرحام والمبايض", queryKeywords: ["برولاكتين", "حليب", "نخامية", "تكيس"] },
+      { id: "cancer_tumors", title: "الأورام والسرطانات والتكيسات الصلبة", humoralNote: "احتراق سوداوي تكتلي بالخلايا والأنسجة", queryKeywords: ["ورم", "سرطان", "تكيس", "كتلة"] }
     ]
   },
   {
-    id: "kidneys_urinary",
+    id: "fertility_care",
+    name: "الخصوبة والعقم والعناية",
+    icon: "👶",
+    desc: "عقم الرجال والنساء، ضعف الانتصاب، البروستاتا، والتكيسات",
+    diseases: [
+      { id: "infertility_men", title: "عقم الرجال وضعف النطفة والحيوانات المنوية", humoralNote: "برودة وركود بالمسالك الخصوية والحيوانية", queryKeywords: ["عقم", "رجال", "نطفة", "حيوانات منوية"] },
+      { id: "male_libido_erection", title: "ضعف الرغبة والشهوة والانتصاب الشرياني للرجال", humoralNote: "ضعف حرارة غريزية وتأخر التروية الذكرية", queryKeywords: ["انتصاب", "ضعف", "شهوة", "رغبة", "نعاظ"] },
+      { id: "prostate", title: "تضخم البروستاتا واحتباس البول لرجال", humoralNote: "انسداد بلغمي حار بغدة البروستاتا", queryKeywords: ["بروستاتا", "تضخم", "بول"] },
+      { id: "varicocele_epididymitis", title: "دوالي الخصيتين وتورم البربخ واحتقان الخصية", humoralNote: "احتقان أوردة الخصية وجمود الدم", queryKeywords: ["دوالي الخصية", "بربخ", "خصية"] },
+      { id: "infertility_women", title: "تأخر الحمل وعقم النساء وضعف التبويض", humoralNote: "برودة بالأرحام وضعف القوة المولدية", queryKeywords: ["عقم نساء", "تبويض", "حمل", "عقم"] },
+      { id: "recurrent_miscarriage", title: "الإسقاط المتكرر وحفظ الأجنة وتقوية الرحم البارد", humoralNote: "ضعف الماسكة الرحمية وبرودة البنية", queryKeywords: ["إسقاط", "إجهاض", "رحم", "أجنة"] },
+      { id: "fibroids_endometriosis", title: "ألياف الرحم واللحميات الرحمية والبطانة المهاجرة", humoralNote: "تكتل سوداوي بنسيج الرحم الداخلي", queryKeywords: ["ألياف", "رحم", "بطانة مهاجرة"] },
+      { id: "fallopian_blockage", title: "انسداد قنوات فالوب والالتصاقات الرحمية", humoralNote: "التصاق بلغمي يابس بأنابيب فالوب", queryKeywords: ["فالوب", "انسداد", "التصاقات"] },
+      { id: "female_vaginal_tightening", title: "ضعف الرغبة والبرود الجنسي وترهل وجفاف الرحم والمهبل", humoralNote: "ارتخاء وارتشاح بلغمي بالنسيج الرحمي", queryKeywords: ["برود", "مهبل", "رحم", "جفاف"] },
+      { id: "female_body_shaping", title: "تكبير وتسمين الأرداف والثدي وتنشيط المعالم الأنثوية", humoralNote: "تغذية النسيج الأنثوي بالحرارة والدم", queryKeywords: ["تكبير", "ثدي", "أرداف", "أنثوية"] }
+    ]
+  },
+  {
+    id: "urinary_kidney",
     name: "الكلى والمجاري البولية",
     icon: "🫘",
-    desc: "القصور الكلوي، الكرياتينين، الحصى، والبروستاتا",
+    desc: "حصى الكلى، الفشل الكلوي، والتحكم في المثانة",
     diseases: [
-      { id: "kidney_failure", title: "القصور الكلوي وارتفاع الكرياتينين", humoralNote: "يبوسة كلوية واحتراق في الفلاتر العصبية", queryKeywords: ["كلوي", "قصور", "كرياتينين"] },
-      { id: "stones", title: "حصى الكلى والمثانة والمجاري البولية", humoralNote: "ترسبات ملحية سوداوية جيرية متراكمة", queryKeywords: ["حصى", "كلى", "مثانة"] },
-      { id: "prostate", title: "تضخم البروستاتا وصعوبة التبول", humoralNote: "ورم بلغمي بولي يحبس السوائل بالمثانة", queryKeywords: ["بروستاتا", "تبول", "مثانة"] },
-      { id: "cystitis", title: "حصر البول والتهاب المثانة المزمن", humoralNote: "حرارة وصفراء بمجرى البول والمثانة", queryKeywords: ["حصر", "بول", "التهاب"] },
-      { id: "incontinence", title: "السلس البولي والتبول اللارادي", humoralNote: "استرخاء وبرودة بالماسكة البولية", queryKeywords: ["سلس", "تبول", "مثانة"] },
-      { id: "tinnitus_kidney", title: "طنين الأذن واحتبياس السوائل بالكلية", humoralNote: "أبخرة ريحية تصعد من الكلى للأذن", queryKeywords: ["طنين", "أذن", "كلى"] }
+      { id: "kidney", title: "حصى الكلى وتصريف زلال البول والمجاري البولية", humoralNote: "ترسبات سوداوية جيرية بالكلى والمثانة", queryKeywords: ["حصى", "كلى", "بول", "زلال"] },
+      { id: "kidney_failure", title: "برنامج علاج القصور والفشل الكلوي واستسقاء الكبد", humoralNote: "تراكم سموم وكرياتينين حاد بالكليتين", queryKeywords: ["قصور", "فشل كلوي", "كرياتينين", "كلى"] },
+      { id: "urinary_incontinence", title: "سلس البول وضعف المثانة للأطفال والكبار", humoralNote: "برودة وارتخاء بعضلات عاصرة المثانة", queryKeywords: ["سلس", "مثانة", "تبول"] }
     ]
   },
   {
     id: "joints_bones",
     name: "المفاصل والعظام والدسك",
     icon: "🦶",
-    desc: "خشونة الركبة، الروماتيزم، الدسك، وآلام الظهر",
+    desc: "آلام المفاصل، الدسك، عرق النسا، النقرس، وضمور العضلات",
     diseases: [
-      { id: "knee_osteo", title: "خشونة وتآكل غضاريف الركبة", humoralNote: "جفاف السائل المفصلي الملين للركبتين", queryKeywords: ["خشونة", "ركبة", "مفاصل"] },
-      { id: "rheumatism", title: "الروماتيزم والروماتويد والتهاب الأعصاب", humoralNote: "خلط بارد رطب يترسب بين المفاصل", queryKeywords: ["روماتيزم", "أعصاب", "مفاصل"] },
-      { id: "disc_back", title: "آلام الظهر والدسك والانزلاق الغضروفي", humoralNote: "تشنج عضلي سوداوي يضغط الفقرات", queryKeywords: ["دسك", "ظهر", "فقرات"] },
-      { id: "gout", title: "داء النقرس وارتفاع حمض البوليك", humoralNote: "ترسب صفراوي حاد في أصابع القدمين", queryKeywords: ["نقرس", "مفاصل", "قدم"] },
-      { id: "osteoporosis", title: "هشاشة العظام ونقص الكالسيوم", humoralNote: "ضعف القوة الجاذبة والمغذية للعظام", queryKeywords: ["هشاشة", "عظام", "كالسيوم"] },
-      { id: "sciatica", title: "عرق النسا وآلام العصب الوركي", humoralNote: "تشنج ريحي سوداوي بمجرى العصب", queryKeywords: ["عرق النسا", "وركي", "عصب"] }
+      { id: "joint_pain", title: "المفاصل والعظام والدسك وتآكل الغضاريف", humoralNote: "يبوسة وتآكل بالغضاريف وركود بلغمي", queryKeywords: ["مفاصل", "عظام", "غضاريف"] },
+      { id: "varicose_veins", title: "الدوالي وثقل الساقين وتصلب الأوردة", humoralNote: "تجلط سوداوي بالأوردة السفلية", queryKeywords: ["دوالي", "ساقين", "أوردة"] },
+      { id: "gout", title: "النقرس وارتفاع حمض البوليك وآلام الإبهام", humoralNote: "ترسب حاد لحمض اليوريك بالمفاصل", queryKeywords: ["نقرس", "حمض بوليك", "إبهام"] },
+      { id: "rheumatism_rheumatoid", title: "الروماتيزم والروماتويد والتهاب المفاصل المزمن", humoralNote: "التهاب خلطي حار بالمفاصل والأنسجة", queryKeywords: ["روماتيزم", "روماتويد", "التهاب مفاصل"] },
+      { id: "sciatica", title: "عرق النسا والتشنج العصبي الوركي", humoralNote: "انضغط عصبي سوداوي بالمسار الوركي", queryKeywords: ["عرق النسا", "نسا", "وركي"] },
+      { id: "disc_herniation", title: "الانزلاق الغضروفي والدسك وآلام الظهر والفقرات", humoralNote: "بروز وانضغاط بالفقرات القطنية والعنقية", queryKeywords: ["دسك", "انزلاق", "فقرات", "ظهر"] },
+      { id: "muscular_dystrophy", title: "ضمور العضلات واعتلال النسيج العضلي العصبي", humoralNote: "نقص تروية وضمور بلغمي سوداوي بالعضلات", queryKeywords: ["ضمور", "الضمور", "ضمور عضلات", "وهن عضلات"] }
     ]
   },
   {
     id: "skin_hair",
     name: "الجلد والشعر والتجميل",
     icon: "🌿",
-    desc: "الصدفية، الأكزيما، تساقط الشعر، الكلف، وإزالة الشعر",
+    desc: "تساقط الشعر، الإكزيما، الصدفية، البهاق، الحزام الناري، والسمكية",
     diseases: [
-      { id: "psoriasis", title: "الصدفية المزمنة والأكزيما والحكة", humoralNote: "سوداء احتراقية تخرج إلى ظاهر الجلد", queryKeywords: ["صدفية", "أكزيما", "جلد"] },
-      { id: "female_body_shaping", title: "تكبير وتسمين الأرداف والثدي وتنشيط المعالم الأنثوية", humoralNote: "مركب تسخيني مغذٍ ينشط الأنسجة والمعالم الأنثوية", queryKeywords: ["تسمين", "شد", "أرداف", "ثدي", "أنثوي"] },
-      { id: "hair_loss", title: "تساقط الشعر والثعلبة وتقوية البصيلات", humoralNote: "ضعف التروية الجلدية وجفاف البصيلة", queryKeywords: ["شعر", "تساقط", "ثعلبة"] },
-      { id: "chloasma", title: "الكلف والتصبغات والبقع الداكنة", humoralNote: "رسوبات كبدية سوداوية تظهر بالبشرة", queryKeywords: ["كلف", "تصبغات", "بشرة"] },
-      { id: "unwanted_hair", title: "إزالة الشعر غير المرغوب وتبييض الجلد", humoralNote: "قتل جذور الشعر وتثبيط إنباته التدريجي", queryKeywords: ["شعر", "إزالة", "نشادر"] },
-      { id: "vitiligo", title: "البهاق واضطراب صبغة الميلانين", humoralNote: "بلغم محترق يمنع وصول الدم للجلد", queryKeywords: ["بهاق", "جلد", "صبغة"] },
-      { id: "fungus_acne", title: "الفطريات وحب الشباب وآثار الجروح", humoralNote: "رطوبة عفنة تحت مسام البشرة", queryKeywords: ["فطريات", "حب الشباب", "جروح"] }
+      { id: "hair_loss", title: "تساقط الشعر والصلع وتنشيط البصيلات", humoralNote: "ضعف التروية الجلدي للبصيلات والشعر", queryKeywords: ["تساقط", "شعر", "صلع", "بصيلات"] },
+      { id: "skin_eczema", title: "الإكزيما والصدفية والحكة الجلدية", humoralNote: "حكة وحدّة صفراوية تخرج للبشرة", queryKeywords: ["إكزيما", "أكزيما", "حكة", "جلد"] },
+      { id: "psoriasis", title: "الصدفية المستعصية ورقاع الجلد", humoralNote: "قشور سوداوية يابسة بجلد الجسد", queryKeywords: ["صدفية", "الصدفية", "قشور"] },
+      { id: "vitiligo", title: "البهاق وتصبغات الجلد وفقدان الميلانين", humoralNote: "احتراق سوداوي يغير صبغة الميلانين", queryKeywords: ["بهاق", "البهاق", "تصبغات"] },
+      { id: "alopecia", title: "الثعلبة البقعية وتفريغ الشعر الجلدي", humoralNote: "انحصار دمي موضع بإفراط الشعر", queryKeywords: ["ثعلبة", "الثعلبة"] },
+      { id: "hair_removal_whitening", title: "مركب النشادر وزيت السعد لإزالة الشعر وتبييض البشرة", humoralNote: "إضعاف بصيلات الشعر الزائد وتبييض الجلد", queryKeywords: ["إزالة شعر", "زيت سعد", "نشادر"] },
+      { id: "skin_peeling_whitening_mask", title: "قناع سكر النبات وقشور الفواكه لتفتيح وتقشير البشرة", humoralNote: "تقشير وتصفية الطبقة السطحية للبشرة", queryKeywords: ["تقشير", "تفتيح", "بشرة", "قناع"] },
+      { id: "shingles_herpes", title: "الحزام الناري والهربس العصبي والطفح المؤلم", humoralNote: "التهاب ناري صفراوي بمسار الأعصاب الجلدية", queryKeywords: ["حزام ناري", "الحزام الناري", "هربس", "طفح عصبي"] },
+      { id: "ichthyosis_skin", title: "مرض السمكية والتحرشف والجفاف الجلدي الوراثي", humoralNote: "يبوسة وتجلد قشري جاف بجلد البدن", queryKeywords: ["سمكية", "السمكية", "تحرشف", "جفاف جلدي"] }
     ]
   },
   {
-    id: "immunity_kids",
+    id: "immunity_children",
     name: "المناعة والأطفال والتغذية",
     icon: "🛡️",
-    desc: "ضعف المناعة، الربو، الحساسية، والتغذية للأطفال",
+    desc: "مناعة الأطفال، التوحد، الربو، اللوزتين، الإعياء، والذئبة الحمراء",
     diseases: [
-      { id: "low_immunity", title: "ضعف المناعة والإرهاق والتعب المزمن", humoralNote: "انخفاض الحرارة الغريزية وطاقة البدن", queryKeywords: ["مناعة", "طاقة", "تعب"] },
-      { id: "asthma_allergy", title: "حساسية الصدر والربو والسعال المزمن", humoralNote: "بلغم لزج يضيق الشعب الهوائية بالرئتين", queryKeywords: ["ربو", "صدر", "حساسية"] },
-      { id: "kids_nutrition", title: "النحافة وفتح الشهية وتغذية الأطفال", humoralNote: "برودة المعدة وعدم امتصاص الغذائيات", queryKeywords: ["تغذية", "نحافة", "أطفال"] },
-      { id: "kids_worms", title: "ديدان الأمعاء وطفيليات البطن للأطفال", humoralNote: "عفونة بلغمية باردة بأمعاء الطفل", queryKeywords: ["ديدان", "أطفال", "بطن"] },
-      { id: "sinusitis", title: "التهاب الجيوب الأنفية واللحمية", humoralNote: "نزلة بلغمية باردة بالمسالك التنفسية", queryKeywords: ["جيوب", "أنف", "لحمية"] },
-      { id: "allergic_rhinitis", title: "حساسية الأنف الموسمية والرشح", humoralNote: "حدة صفراوية بتهيج الأغشية المخاطية", queryKeywords: ["حساسية", "أنف", "رشح"] }
-    ]
-  },
-  {
-    id: "women_fertility",
-    name: "الرحم والخصوبة والعناية",
-    icon: "🌸",
-    desc: "تكيس المبايض، الخصوبة، آلام الدورة، والتبويض",
-    diseases: [
-      { id: "pcos_women", title: "تكيس المبايض واضطراب الهرمونات", humoralNote: "بلغم لزج يحيط ببيئة المبيض", queryKeywords: ["تكيس", "مبايض", "هرمونات"] },
-      { id: "male_fertility", title: "ضعف الخصوبة وقلة حركة النطاف", humoralNote: "برودة ورطوبة في مني الرجال", queryKeywords: ["عقم", "خصوبة", "نطاف"] },
-      { id: "male_libido_erection", title: "ضعف الرغبة والشهوة والانتصاب الشرياني للرجال", humoralNote: "تقوية الحرارة الغريزية والتروية الشريانية للرجال", queryKeywords: ["رغبة", "انتصاب", "ذكوري", "شهوة"] },
-      { id: "female_vaginal_tightening", title: "ضعف الرغبة والبرود الجنسي وترهل وجفاف الرحم والمهبل", humoralNote: "ترطيب وشد بطانة الرحم والمهبل وتنشيط الرغبة النسائية", queryKeywords: ["برود", "شد", "رحم", "مهبل", "رغبة"] },
-      { id: "pms_period", title: "آلام واضطرابات الدورة الشهرية والرحم", humoralNote: "انحباس دموي ورياح باردة ببطانة الرحم", queryKeywords: ["دورة", "رحم", "طمث"] },
-      { id: "ovulation_weakness", title: "ضعف التبويض وصغر حجم البويضة", humoralNote: "ضعف تروية رحيمية وبلغم مائي معطل", queryKeywords: ["تبويض", "رحم", "بويضة"] },
-      { id: "breast_ovary_cysts", title: "أورام الثدي والمبايض والحويصلات", humoralNote: "تصلب سوداوي بأنسجة الغدد اللبنية", queryKeywords: ["ثدي", "مبايض", "حويصلات"] },
-      { id: "uterine_infections", title: "الإفرازات والتهابات الرحم المزمنة", humoralNote: "عفونة رطبة جارية بمسالك الرحم", queryKeywords: ["إفرازات", "التهابات", "رحم"] }
+      { id: "children_immunity", title: "ضعف مناعة الأطفال وفقدان الشهية والنمو", humoralNote: "ضعف الحرارة الغريزية والهضم الصبياني", queryKeywords: ["مناعة أطفال", "شهية", "نمو", "أطفال"] },
+      { id: "autism_adhd", title: "التوحد وفرط الحركة وتشتت الانتباه وتسمم المعادن", humoralNote: "تراكم سموم وفضول على محور الدماغ والأمعاء", queryKeywords: ["توحد", "التوحد", "فرط حركة", "تشتت", "تسمم معادن", "أوتيزم"] },
+      { id: "asthma_respiratory", title: "حساسية الصدر والربو وضيق التنفس", humoralNote: "بلغم لزج يضيق الشعيبات الهوائية", queryKeywords: ["ربو", "صدر", "حساسية", "ضيق تنفس"] },
+      { id: "sinusitis", title: "التهاب الجيوب الأنفية والانسداد المزمن", humoralNote: "احتباس مخاطي بالجيوب الأنفية", queryKeywords: ["جيوب", "أنف", "انسداد"] },
+      { id: "chronic_fatigue", title: "الإعياء المزمن والفشلة وضعف البدن", humoralNote: "هبوط القوة الحيوية والحرارة الغريزية", queryKeywords: ["إعياء", "فشلة", "ضعف بدني", "خمول"] },
+      { id: "master_formula", title: "التركيبة الجامعة الشاملة لجميع أمراض البدن", humoralNote: "تعديل الأخلاط الأربعة وتطهير البدن الشامل", queryKeywords: ["جامعة", "أخلاط", "تركيبة شاملة"] },
+      { id: "jamia_lemon_propolis_tonsils", title: "التركيبة الجامعة بالليمون واللبان والعكبر لعلاج اللوزتين", humoralNote: "تطهير وتفريغ التهابات الحلق واللوزتين", queryKeywords: ["لوزتين", "حلق", "عكبر", "لبان"] },
+      { id: "lupus_autoimmune", title: "الذئبة الحمراء واعتلال المناعة الذاتية الشامل", humoralNote: "اضطراب خلطي مناعي بالمفاصل والأجهزة", queryKeywords: ["ذئبة", "الذئبة", "ذئبة حمراء", "مناعة ذاتية"] }
     ]
   }
 ];
@@ -386,7 +412,8 @@ export function normalizeArSearch(s: string): string {
   let str = s.toLowerCase();
   str = str.replace(/[ً-ْ]/g, "");
   str = str.replace(/[أإآء]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
-  str = str.replace(/[\(\)\[\]\{\}\-\+\/\,\.\:\;\!\؟\?\"\'\`\_]/g, " ");
+  str = str.replace(/باركينسون/g, "باركنسون");
+  str = str.replace(/[\(\)\[\]\{\}\-\+\/\,\.\:\;\!\؟\?"'\`\_]/g, " ");
   return str.split(/\s+/).filter(Boolean).join(" ");
 }
 
@@ -517,6 +544,7 @@ export default function StoreApp() {
   ]);
 
   const [isAddReviewOpen, setIsAddReviewOpen] = useState<boolean>(false);
+  const [isVisitorGuideOpen, setIsVisitorGuideOpen] = useState<boolean>(false);
   const [reviewerName, setReviewerName] = useState<string>("");
   const [reviewerCity, setReviewerCity] = useState<string>("16 الجزائر");
   const [reviewerRating, setReviewerRating] = useState<number>(5);
@@ -618,7 +646,34 @@ export default function StoreApp() {
         const matchSymptoms = Array.isArray((product as any).symptoms) && (product as any).symptoms.some((s: string) => matchArabicSearch(q, s));
         const matchBenefits = Array.isArray((product as any).benefits) && (product as any).benefits.some((b: string) => matchArabicSearch(q, b));
 
-        isSearchMatched = Boolean(matchName || matchTemp || matchDesc || matchBadge || matchCatName || matchCatSlug || matchCatId || matchAlias || matchSymptoms || matchBenefits);
+        // Extended match against disease keywords in BODY_SYSTEMS_LIST
+      let matchDiseaseKeyword = false;
+      if (q !== "") {
+        const isCancerQuery = q.includes("سرطان") || q.includes("ورم") || q.includes("أورام") || q.includes("اورام") || q.includes("تكتل") || q.includes("تكتلات");
+        for (const sys of BODY_SYSTEMS_LIST) {
+          for (const dis of sys.diseases) {
+            const isDisMatched = (dis.id === "cancer_tumors" && isCancerQuery) || 
+                                 matchArabicSearch(q, dis.title) || 
+                                 dis.queryKeywords.some((kw) => matchArabicSearch(q, kw)) ||
+                                 q.split(/\s+/).some((token) => token.length >= 3 && (matchArabicSearch(token, dis.title) || dis.queryKeywords.some((kw) => matchArabicSearch(token, kw))));
+            if (isDisMatched) {
+              const prodText = (product.name + " " + product.arabicName + " " + product.description + " " + (product.badge || "") + " " + ((product as any).symptoms || []).join(" ") + " " + ((product as any).benefits || []).join(" "));
+              if (matchArabicSearch(dis.title, prodText) || dis.queryKeywords.some((kw) => matchArabicSearch(kw, prodText))) {
+                matchDiseaseKeyword = true;
+                break;
+              }
+              const pId = product.id || "";
+              if (pId.includes("master") || pId.includes("triyaq") || pId.includes("mumiya") || pId.includes("skanjabin") || pId.includes("propolis") || pId.includes("safoof") || pId.includes("oil") || pId.includes("bundle") || pId.includes("powder") || pId.includes("paste")) {
+                matchDiseaseKeyword = true;
+                break;
+              }
+            }
+          }
+          if (matchDiseaseKeyword) break;
+        }
+      }
+
+      isSearchMatched = Boolean(matchName || matchTemp || matchDesc || matchBadge || matchCatName || matchCatSlug || matchCatId || matchAlias || matchSymptoms || matchBenefits || matchDiseaseKeyword);
       }
 
       // Temperament Filter
@@ -688,23 +743,103 @@ export default function StoreApp() {
     }
   };
 
-  const handleAddRecipeProductsToCart = (productQueries: string[]) => {
+  const handleAddRecipeProductsToCart = (productQueries: string[], recipe?: any) => {
+    if ((!productQueries || productQueries.length === 0) && !recipe) return;
+
+    const norm = (s: string) => {
+      if (!s) return "";
+      let str = s.toLowerCase().trim();
+      str = str.replace(/[\u064B-\u0652]/g, "");
+      str = str.replace(/[أإآٱ]/g, "ا");
+      str = str.replace(/ة/g, "ه");
+      str = str.replace(/[ىئ]/g, "ي");
+      str = str.replace(/[ضظذ]/g, "ض");
+      str = str.replace(/[^\w\s]/g, " ");
+      return str.replace(/\s+/g, " ").trim();
+    };
+
+    const STOP_WORDS = new Set([
+      "زيت", "ماء", "مطحون", "خل", "شراب", "معجون", "مقطر", "نقي", "اصلي", 
+      "بلدي", "جبلي", "حب", "بذور", "اوراق", "عشبة", "مستخلص", "سريري", 
+      "معقم", "تركيبة", "وصفة", "توليفة", "طازج", "ممتاز", "جرام", "مل"
+    ]);
+
     let addedCount = 0;
-    productQueries.forEach((query) => {
-      const match = ALL_STORE_PRODUCTS.find((p) =>
-        p.name.toLowerCase().includes(query.toLowerCase()) ||
-        (p.arabicName && p.arabicName.toLowerCase().includes(query.toLowerCase())) ||
-        (p.description && p.description.toLowerCase().includes(query.toLowerCase()))
-      );
-      if (match) {
+    const addedProductIds = new Set<string>();
+
+    const queriesToTest = [...(productQueries || [])];
+    if (recipe && recipe.relatedReadyProduct && recipe.relatedReadyProduct.name) {
+      queriesToTest.unshift(recipe.relatedReadyProduct.name);
+    }
+
+    queriesToTest.forEach((query) => {
+      const qNorm = norm(query);
+      if (qNorm.length < 2) return;
+
+      // Tier 1: Direct exact or substring match on product name or arabicName
+      let match = ALL_STORE_PRODUCTS.find((p) => {
+        const pNormName = norm(p.name);
+        const pNormAr = norm(p.arabicName || "");
+        return pNormName === qNorm || pNormAr === qNorm || 
+               (qNorm.length >= 4 && (pNormName.includes(qNorm) || pNormAr.includes(qNorm) || qNorm.includes(pNormName)));
+      });
+
+      // Tier 2: Token match (matching all or major significant words)
+      if (!match) {
+        const qWords = qNorm.split(/\s+/).filter((w) => !STOP_WORDS.has(w) && w.length >= 3);
+        if (qWords.length > 0) {
+          match = ALL_STORE_PRODUCTS.find((p) => {
+            const pNormName = norm(p.name);
+            const pNormAr = norm(p.arabicName || "");
+            return qWords.every((w) => pNormName.includes(w) || pNormAr.includes(w));
+          });
+        }
+      }
+
+      // Tier 3: Key word fallback
+      if (!match) {
+        const qWords = qNorm.split(/\s+/).filter((w) => !STOP_WORDS.has(w) && w.length >= 3);
+        for (const w of qWords) {
+          match = ALL_STORE_PRODUCTS.find((p) => {
+            const pNormName = norm(p.name);
+            const pNormAr = norm(p.arabicName || "");
+            return pNormName.includes(w) || pNormAr.includes(w);
+          });
+          if (match) break;
+        }
+      }
+
+      if (match && !addedProductIds.has(match.id)) {
         handleAddToCart(match);
+        addedProductIds.add(match.id);
         addedCount++;
       }
     });
+
+    // Fallback: Synthesize recipe item if 0 catalog items matched
+    if (addedCount === 0 && (recipe || productQueries.length > 0)) {
+      const recipeTitle = recipe?.title || productQueries[0] || "وصفة طبيعية استشفائية";
+      const synthProduct: ExtendedStoreProduct = {
+        id: "recipe-formula-" + (recipe?.id || Date.now()),
+        name: "تركيبة ووصفة: " + recipeTitle,
+        arabicName: "تركيبة ووصفة: " + recipeTitle,
+        price: 3200,
+        priceDZD: 3200,
+        unit: "كورس علاج وتوليفة مكتملة",
+        category: "ready_formulas",
+        categorySlug: "ready-formulas",
+        description: recipe?.method || "مجموع مكونات وخامات الوصفة الطبيعية المجهزة سريرياً من الشفاء الأخضر 2026",
+        badge: "وصفة مكتملة 🧪",
+        origin: "مختبر الشفاء الأخضر 🇩🇿",
+      };
+      handleAddToCart(synthProduct);
+      addedCount = 1;
+    }
+
     if (addedCount > 0) {
-      showToast('🛒 تم إضافة ' + addedCount + ' أصناف ومكونات من الوصفة إلى سلة التسوق بنجاح!');
+      showToast("🛒 تمت إضافة " + addedCount + " أصناف ومكونات مطابقة للوصفة إلى السلة بنجاح!");
     } else {
-      showToast('🌿 جاري البحث عن خامات الوصفة وتجهيزها في الكتالوج...');
+      showToast("🌿 جاري تحضير خامات الوصفة وتحديث توافرها في المتجر...");
     }
   };
 
@@ -818,7 +953,7 @@ export default function StoreApp() {
             <span className="inline-block bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-xs px-4 py-1.5 rounded-full font-bold shadow-inner">
               🌿 المنظومة الأولى عربياً للتشخيص التفاعلي والعطارة الاستشفائية 🇩🇿
             </span>
-            <h1 className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-200 to-teal-200 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black bg-gradient-to-r from-amber-200 via-amber-400 to-emerald-300 bg-clip-text text-transparent leading-tight py-1">
               تشخيص علاجي ذكي وموثق.. يجمع بين حكمة وأصالة الطب العربي ودقة العلوم الحديثة
             </h1>
             <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
@@ -886,7 +1021,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (58 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (66 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
@@ -956,6 +1091,40 @@ export default function StoreApp() {
               </button>
             </div>
           </div>
+          {/* 🛡️ سطر الضمانات الموحد مع زر دليل الإبحار متمركز بالمنتصف */}
+          <div className="mt-6 bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 shadow-xl flex flex-col items-center gap-3.5 text-center text-xs sm:text-sm text-amber-200 font-bold backdrop-blur-sm">
+            <div className="w-full flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-center">
+              <div className="flex items-center gap-1.5">
+                <span className="text-base">🛡️</span>
+                <span>ضمان النقاء والجودة 100%</span>
+              </div>
+              <span className="hidden sm:inline text-amber-500/40">•</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-base">📦</span>
+                <span>حق معاينة وفحص الطرد قبل الدفع</span>
+              </div>
+              <span className="hidden sm:inline text-amber-500/40">•</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-base">🇩🇿</span>
+                <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية</span>
+              </div>
+              <span className="hidden sm:inline text-amber-500/40">•</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-base">📜</span>
+                <span>إشراف المنهج السريري للأستاذ بلال حمادي 2026</span>
+              </div>
+            </div>
+            <div className="w-full flex justify-center items-center pt-2.5 border-t border-amber-500/20">
+              <button
+                type="button"
+                onClick={() => setIsVisitorGuideOpen(true)}
+                className="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse mx-auto"
+              >
+                <span className="text-base">📖</span>
+                <span>مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى (دليل الإبحار)</span>
+              </button>
+            </div>
+          </div>
         </section>
 
         {/* ============================================================================
@@ -964,7 +1133,7 @@ export default function StoreApp() {
         <section className="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5 shadow-xl">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-3">
             <div>
-              <h2 className="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2 whitespace-nowrap">
                 <span>🗺️</span> <span>خريطة أجهزة البدن الـ 9 الكبرى للتصفية المباشرة:</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -985,8 +1154,15 @@ export default function StoreApp() {
             )}
           </div>
 
-          {/* 9 Full Columns Grid (100% Width) */}
-          <div className="grid grid-cols-3 sm:grid-cols-9 gap-2.5 w-full">
+          {/* 9 Full Columns Grid - Strict 1 Single Horizontal Row */}
+          <div
+            className="w-full items-stretch"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(9, minmax(0, 1fr))',
+              gap: '0.375rem',
+            }}
+          >
             {BODY_SYSTEMS_LIST.map((sys) => {
               const isSelected = selectedBodySystem === sys.id;
               return (
@@ -1004,13 +1180,13 @@ export default function StoreApp() {
                   }}
                   className={
                     isSelected
-                      ? "p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1.5 bg-gradient-to-b from-amber-500 to-amber-600 text-slate-950 border-amber-300 shadow-amber-950/50 font-black scale-105 z-10"
-                      : "p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1.5 bg-slate-950/90 text-slate-200 border-slate-800 hover:border-emerald-500/60 hover:bg-slate-900 hover:text-white"
+                      ? "p-1 sm:p-2.5 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-gradient-to-b from-amber-500 to-amber-600 text-slate-950 border-amber-300 shadow-lg shadow-amber-950/50 font-black scale-105 z-10 min-w-0"
+                      : "p-1 sm:p-2.5 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-slate-950/90 text-slate-200 border-slate-800 hover:border-emerald-500/60 hover:bg-slate-900 hover:text-white min-w-0"
                   }
                 >
-                  <span className="text-2xl sm:text-3xl block">{sys.icon}</span>
-                  <span className="text-[11px] sm:text-xs font-black block leading-snug line-clamp-2">{sys.name}</span>
-                  <span className={isSelected ? "text-[10px] bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded-md font-mono font-bold block" : "text-[10px] bg-slate-900 text-emerald-400 px-1.5 py-0.5 rounded-md font-mono font-bold block border border-slate-800"}>
+                  <span className="text-base sm:text-2xl block">{sys.icon}</span>
+                  <span className="text-[9px] sm:text-xs font-black block leading-tight line-clamp-1 truncate w-full text-center px-0.5">{sys.name}</span>
+                  <span className={isSelected ? "text-[9px] sm:text-[10px] bg-slate-950 text-amber-300 px-1 py-0.5 rounded font-mono font-bold block" : "text-[9px] sm:text-[10px] bg-slate-900 text-emerald-400 px-1 py-0.5 rounded font-mono font-bold block border border-slate-800"}>
                     {sys.diseases.length} علل
                   </span>
                 </button>
@@ -1176,22 +1352,73 @@ export default function StoreApp() {
 
         {/* Level 1 Global Active Search Results Banner */}
         {searchQuery && (
-          <div className="bg-emerald-950/90 border border-emerald-500/40 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs shadow-lg animate-fadeIn">
-            <span className="text-emerald-300 font-bold">
-              🔍 نتائج البحث عن: "{searchQuery}" (تم العثور على {filteredProducts.length} صنف من أصل {ALL_STORE_PRODUCTS.length})
-            </span>
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="bg-slate-900 hover:bg-slate-800 text-amber-300 px-3.5 py-1.5 rounded-xl font-bold border border-amber-500/30 cursor-pointer transition-all shrink-0"
-            >
-              ✕ إلغاء البحث والعودة للكل
-            </button>
+          <div className="space-y-3.5 my-4 animate-fadeIn">
+            {/* Main Search Info Bar */}
+            <div className="bg-emerald-950/90 border border-emerald-500/40 rounded-2xl p-3.5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs shadow-lg">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-emerald-300 font-bold text-xs sm:text-sm">
+                  🔍 نتائج البحث عن: <span className="text-amber-300 font-black text-sm sm:text-base">"{searchQuery}"</span>
+                </span>
+                <span className="bg-emerald-900/80 text-emerald-200 text-[11px] px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-semibold">
+                  تم العثور على {filteredProducts.length} صنف من أصل {ALL_STORE_PRODUCTS.length}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <button
+                  type="button"
+                  onClick={() => setIsSimpleRecipesOpen(true)}
+                  className="bg-emerald-900/90 hover:bg-emerald-800 text-emerald-100 px-3 py-1.5 rounded-xl font-bold border border-emerald-500/40 cursor-pointer transition-all text-xs flex items-center gap-1 shadow-sm"
+                >
+                  <span>💡</span>
+                  <span>وصفات سريعة لـ "{searchQuery}"</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="bg-slate-900 hover:bg-slate-800 text-amber-300 px-3 py-1.5 rounded-xl font-bold border border-amber-500/30 cursor-pointer transition-all shrink-0 text-xs"
+                >
+                  ✕ إلغاء البحث والعودة للكل
+                </button>
+              </div>
+            </div>
+
+            {/* Smart Clinical Direct Guidance Card */}
+            <div className="bg-gradient-to-r from-amber-950/90 via-slate-900 to-emerald-950/90 border border-amber-500/40 rounded-2xl p-4 text-xs shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl p-2.5 bg-slate-950 border border-amber-500/30 rounded-2xl shadow-inner shrink-0">🩺</span>
+                <div>
+                  <h4 className="text-amber-300 font-black text-sm flex items-center gap-2">
+                    <span>هل تبحث عن تشخيص سريري دقيق أو بروتوكول منزلي لـ "{searchQuery}"؟</span>
+                  </h4>
+                  <p className="text-slate-300 text-[11px] sm:text-xs mt-1 leading-relaxed">
+                    يقدم لك النظام مسارين استشفائيين متكاملين: <strong className="text-emerald-300">العطار الذكي</strong> للفرز والتحاليل المعملية (كراسة الشفاء A4)، ومكتبة <strong className="text-amber-200">المجربات والوصفات السريعة</strong> للتداوي المنزلي.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto justify-end">
+                <button
+                  type="button"
+                  onClick={() => openSmartConsultation(searchQuery)}
+                  className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black px-4 py-2.5 rounded-xl border border-amber-300 cursor-pointer transition-all shadow-md flex items-center gap-1.5 text-xs hover:scale-[1.02]"
+                >
+                  <span>🩺</span>
+                  <span>بدء التشخيص في العطار الذكي ➔</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsSimpleRecipesOpen(true)}
+                  className="bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold px-4 py-2.5 rounded-xl border border-emerald-500/40 cursor-pointer transition-all shadow-sm flex items-center gap-1.5 text-xs hover:scale-[1.02]"
+                >
+                  <span>🍃</span>
+                  <span>تصفح مجربات الوصفات السريعة ➔</span>
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
         {/* ============================================================================
-           MAIN PRODUCTS CATALOG GRID SECTION
            ============================================================================ */}
         <div ref={productsGridRef} id="products-section" className="space-y-12">
           {searchQuery.trim() !== "" ? (
@@ -1212,10 +1439,7 @@ export default function StoreApp() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={(p) => {
-                      setSelectedProduct(p);
-                      setSelectedProductTab("pricing");
-                    }}
+                    onAddToCart={(p) => handleAddToCart(p)}
                     onQuickOrder={(p) => handleQuickOrder(p)}
                     onOpenProtocol={(pName) => openSmartConsultation(pName)}
                     onSelectProduct={(p, initialTab) => {
@@ -1266,10 +1490,7 @@ export default function StoreApp() {
                       <ProductCard
                         key={product.id}
                         product={product}
-                        onAddToCart={(p) => {
-                          setSelectedProduct(p);
-                          setSelectedProductTab("pricing");
-                        }}
+                        onAddToCart={(p) => handleAddToCart(p)}
                         onQuickOrder={(p) => handleQuickOrder(p)}
                         onOpenProtocol={(pName) => openSmartConsultation(pName)}
                         onSelectProduct={(p, initialTab) => {
@@ -1739,6 +1960,23 @@ export default function StoreApp() {
         isOpen={isSmartModalOpen}
         onClose={() => setIsSmartModalOpen(false)}
         initialQuery={smartInitialQuery}
+        onAddToCart={(item: any) => {
+          const productToAdd: ExtendedStoreProduct = {
+            id: item.id || ("herbalist-protocol-" + Date.now()),
+            name: item.name || "البروتوكول العلاجي التخصصي من العطار الذكي",
+            arabicName: item.name || "البروتوكول العلاجي التخصصي من العطار الذكي",
+            price: item.priceDZD || item.price || 0,
+            priceDZD: item.priceDZD || item.price || 0,
+            unit: item.selectedWeight || item.weight || "كورس علاج متكامل",
+            category: "ready_formulas",
+            categorySlug: "ready-formulas",
+            description: item.description || "بروتوكول سريري متكامل مخصص في العطار الذكي وفق منهج الأستاذ بلال حمادي 2026",
+            badge: "كورس سريري 🩺",
+            origin: "مختبر الشفاء الأخضر 🇩🇿",
+          };
+          handleAddToCart(productToAdd, item.selectedWeight || item.weight, item.priceDZD || item.price, item.quantity || 1);
+          showToast("🛒 تم إضافة " + productToAdd.name + " إلى سلة التسوق بنجاح!");
+        }}
       />
 
       {/* Product Detail Modal Component */}
@@ -1767,9 +2005,7 @@ export default function StoreApp() {
       <SimpleRecipesModal
         isOpen={isSimpleRecipesOpen}
         onClose={() => setIsSimpleRecipesOpen(false)}
-        onAddProductsToCart={(queries) => {
-          showToast('🛒 تم إضافة المنتجات الموصى بها إلى السلة!');
-        }}
+        onAddProductsToCart={(queries, recipe) => handleAddRecipeProductsToCart(queries, recipe)}
         onSelectStoreSearch={(q) => {
           setSearchQuery(q);
           const el = document.getElementById("catalog-section");
@@ -1778,6 +2014,147 @@ export default function StoreApp() {
       />
 
       {/* Rich Icon-Based Footer Component */}
+      
+      {/* ============================================================================
+         VISITOR & PATIENT INTERACTIVE ONBOARDING GUIDE MODAL (COMPREHENSIVE ONBOARDING GUIDE)
+         ============================================================================ */}
+      {isVisitorGuideOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+          <div className="bg-slate-900 border-2 border-amber-500/60 rounded-3xl p-6 sm:p-8 max-w-4xl w-full space-y-6 shadow-2xl relative my-8 text-slate-100 max-h-[90vh] overflow-y-auto">
+            
+            {/* Modal Header */}
+            <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl p-2.5 bg-slate-950 border border-amber-500/40 rounded-2xl shadow-inner">📖</span>
+                <div>
+                  <h2 className="text-lg sm:text-2xl font-black text-amber-300">
+                    مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى 🇩🇿
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                    المرجع المعتمد للإبحار والاستفادة التامة من خدمات العطارة الاستشفائية والتشخيص الرقمي بالمنصة
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsVisitorGuideOpen(false)}
+                className="bg-slate-800 hover:bg-slate-700 text-amber-300 p-2 px-3 rounded-2xl text-xs sm:text-sm font-black cursor-pointer border border-slate-700 transition-all"
+              >
+                ✕ إغلاق
+              </button>
+            </div>
+
+            {/* Guide Content Sections */}
+            <div className="space-y-6 text-xs sm:text-sm leading-relaxed">
+              
+              {/* Section 1: Smart Herbalist Consultation */}
+              <div className="bg-slate-950/90 border border-amber-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="flex items-center gap-2 text-amber-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
+                  <span>🧙‍♂️</span>
+                  <h3>1. العطار الذكي والتشخيص السريري التفاعلي (66 تخصصاً استشفائياً)</h3>
+                </div>
+                <p className="text-slate-300">
+                  منظومة فحص سريري مؤتمتة بكتالوج تشخيصي يغطي 66 تخصصاً وطبعاً أبدانياً. تقوم الخدمة بتحليل الأعراض الشائعة والمزمنة، وتحديد طبع البدن السائد (حار، بارد، رطب، يابس، صفراوي، بلغمي)، ثم استخراج <strong>كراسة الشفاء السريرية الرقمية (A4 + QR)</strong> بالجرعات والوصفات المعتمدة وطريقة الاستخدام السليمة.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsVisitorGuideOpen(false);
+                      setIsSmartModalOpen(true);
+                    }}
+                    className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shadow cursor-pointer transition-all"
+                  >
+                    🩺 بدء التشخيص الفوري بـ العطار الذكي ➔
+                  </button>
+                </div>
+              </div>
+
+              {/* Section 2: 9 Body Systems Map */}
+              <div className="bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="flex items-center gap-2 text-emerald-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
+                  <span>🗺️</span>
+                  <h3>2. خريطة أجهزة البدن الـ 9 الكبرى للتصفية المباشرة (على سطر واحد أفقياً)</h3>
+                </div>
+                <p className="text-slate-300">
+                  شريط تفاعلي منظم يجمع كافة أجهزة الجسد الرئيسية التسعة (القلب والدورة الدموية، القولون والمعدة، الكلى والمسالك، العظام والمفاصل، الجلدية والتجميل، الشعر والفروة، صحة الأطفال، الأعصاب والذاكرة، والصحة الأنثوية). يعرض الأجهزة التسعة كاملة جنب إلى جنب بضغطات زر مباشرة لتصفية المنتجات والأعشاب المخصصة لكل عضو دون عناء.
+                </p>
+              </div>
+
+              {/* Section 3: Herbal Pharmacy Catalog */}
+              <div className="bg-slate-950/90 border border-teal-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="flex items-center gap-2 text-teal-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
+                  <span>🌿</span>
+                  <h3>3. صيدلية الأعشاب والكتالوج الرقمي الشامل (181 صنفاً معتمداً)</h3>
+                </div>
+                <p className="text-slate-300">
+                  كتالوج العطارة الاستشفائية مقسم إلى 7 أقسام كبرى: الخلطات والتركيبات الجاهزة الشافية، الأعشاب والنباتات الطبية والورقية، الزيوت المعصورة على البارد والهيدروسولات، الخل العضوي والمخمرات، المراهم والصابون وزبدة الطاقة، المواد الخام لمستلزمات التجميل، والأدلة والتركيبات الرقمية (PDF). يمكنك الفرز بحسب القسم أو بحسب طبع المادة العلاجية.
+                </p>
+              </div>
+
+              {/* Section 4: Simple Recipes & Home Remedies */}
+              <div className="bg-slate-950/90 border border-amber-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="flex items-center gap-2 text-amber-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
+                  <span>📖</span>
+                  <h3>4. دليل الوصفات والمجربات المنزلية السريعة (85 وصفة شفائية)</h3>
+                </div>
+                <p className="text-slate-300">
+                  مكتبة متكاملة للوصفات والمجربات المنزلية الآمنة مع أوزان ومقادير وطريقة تحضير واضحة (مثل التلبينة النبوية، إكسير السكنجبين الدافئ، قطارات العين والجيوب الأنفية، ووصفات التنحيف والتسمين). يتيح لك الدليل إضافة مكونات الوصفة مباشرة لسلة التسوق بضغطة زر.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsVisitorGuideOpen(false);
+                      setIsSimpleRecipesOpen(true);
+                    }}
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2 rounded-xl text-xs shadow cursor-pointer transition-all"
+                  >
+                    📖 تصفح كتاب الوصفات والمجربات السريعة ➔
+                  </button>
+                </div>
+              </div>
+
+              {/* Section 5: Smart Search Guide */}
+              <div className="bg-slate-950/90 border border-blue-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="flex items-center gap-2 text-blue-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
+                  <span>🔍</span>
+                  <h3>5. محرك البحث الذكي المرن والتطبيع التلقائي للمرادفات</h3>
+                </div>
+                <p className="text-slate-300">
+                  شريط البحث الرئيسي مزود بمحرك تطبيع واستيعاب للمرادفات الشعبية والسريرية. يمكنك البحث بأي عرض أو اسم شائع (مثل: <em>"تنحيف"</em>، <em>"تسمين"</em>، <em>"قولون"</em>، <em>"جرثومة"</em>، <em>"سندروس"</em>، <em>"بهمن"</em>، <em>"مفاصل"</em>) وسيقوم المحرك بفرز ومطابقة الأصناف المخصصة لها فوراً عبر كافة رفوف المتجر دون إظهار نتائج عشوائية غير مطابقة.
+                </p>
+              </div>
+
+              {/* Section 6: Guarantees & Shipping to 69 Wilayas */}
+              <div className="bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="flex items-center gap-2 text-emerald-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
+                  <span>🇩🇿</span>
+                  <h3>6. الضمانات الشاملة والتوصيل المباشر لـ 69 ولاية جزائرية</h3>
+                </div>
+                <p className="text-slate-300">
+                  نوفر خدمة الشحن السريع والتوصيل المباشر للمنزل والمكتب لجميع ولايات الجزائر الـ 69، مع <strong>حق المعاينة وفتح الطرد وفحصه مع موظف التوصيل قبل دفع المستحقات</strong>، وضمان النقاء والجودة 100% للأعشاب والزيوت المعصورة.
+                </p>
+              </div>
+
+            </div>
+
+            {/* Footer Close */}
+            <div className="pt-4 border-t border-slate-800 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setIsVisitorGuideOpen(false)}
+                className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs shadow-lg cursor-pointer transition-all"
+              >
+                فهمت ذلك، إغلاق الدليل والبدء بالتصفح ➔
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+
       <Footer isCartOpen={isCartOpen} />
     </div>
   );

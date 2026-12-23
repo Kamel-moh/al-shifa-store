@@ -73,7 +73,8 @@ export const CANONICAL_ALIASES: Record<string, string[]> = {
     "الخلطات والتركيبات الجاهزة",
     "خلطات",
     "تركيبات جاهزة",
-    "باقات"
+    "باقات",
+    "معاجين"
   ],
   "herbs": [
     "herbs",
@@ -114,8 +115,9 @@ export const CANONICAL_ALIASES: Record<string, string[]> = {
     "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "herbal ointments & soaps",
     "مراهم",
-    "صابون",
-    "زبدة"
+    "تراكيب",
+    "معاجين",
+    "صابون"
   ],
   "raw_materials": [
     "raw_materials",
@@ -158,20 +160,8 @@ export function isProductInCategory(product: any, targetCategory: string): boole
   const pCat = get_canonical_category(product.category || product.categorySlug || product.categoryId || product.type);
   if (pCat === targetCanon) return true;
   
-  // Strict check: if product has explicit primary category different from target, reject immediately
-  if (pCat && pCat !== "all" && pCat !== targetCanon) {
-    return false;
-  }
-  
-  if (Array.isArray(product.aliases)) {
-    for (const a of product.aliases) {
-      if (typeof a === "string") {
-        const aCanon = get_canonical_category(a);
-        if (aCanon === targetCanon && aCanon !== "all" && a === targetCanon) {
-          return true;
-        }
-      }
-    }
+  if (Array.isArray(product.aliases) && product.aliases.some((a: string) => get_canonical_category(a) === targetCanon)) {
+    return true;
   }
   return false;
 }
@@ -189,12 +179,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": "15 تركيبة وباقة متوفرة",
+    "badge": "30 تركيبة وباقة متوفرة",
     "color": "amber",
-    "productsCount": 28,
-    "productCount": 28,
-    "count": 28,
-    "itemsCount": 28,
+    "productsCount": 30,
+    "productCount": 30,
+    "count": 30,
+    "itemsCount": 30,
     "image": "/images/categories/ready-formulas.png",
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
@@ -247,12 +237,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الزيوت والهيدروسولات",
     "icon": "🫒",
     "subtitle": "زيوت على البارد، مقطرات الورد واللبان، وتوليفات مسخنة للباه والذاكرة والمفاصل",
-    "badge": "24 منتجاً متوفراً",
+    "badge": "25 زيت وهيدروسول متوفر",
     "color": "amber",
-    "productsCount": 24,
-    "productCount": 24,
-    "count": 24,
-    "itemsCount": 24,
+    "productsCount": 25,
+    "productCount": 25,
+    "count": 25,
+    "itemsCount": 25,
     "image": "/images/categories/oils-distilled.png",
     "imageUrl": "/images/categories/oils-distilled.png",
     "img": "/images/categories/oils-distilled.png",
@@ -282,12 +272,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخل العضوي والمخمرات",
     "icon": "🍎",
     "subtitle": "شراب السكنجبين الترياقي، الخل الملكي، والخل المعتق لفتح سدد الكبد وتطهير القولون",
-    "badge": "11 منتجاً متوفراً",
+    "badge": "12 خل ومخمر متوفر",
     "color": "rose",
-    "productsCount": 11,
-    "productCount": 11,
-    "count": 11,
-    "itemsCount": 11,
+    "productsCount": 12,
+    "productCount": 12,
+    "count": 12,
+    "itemsCount": 12,
     "image": "/images/categories/vinegar-fermented.png",
     "imageUrl": "/images/categories/vinegar-fermented.png",
     "img": "/images/categories/vinegar-fermented.png",
@@ -316,12 +306,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "المراهم والصابون",
     "icon": "🧼",
     "subtitle": "معاجين العكبر، زبدة الطاقة للرياضيين، مراهم الضرو والصدفية، وصابون الدلال السريري",
-    "badge": "37 منتجاً متوفراً",
+    "badge": "29 مرهم وصابون متوفر",
     "color": "teal",
-    "productsCount": 37,
-    "productCount": 37,
-    "count": 37,
-    "itemsCount": 37,
+    "productsCount": 29,
+    "productCount": 29,
+    "count": 29,
+    "itemsCount": 29,
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
@@ -449,9 +439,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
   ],
   "categoryName": "الخلطات والتركيبات الجاهزة",
   "arabicCategory": "الخلطات والتركيبات الجاهزة",
-  "image": "/images/products/snoring_bundle.png",
-  "imageUrl": "/images/products/snoring_bundle.png",
-  "img": "/images/products/snoring_bundle.png",
+  "image": "/images/categories/ready-formulas.png",
+  "imageUrl": "/images/categories/ready-formulas.png",
+  "img": "/images/categories/ready-formulas.png",
   "iconImage": "😴",
   "aliases": [
     "شخير",
@@ -502,9 +492,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
   ],
   "categoryName": "الخلطات والتركيبات الجاهزة",
   "arabicCategory": "الخلطات والتركيبات الجاهزة",
-  "image": "/images/products/male_libido_paste.png",
-  "imageUrl": "/images/products/male_libido_paste.png",
-  "img": "/images/products/male_libido_paste.png",
+  "image": "/images/categories/ready-formulas.png",
+  "imageUrl": "/images/categories/ready-formulas.png",
+  "img": "/images/categories/ready-formulas.png",
   "iconImage": "⚡",
   "aliases": [
     "انتصاب",
@@ -935,9 +925,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
     "arabicCategory": "الخلطات والتركيبات الجاهزة الشافية",
-    "image": "/images/products/memory_ghee_paste.png",
-    "imageUrl": "/images/products/memory_ghee_paste.png",
-    "img": "/images/products/memory_ghee_paste.png",
+    "image": "/images/products/ghee_honey_frankincense.png",
+    "imageUrl": "/images/products/ghee_honey_frankincense.png",
+    "img": "/images/products/ghee_honey_frankincense.png",
     "iconImage": "🥣",
     "aliases": [
       "معجون الذاكرة",
@@ -1348,6 +1338,62 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "ready_formulas"
     ]
   },
+  {
+    "id": "prod-rf-pcos-prolactin-bardaqosh",
+    "name": "كورس مستحلب البردقوش والقريص الملكي ومقطر الميرمية لتعديل الغدة النخامية وتخفيض البرولاكتين",
+    "arabicName": "كورس مستحلب البردقوش والقريص الملكي ومقطر الميرمية لتعديل الغدة النخامية وتخفيض البرولاكتين (المحور النخامي - المبيضي 🧠🌸)",
+    "category": "ready_formulas",
+    "categorySlug": "ready-formulas",
+    "categoryId": "ready_formulas",
+    "type": "ready_formulas",
+    "subcategory": "التركيبات النخامية الهرمونية",
+    "price": 1100,
+    "priceDZD": 1100,
+    "unit": "كورس تخصصي كامل (500غ)",
+    "stock": 50,
+    "stockStatus": "in_stock",
+    "inStock": true,
+    "temperament": "بارد رطب بلغمي بالمبيض والغدة (مذيب للتكيسات ومعدل للهرمونات الأنثوية)",
+    "salesCount": 245,
+    "rating": 4.98,
+    "description": "كورس سريري تخصصي وفق منهج الأستاذ بلال حمادي 2026 لتعديل نشاط الغدة النخامية (الغدة الأم)، تخفيض هرمون الحليب (Prolactin)، تذويب تكيسات المبايض، وتنظيم الدورة الشهرية. يتكون من مستحلب البردقوش والقريص الملكي الخالصة ومقطر الميرمية والبابونج المنظم للهرمونات.",
+    "badge": "تعديل النخامية والبرولاكتين 🧠🌸",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿 (الأستاذ بلال حمادي 2026)",
+    "benefits": [
+      "تعديل وتنشيط المحور النخامي-المبيضي (الغدة الأم) 🧠🌸",
+      "تخفيض نسبة هرمون الحليب (Prolactin) لمستواها الطبيعي بدون كيمياء",
+      "إذابة وتفكيك تكيسات المبايض المائية والبلغمية برفق",
+      "تنظيم الدورة الشهرية وتحفيز الإباضة والخصوبة الطبيعية",
+      "تسكين اضطرابات طنين الأذن والوسواس والرهاب الناتجة عن احتكاس بلغم النخامية"
+    ],
+    "safetyNotes": "يُشرب يومياً فنجان قبل الوجبات بـ 20 دقيقة. يُمنع تناوله عشوائياً بدون متابعة التحاليل الرقمية (Prolactin و TSH). يُفضل الجمع مع إكسير السكنجبين الدافئ على الريق لتفتيح سدد الكبد.",
+    "weightVariants": [
+      {
+        "weight": "كورس عادي (250غ)",
+        "price": 1100
+      },
+      {
+        "weight": "كورس مكثف مع المقطر (500غ)",
+        "price": 1900
+      }
+    ],
+    "categoryName": "الخلطات والتركيبات الجاهزة الشافية",
+    "arabicCategory": "الخلطات والتركيبات الجاهزة الشافية",
+    "image": "/images/products/bardaqosh_prolactin_course.png",
+    "imageUrl": "/images/products/bardaqosh_prolactin_course.png",
+    "img": "/images/products/bardaqosh_prolactin_course.png",
+    "iconImage": "🧠",
+    "aliases": [
+      "علاج الغدة النخامية",
+      "علاج البرولاكتين",
+      "هرمون الحليب",
+      "مستحلب البردقوش والقريص",
+      "مقطر الميرمية",
+      "pcos_prolactin",
+      "ready_formulas"
+    ]
+  },
+
   {
     "id": "prod-hammadi-hair-remover-whitening",
     "name": "مركب النشادر وزيت السعد لإزالة الشعر وتبييض البشرة",
@@ -6911,9 +6957,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/paste_propolis_pollen_royal.png",
-    "imageUrl": "/images/products/paste_propolis_pollen_royal.png",
-    "img": "/images/products/paste_propolis_pollen_royal.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -6964,9 +7010,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/paste_ghee_honey_frankincense.png",
-    "imageUrl": "/images/products/paste_ghee_honey_frankincense.png",
-    "img": "/images/products/paste_ghee_honey_frankincense.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7001,9 +7047,19 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "temperament": "معتدل مغذٍ ومسمن طبيعي للبدن",
     "salesCount": 120,
     "rating": 4.9,
-    "description": "طحينة اللوز الصافية الممزوجة بالعسل الجبلي الصافي لتغذية الأطفال والكبار وتسمين البدن.",
+    "description": "طحينة اللوز الصافية الممزوجة بحبوب البهمن والعسل الجبلي الصافي لتغذية الأطفال والكبار وتسمين البدن.",
     "badge": "",
     "origin": "الجزائر",
+    "aliases": [
+      "تسمين",
+      "التسمين",
+      "تسمين البدن",
+      "بهمن",
+      "حبوب البهمن",
+      "طحينة اللوز",
+      "ointments-soaps",
+      "formulations"
+    ],
     "benefits": [
       "تسمين البدن وتغذية الأعصاب",
       "تزويد الجسم بالطاقة والمعادن"
@@ -7123,9 +7179,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/powder_divine_dry_formula.png",
-    "imageUrl": "/images/products/powder_divine_dry_formula.png",
-    "img": "/images/products/powder_divine_dry_formula.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7388,9 +7444,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/bundle_tabrema_competitive.png",
-    "imageUrl": "/images/products/bundle_tabrema_competitive.png",
-    "img": "/images/products/bundle_tabrema_competitive.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7441,9 +7497,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/bundle_sidr_mashat_hair.png",
-    "imageUrl": "/images/products/bundle_sidr_mashat_hair.png",
-    "img": "/images/products/bundle_sidr_mashat_hair.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7494,9 +7550,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/bundle_licorice_whitening.png",
-    "imageUrl": "/images/products/bundle_licorice_whitening.png",
-    "img": "/images/products/bundle_licorice_whitening.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7706,9 +7762,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/paste_liver_detox_triyaq.png",
-    "imageUrl": "/images/products/paste_liver_detox_triyaq.png",
-    "img": "/images/products/paste_liver_detox_triyaq.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -7759,9 +7815,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/powder_colon_five_herbs.png",
-    "imageUrl": "/images/products/powder_colon_five_herbs.png",
-    "img": "/images/products/powder_colon_five_herbs.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -8130,9 +8186,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/paste_immunity_triplet_blackseed.png",
-    "imageUrl": "/images/products/paste_immunity_triplet_blackseed.png",
-    "img": "/images/products/paste_immunity_triplet_blackseed.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -8183,9 +8239,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/powder_yellow_bile_cooling.png",
-    "imageUrl": "/images/products/powder_yellow_bile_cooling.png",
-    "img": "/images/products/powder_yellow_bile_cooling.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -8236,9 +8292,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/bundle_joint_therapy_complete.png",
-    "imageUrl": "/images/products/bundle_joint_therapy_complete.png",
-    "img": "/images/products/bundle_joint_therapy_complete.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "🧼",
@@ -9721,9 +9777,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
     "arabicCategory": "المراهم والصابون",
-    "image": "/images/products/talbina_barley_royal_nuts.png",
-    "imageUrl": "/images/products/talbina_barley_royal_nuts.png",
-    "img": "/images/products/talbina_barley_royal_nuts.png",
+    "image": "/images/categories/ointments-soaps.png",
+    "imageUrl": "/images/categories/ointments-soaps.png",
+    "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
     "aliases": [
       "تلبينة",
@@ -9735,6 +9791,169 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "prod-talbina-barley-nuts"
     ]
   }
+,
+{
+  "id": "prod-vneg-propolis-vinegar-elixir",
+  "name": "إكسير العكبر والخل العضوي الترياقي (الشافي للحلق والغسول المطهر للنساء)",
+  "arabicName": "إكسير العكبر والخل العضوي الترياقي (الشافي للحلق والغسول المطهر للنساء)",
+  "category": "vinegar",
+  "categorySlug": "vinegar",
+  "categoryId": "vinegar",
+  "type": "vinegar",
+  "price": 2800,
+  "priceDZD": 2800,
+  "unit": "قارورة زجاجية معقمة (250مل)",
+  "stock": 50,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس مضاد للعفونة والالتهابات والعدوى الفطرية والبكتيرية",
+  "salesCount": 65,
+  "rating": 5.0,
+  "badge": "مستحضر ترياقي ثنائي الاستخدام 🌿💧",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "description": "مستحضر ترياقي خالص مصنع من الخل العضوي (خل التفاح/التمر) مع العكبر الصمغي (البروبوليس) والعسل المعتق دون إضافة أي نقطة ماء. يعمل كمشروب مطهر للحلق واللوزتين والرئة، وكغسول موضعياً للنساء لداء المشعرات (داء الشعيرات) والتهابات المهبل.",
+  "benefits": [
+    "علاج التهابات الحلق، البلعوم، الفم، اللوزتين، والمجاري التنفسية والرئة",
+    "غسول مطهر موضعياً للنساء لعلاج داء المشعرات (داء الشعيرات) والفطريات الرحمية",
+    "رفع المناعة الذاتية وتطهير الجهاز الهضمي والبولي من الجراثيم"
+  ],
+  "safetyNotes": "ممنوع إضافة الماء للمستحضر أثناء الحفظ. للشرب: 10 قطرات للأطفال حتى نصف فنجان للكبار 3 مرات بعد الأكل. للغسول النسائي: يُخفف بالماء الدافئ عند الاستعمال الموضعي.",
+  "weightVariants": [
+    {
+      "weight": "250مل",
+      "price": 2800
+    },
+    {
+      "weight": "500مل",
+      "price": 4800
+    }
+  ],
+  "symptoms": [
+    "التهاب الحلق",
+    "اللوزتين",
+    "داء المشعرات",
+    "التهاب المهبل",
+    "فطريات الرحم",
+    "التهاب الرئة",
+    "العكبر والخل",
+    "الشعيرات"
+  ]
+},
+{
+  "id": "prod-rf-slimming-detox-hormone-blend",
+  "name": "توليفة التخسيس والتنحيف والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
+  "arabicName": "توليفة التخسيس والتنحيف والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 3800,
+  "priceDZD": 3800,
+  "unit": "عبوة موزونة (250غ / كبسولات موزونة)",
+  "stock": 40,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس قاطع للبلغم المادي ومذوب للدهون ومذيب للسدد",
+  "salesCount": 88,
+  "rating": 5.0,
+  "badge": "توليفة سرية لحرق الدهون وتنظيم الهرمونات 🌿💃",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "description": "توليفة سرية موزونة بمسحوق السندروس الطبيعي و13 عشبة وبذرة استشفائية (الكزبرة، اللومي، المليسة، الكركديه، البابونج، الزعتر، الميرمية، النعناع، بذور الفجل، حب الرشاد، الكتان، القرفة، الشومر). تُنكل الوزن حتى 8 كغ شهرياً، وتصرف الدهون المستعصية للتنحيف وتخسيس الوزن، وتنظم الغدد الصماء والخصوبة لدى المرأة.",
+  "benefits": [
+    "حرق الدهون المستعصية وكشط البلغم وتصريف السموم (ديتوكس شامل)",
+    "تعديل المزاج الأخلاطي وتنظيم الغدد والدورة الشهرية وتحفيز الإباضة والخصوبة",
+    "طرد غازات القولون، تسكين الأعصاب، وتعديل الشهية المفرطة"
+  ],
+  "safetyNotes": "تؤخذ كبسولتان (أو ملعقة صغيرة من السفوف الناعم) قبل الوجبة بـ 30 دقيقة وبعد الوجبة بـ 30 دقيقة مع كوب ماء دافئ أو إكسير السكنجبين.",
+  "weightVariants": [
+    {
+      "weight": "250غ",
+      "price": 3800
+    },
+    {
+      "weight": "500غ",
+      "price": 5800
+    }
+  ],
+  "aliases": [
+    "التنحيف",
+    "تنحيف",
+    "التخسيس",
+    "تخسيس",
+    "سندروس",
+    "السندروس",
+    "كبسولات التنحيف",
+    "عشبة التنحيف",
+    "إنقاص الوزن",
+    "حرق الدهون",
+    "الرشاقة",
+    "ديتوكس",
+    "ready_formulas"
+  ],
+  "symptoms": [
+    "التنحيف",
+    "تنحيف",
+    "التخسيس",
+    "تخسيس",
+    "حرق الدهون",
+    "إنقاص الوزن",
+    "الديتوكس",
+    "تنظيم الهرمونات",
+    "تكيس المبايض",
+    "تهدئة الأعصاب",
+    "الرشاقة",
+    "سندروس"
+  ]
+},
+{
+  "id": "prod-oil-dreams-hair-growth-extract",
+  "name": "مركب زيت الأحلام الاستخلاصي المقوي والمنبت للشعر (الكيراتين الطبيعي والترياق الشامل للفروة)",
+  "arabicName": "مركب زيت الأحلام الاستخلاصي المقوي والمنبت للشعر (الكيراتين الطبيعي والترياق الشامل للفروة)",
+  "category": "oils",
+  "categorySlug": "oils",
+  "categoryId": "oils",
+  "type": "oils",
+  "price": 3200,
+  "priceDZD": 3200,
+  "unit": "عبوة زجاجية فاخرة (250مل مع قطارة)",
+  "stock": 45,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "معتدل معالج للجلدة ومغذٍ للبصيلات ومفتح للمسامات",
+  "salesCount": 95,
+  "rating": 5.0,
+  "badge": "مركب زيت الأحلام الشامل للشعر 💆‍♀️✨",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "description": "مركب استخلاصي تساعي فاخر مستخلص من مستخلصات الأملج والكركديه والخواجوا في جوز الهند والسمسم، الممزوجة بزيوت القرع والجوز والبطيخ الأحمر والبابونج والجوجوبا واللوز الحلو والمحلب مع الميرستات المعزز للنفاذ السريع وفيتامين E وعطر اللافندر والزنبق. يوقف التساقط، ينبت الشعر، يعالج الإكزيما والثعلبة والصدفية والقشرة، ويعمل ككيراتين طبيعي للشعر المجعد.",
+  "benefits": [
+    "إيقاف تساقط الشعر وإنبات البصيلات وتطويل الشعر بسرعة عجيبة",
+    "علاج القشرة، الإكزيما، الثعلبة، الصدفية، وفطريات فروة الرأس",
+    "تنعيم وتطريّة الشعر المجعد والكيرلي ككيراتين طبيعي وتلوينه وتغغذية البصيلات"
+  ],
+  "safetyNotes": "يُدهن به فروة الرأس والشعر مرتين إلى ثلاث مرات أسبوعياً مع التدليك الدائري الخفيف وتغطية الشعر بساتر دافئ لمدة ساعة قبل الغسل.",
+  "weightVariants": [
+    {
+      "weight": "250مل",
+      "price": 3200
+    },
+    {
+      "weight": "500مل",
+      "price": 5400
+    }
+  ],
+  "symptoms": [
+    "زيت الأحلام",
+    "تساقط الشعر",
+    "إنبات الشعر",
+    "الثعلبة",
+    "الصدفية",
+    "القشرة",
+    "كيراتين طبيعي",
+    "تطويل الشعر",
+    "الأملج",
+    "الخواجوا"
+  ]
+}
 ];
 
 function makeSmartArray<T extends Record<string, any>>(arr: T[]): T[] {
