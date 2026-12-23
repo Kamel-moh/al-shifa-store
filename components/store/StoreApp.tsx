@@ -1984,7 +1984,6 @@ export default function StoreApp() {
         <ProductDetailModal
           product={selectedProduct}
           isOpen={Boolean(selectedProduct)}
-          initialTab={selectedProductTab}
           onClose={() => setSelectedProduct(null)}
           onAddToCart={(p, weight, price) => {
             handleAddToCart(p, weight, price);
