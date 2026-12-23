@@ -1986,8 +1986,8 @@ export default function StoreApp() {
           isOpen={Boolean(selectedProduct)}
           initialTab={selectedProductTab}
           onClose={() => setSelectedProduct(null)}
-          onAddToCart={(p, weight, price, qty) => {
-            handleAddToCart(p, weight, price, qty);
+          onAddToCart={(p, weight, price) => {
+            handleAddToCart(p, weight, price);
             setSelectedProduct(null);
           }}
           onQuickOrder={(p, w, pr, qty) => {
