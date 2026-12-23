@@ -7060,7 +7060,18 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "حبوب البهمن",
       "طحينة اللوز",
       "ointments-soaps",
-      "formulations"
+      "formulations",
+      "🧼",
+      "المراهم والصابون",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
     ],
     "benefits": [
       "تسمين البدن وتغذية الأعصاب",
@@ -7078,21 +7089,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
-    "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": [
-      "🧼",
-      "المراهم والصابون",
-      "ointments-soaps",
-      "Herbal Ointments & Soaps",
-      "soaps-ointments",
-      "ointments_soaps",
-      "تراكيب",
-      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-      "formulations",
-      "مراهم",
-      "صابون",
-      "معاجين"
-    ]
+    "iconImage": "/images/categories/ointments-soaps.png"
   },
   {
     "id": "prod-peanut-honey-protein",
