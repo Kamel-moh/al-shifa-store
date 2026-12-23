@@ -6,6 +6,7 @@ export interface SimpleRecipe {
   category: string;
   badge: string;
   icon: string;
+  presetId?: string;
   symptoms: string[];
   prepTime: string;
   difficulty: string;
