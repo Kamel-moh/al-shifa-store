@@ -29,6 +29,7 @@ export interface StoreProduct {
   badge?: string;
   origin?: string;
   benefits?: string[];
+  symptoms?: string[];
   safetyNotes?: string;
   weightVariants?: WeightVariant[];
   categoryName?: string;
@@ -38,6 +39,7 @@ export interface StoreProduct {
   img?: string;
   iconImage?: string;
   aliases?: string[];
+  [key: string]: any;
 }
 
 export interface StoreCategory {
