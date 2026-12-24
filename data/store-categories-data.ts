@@ -1,3 +1,5 @@
+"use client";
+
 export interface WeightVariant {
   weight: string;
   price: number;
@@ -29,6 +31,7 @@ export interface StoreProduct {
   badge?: string;
   origin?: string;
   benefits?: string[];
+  symptoms?: string[];
   safetyNotes?: string;
   weightVariants?: WeightVariant[];
   categoryName?: string;
@@ -38,6 +41,7 @@ export interface StoreProduct {
   img?: string;
   iconImage?: string;
   aliases?: string[];
+  [key: string]: any;
 }
 
 export interface StoreCategory {
@@ -71,13 +75,10 @@ export const CANONICAL_ALIASES: Record<string, string[]> = {
     "ready_formulas_category",
     "الخلطات والتركيبات الجاهزة الشافية",
     "الخلطات والتركيبات الجاهزة",
-    "التركيبات الجاهزة",
-    "خلطات جاهزة",
-    "تركيبات جاهزة",
-    "باقات شفائية",
-    "باقات جاهزة",
     "خلطات",
-    "باقات"
+    "تركيبات جاهزة",
+    "باقات",
+    "معاجين"
   ],
   "herbs": [
     "herbs",
@@ -182,12 +183,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": "34 تركيبة وباقة متوفرة",
+    "badge": "30 تركيبة وباقة متوفرة",
     "color": "amber",
-    "productsCount": 34,
-    "productCount": 34,
-    "count": 34,
-    "itemsCount": 34,
+    "productsCount": 30,
+    "productCount": 30,
+    "count": 30,
+    "itemsCount": 30,
     "image": "/images/categories/ready-formulas.png",
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
@@ -408,112 +409,6 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
 ];
 
 const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
-  {
-    "id": "prod-rf-green-healing-detox-bundle",
-    "name": "باقة خلطة 'الشفاء الأخضر' للتطهير البيولوجي وإدمان السموم والكحول",
-    "arabicName": "باقة خلطة 'الشفاء الأخضر' للتطهير البيولوجي وإدمان السموم والكحول",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
-    "categoryId": "ready_formulas",
-    "type": "ready_formulas",
-    "price": 3400,
-    "priceDZD": 3400,
-    "unit": "طقم مكتمل (10 أعشاب موزونة 500غ + إكسير السكنجبين + معجون الترياق)",
-    "stock": 35,
-    "stockStatus": "in_stock",
-    "inStock": true,
-    "temperament": "حار يابس قاطع لسموم المخدرات ومجدد لخلايا الكبد والدماغ",
-    "salesCount": 95,
-    "rating": 4.95,
-    "description": "باقة ترياقية مكتملة مخصصة للتطهير البيولوجي الشامل وتنقية الدم والكبد والدماغ من رواسب المواد المخدرة والكحول وتراكم الفضول السمية. تضم 10 أعشاب طبية (حبة البركة، شوك الحليب، المليسة، الهندباء، القراص...) مع إكسير السكنجبين الدافئ ومعجون الترياق الأعظم.",
-    "badge": "بروتوكول التطهير البيولوجي 🌿🧠",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "تنقية الدم والكبد والدماغ من رواسب الكحول والمواد المخدرة",
-      "تجديد خلايا الكبد التالفة وتنشيط إنزيمات التطهير البيولوجي",
-      "موازنة كيمياء خلايا الدماغ وتهدئة الأعصاب وتخفيف تشنجات الانسحاب"
-    ],
-    "safetyNotes": "شرب إكسير السكنجبين الدافئ صباحاً على الريق لتفتيح سدد الكبد والنخامية.",
-    "weightVariants": [
-      {
-        "weight": "طقم مكتمل",
-        "price": 3400
-      }
-    ],
-    "symptoms": [
-      "إدمان المخدرات",
-      "إدمان الكحول",
-      "تطهير بيولوجي",
-      "سموم الكبد",
-      "الشفاء الأخضر",
-      "كبد دماغي",
-      "شوك الحليب",
-      "ديتوكس"
-    ],
-    "aliases": [
-      "إدمان",
-      "المخدرات",
-      "الكحول",
-      "ديتوكس",
-      "الشفاء الأخضر",
-      "تطهير الكبد",
-      "ready_formulas"
-    ]
-  },
-  {
-    "id": "prod-rf-path-to-freedom-smoking-bundle",
-    "name": "باقة خلطة 'طريق الخلاص' للإقلاع عن التدخين وتطهير النيكوتين والقطران",
-    "arabicName": "باقة خلطة 'طريق الخلاص' للإقلاع عن التدخين وتطهير النيكوتين والقطران",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
-    "categoryId": "ready_formulas",
-    "type": "ready_formulas",
-    "price": 3200,
-    "priceDZD": 3200,
-    "unit": "طقم مكتمل (12 عشبة 500غ + عبوة الجنجل المسائية + شاي حشيشة السعال)",
-    "stock": 40,
-    "stockStatus": "in_stock",
-    "inStock": true,
-    "temperament": "حار يابس قاطع لسموم النيكوتين ومطهر للشعيبات الرئوية",
-    "salesCount": 110,
-    "rating": 4.92,
-    "description": "باقة تخصصية ترياقية للإقلاع التام عن التدخين والشيشة وطرد سموم النيكوتين والقطران وتصفية الشعب الهوائية. تحتوي على 12 عشبة طبية مصحوبة بعبوة عشبة الجنجل المهدئة المسائية وشاي حشيشة السعال ومسحوق المليسة والزعتر للمضغ الجاف.",
-    "badge": "بروتوكول الإقلاع عن التدخين 🚭",
-    "origin": "مختبر الشفاء الأخضر 🇩🇿",
-    "benefits": [
-      "قطع الرغبة الملحة في النيكوتين وتغيير طعم التبغ بالفم",
-      "تنظيف الرئتين والشعب الهوائية من القطران والترسبات السمية",
-      "تهدئة التوتر وأرق الانسحاب المباشر ومساعدة الدماغ على الاسترخاء المسائي"
-    ],
-    "safetyNotes": "حفظ عشبة الجنجل للجرعة المسائية فقط لمنع النعاس نهاراً.",
-    "weightVariants": [
-      {
-        "weight": "طقم مكتمل",
-        "price": 3200
-      }
-    ],
-    "symptoms": [
-      "إدمان التدخين",
-      "إدمان النيكوتين",
-      "قطران الرئة",
-      "السجائر والشيشة",
-      "أرق الانسحاب",
-      "حشيشة السعال",
-      "عشبة الجنجل",
-      "طريق الخلاص"
-    ],
-    "aliases": [
-      "تدخين",
-      "التدخين",
-      "إقلاع",
-      "نيكوتين",
-      "قطران",
-      "سجائر",
-      "شيشة",
-      "طريق الخلاص",
-      "ready_formulas"
-    ]
-  },
 {
   "id": "prod-rf-snoring-oil-tea-bundle",
   "name": "باقة قطارة الشخير الزيتية وتوليفة الشاي المنقي التنفسي",
@@ -560,7 +455,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "صوت النوم",
     "قطارة الشخير",
     "شاي الشخير",
-    "vinegar"
+    "ready_formulas"
   ]
 },
 {
@@ -614,7 +509,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "تروية ذكورية",
     "قوة ذكورية",
     "معجون الجنسنج",
-    "vinegar"
+    "ready_formulas"
   ]
 },
 {
@@ -6092,10 +5987,10 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "id": "prod-digestive-ferment",
     "name": "شراب السكنجبين الترياقي (بالعسل والخل)",
     "arabicName": "شراب السكنجبين الترياقي (بالعسل والخل)",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "category": "vinegar",
+    "categorySlug": "vinegar-fermented",
     "categoryId": "vinegar",
-    "type": "ready_formulas",
+    "type": "vinegar",
     "subcategory": "عام",
     "price": 1800,
     "priceDZD": 1800,
@@ -6130,16 +6025,27 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/vinegar-fermented.png",
     "img": "/images/categories/vinegar-fermented.png",
     "iconImage": "/images/categories/vinegar-fermented.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "الخل العضوي والمخمرات",
+      "vinegar_fermented",
+      "🍎",
+      "vinegar",
+      "الخل العضوي والمخمرات الطبيعية",
+      "vinegar-fermented",
+      "Organic Vinegar & Ferments",
+      "مخمرات",
+      "vinegars-ferments",
+      "خل"
+    ]
   },
   {
     "id": "prod-skanjabin-garlic",
     "name": "إكسير السكنجبين بخل الثوم والماء الدافئ",
     "arabicName": "إكسير السكنجبين بخل الثوم والماء الدافئ",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "category": "vinegar",
+    "categorySlug": "vinegar-fermented",
     "categoryId": "vinegar",
-    "type": "ready_formulas",
+    "type": "vinegar",
     "subcategory": "عام",
     "price": 1900,
     "priceDZD": 1900,
@@ -6170,7 +6076,18 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/vinegar-fermented.png",
     "img": "/images/categories/vinegar-fermented.png",
     "iconImage": "/images/categories/vinegar-fermented.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "الخل العضوي والمخمرات",
+      "vinegar_fermented",
+      "🍎",
+      "vinegar",
+      "الخل العضوي والمخمرات الطبيعية",
+      "vinegar-fermented",
+      "Organic Vinegar & Ferments",
+      "مخمرات",
+      "vinegars-ferments",
+      "خل"
+    ]
   },
   {
     "id": "prod-royal-aged-vinegar",
@@ -6431,10 +6348,10 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "id": "prod-skanjabin-squill",
     "name": "شراب سكنجبين العنصل الترياقي",
     "arabicName": "شراب سكنجبين العنصل الترياقي",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "category": "vinegar",
+    "categorySlug": "vinegar-fermented",
     "categoryId": "vinegar",
-    "type": "ready_formulas",
+    "type": "vinegar",
     "subcategory": "عام",
     "price": 2600,
     "priceDZD": 2600,
@@ -6465,7 +6382,18 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/vinegar-fermented.png",
     "img": "/images/categories/vinegar-fermented.png",
     "iconImage": "/images/categories/vinegar-fermented.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "الخل العضوي والمخمرات",
+      "vinegar_fermented",
+      "🍎",
+      "vinegar",
+      "الخل العضوي والمخمرات الطبيعية",
+      "vinegar-fermented",
+      "Organic Vinegar & Ferments",
+      "مخمرات",
+      "vinegars-ferments",
+      "خل"
+    ]
   },
   {
     "id": "prod-ferment-pickled-turmeric",
@@ -7004,9 +6932,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "name": "معجون العكبر الملكي بطلع النخل",
     "arabicName": "معجون العكبر الملكي بطلع النخل",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 4500,
     "priceDZD": 4500,
@@ -7037,16 +6965,29 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-ghee-honey-frankincense-paste",
     "name": "معجون السمن والعسل واللبان للذاكرة",
     "arabicName": "معجون السمن والعسل واللبان للذاكرة",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 3800,
     "priceDZD": 3800,
@@ -7077,7 +7018,20 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-almond-honey-tahini",
@@ -7097,29 +7051,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "temperament": "معتدل مغذٍ ومسمن طبيعي للبدن",
     "salesCount": 120,
     "rating": 4.9,
-    "description": "طحينة اللوز الصافية الممزوجة بحبوب البهمن والعسل الجبلي الصافي لتغذية الأطفال والكبار وتسمين البدن.",
+    "description": "طحينة اللوز الصافية الممزوجة بالعسل الجبلي الصافي لتغذية الأطفال والكبار وتسمين البدن.",
     "badge": "",
     "origin": "الجزائر",
-    "aliases": [
-      "تسمين",
-      "التسمين",
-      "تسمين البدن",
-      "بهمن",
-      "حبوب البهمن",
-      "طحينة اللوز",
-      "ointments-soaps",
-      "formulations",
-      "🧼",
-      "المراهم والصابون",
-      "Herbal Ointments & Soaps",
-      "soaps-ointments",
-      "ointments_soaps",
-      "تراكيب",
-      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-      "مراهم",
-      "صابون",
-      "معاجين"
-    ],
     "benefits": [
       "تسمين البدن وتغذية الأعصاب",
       "تزويد الجسم بالطاقة والمعادن"
@@ -7136,7 +7070,21 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
-    "iconImage": "/images/categories/ointments-soaps.png"
+    "iconImage": "/images/categories/ointments-soaps.png",
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-peanut-honey-protein",
@@ -7196,9 +7144,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "name": "سفوف الدواء الإلهي الجاف (خالي من العسل)",
     "arabicName": "سفوف الدواء الإلهي الجاف (خالي من العسل)",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 2500,
     "priceDZD": 2500,
@@ -7229,7 +7177,20 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-licorice-soap",
@@ -7448,9 +7409,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "name": "باك تبريمة العروس المغربية التنافسي",
     "arabicName": "باك تبريمة العروس المغربية التنافسي",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 3200,
     "priceDZD": 3200,
@@ -7481,16 +7442,29 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-zang-bundle-hair",
     "name": "باك السدر والمشاط الأحمر المكثف",
     "arabicName": "باك السدر والمشاط الأحمر المكثف",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 2900,
     "priceDZD": 2900,
@@ -7521,16 +7495,29 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-zang-bundle-licorice",
     "name": "باقة عرق السوس للتفتيح الثلاثية",
     "arabicName": "باقة عرق السوس للتفتيح الثلاثية",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 2700,
     "priceDZD": 2700,
@@ -7561,7 +7548,20 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-varicose-salve",
@@ -7727,9 +7727,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "name": "معجون الترياق الأعظم لتنقية الكبد",
     "arabicName": "معجون الترياق الأعظم لتنقية الكبد",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 3900,
     "priceDZD": 3900,
@@ -7760,16 +7760,29 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-colon-herbal-powder",
     "name": "سفوف الأعشاب الخماسي للقولون العصبي",
     "arabicName": "سفوف الأعشاب الخماسي للقولون العصبي",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 2100,
     "priceDZD": 2100,
@@ -7800,7 +7813,20 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-dhrow-olive-soap",
@@ -8125,9 +8151,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "name": "معجون المناعة الثلاثي بالعسل والبركة",
     "arabicName": "معجون المناعة الثلاثي بالعسل والبركة",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 3200,
     "priceDZD": 3200,
@@ -8158,16 +8184,29 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-yellow-bile-powder",
     "name": "سفوف تبريد الصفراء وتصفية الدم",
     "arabicName": "سفوف تبريد الصفراء وتصفية الدم",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 1900,
     "priceDZD": 1900,
@@ -8198,16 +8237,29 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "prod-joint-complete-bundle",
     "name": "باك التشفية المكتمل للمفاصل والركب",
     "arabicName": "باك التشفية المكتمل للمفاصل والركب",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "عام",
     "price": 4900,
     "priceDZD": 4900,
@@ -8238,7 +8290,20 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "🧼",
+      "المراهم والصابون",
+      "ointments-soaps",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "formulations",
+      "مراهم",
+      "صابون",
+      "معاجين"
+    ]
   },
   {
     "id": "rm-btms-cream-base",
@@ -9668,9 +9733,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "name": "تلبينة الشعير الملكية بحليب البقر والمكسرات والزبيب (500غ)",
     "arabicName": "تلبينة الشعير الملكية بحليب البقر والمكسرات والزبيب (500غ)",
     "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "categorySlug": "ointments-soaps",
     "categoryId": "formulations",
-    "type": "ready_formulas",
+    "type": "formulations",
     "subcategory": "معاجين وتراكيب غذائية",
     "price": 950,
     "priceDZD": 950,
@@ -9710,7 +9775,15 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
     "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
+    "aliases": [
+      "تلبينة",
+      "التلبينة",
+      "تلبينة الشعير",
+      "شعير",
+      "تلبينة المكسرات",
+      "تلبينة الكلى",
+      "prod-talbina-barley-nuts"
+    ]
   }
 ,
 {
@@ -9762,12 +9835,12 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
 },
 {
   "id": "prod-rf-slimming-detox-hormone-blend",
-  "name": "توليفة التخسيس والتنحيف والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
-  "arabicName": "توليفة التخسيس والتنحيف والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
-  "category": "vinegar",
+  "name": "توليفة التخسيس والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
+  "arabicName": "توليفة التخسيس والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
+  "category": "ready_formulas",
   "categorySlug": "ready-formulas",
-  "categoryId": "vinegar",
-  "type": "vinegar",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
   "price": 3800,
   "priceDZD": 3800,
   "unit": "عبوة موزونة (250غ / كبسولات موزونة)",
@@ -9779,7 +9852,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
   "rating": 5.0,
   "badge": "توليفة سرية لحرق الدهون وتنظيم الهرمونات 🌿💃",
   "origin": "مختبر الشفاء الأخضر 🇩🇿",
-  "description": "توليفة سرية موزونة بمسحوق السندروس الطبيعي و13 عشبة وبذرة استشفائية (الكزبرة، اللومي، المليسة، الكركديه، البابونج، الزعتر، الميرمية، النعناع، بذور الفجل، حب الرشاد، الكتان، القرفة، الشومر). تُنكل الوزن حتى 8 كغ شهرياً، وتصرف الدهون المستعصية للتنحيف وتخسيس الوزن، وتنظم الغدد الصماء والخصوبة لدى المرأة.",
+  "description": "توليفة سرية موزونة من 13 عشبة وبذرة استشفائية (الكزبرة، اللومي، المليسة، الكركديه، البابونج، الزعتر، الميرمية، النعناع، بذور الفجل، حب الرشاد، الكتان، القرفة، الشومر). تُنكل الوزن حتى 8 كغ شهرياً، وتصرف الدهون المستعصية، وتنظم الغدد الصماء والخصوبة لدى المرأة.",
   "benefits": [
     "حرق الدهون المستعصية وكشط البلغم وتصريف السموم (ديتوكس شامل)",
     "تعديل المزاج الأخلاطي وتنظيم الغدد والدورة الشهرية وتحفيز الإباضة والخصوبة",
@@ -9796,34 +9869,15 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "price": 5800
     }
   ],
-  "aliases": [
-    "التنحيف",
-    "تنحيف",
-    "التخسيس",
-    "تخسيس",
-    "سندروس",
-    "السندروس",
-    "كبسولات التنحيف",
-    "عشبة التنحيف",
-    "إنقاص الوزن",
-    "حرق الدهون",
-    "الرشاقة",
-    "ديتوكس",
-    "vinegar"
-  ],
   "symptoms": [
-    "التنحيف",
-    "تنحيف",
     "التخسيس",
-    "تخسيس",
     "حرق الدهون",
     "إنقاص الوزن",
     "الديتوكس",
     "تنظيم الهرمونات",
     "تكيس المبايض",
     "تهدئة الأعصاب",
-    "الرشاقة",
-    "سندروس"
+    "الرشاقة"
   ]
 },
 {
