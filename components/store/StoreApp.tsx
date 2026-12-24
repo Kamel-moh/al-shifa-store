@@ -372,8 +372,6 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🛡️",
     desc: "مناعة الأطفال، التوحد، الربو، اللوزتين، الإعياء، والذئبة الحمراء",
     diseases: [
-      { id: "addiction_substance_detox", title: "تطهير إدمان المخدرات والكحول والتطهير البيولوجي الكبدي الدماغي", humoralNote: "احتباس سموم وفضول ركامية بالدم والكبد والدماغ", queryKeywords: ["إدمان", "ادمان", "مخدرات", "كحول", "سموم", "ديتوكس", "الشفاء الأخضر", "كبد دماغي", "حبة البركة", "شوك الحليب"] },
-      { id: "addiction_smoking_detox", title: "تطهير الرئة وتمرير القطران وإعفاء إدمان التدخين والنيكوتين", humoralNote: "ترسب بلغم قطراني بالشعيبات الرئوية وتوتر عصبي", queryKeywords: ["تدخين", "التدخين", "إقلاع", "نيكوتين", "قطران", "سجائر", "سجاير", "شيشة", "حشيشة السعال", "جنجل", "طريق الخلاص"] },
       { id: "children_immunity", title: "ضعف مناعة الأطفال وفقدان الشهية والنمو", humoralNote: "ضعف الحرارة الغريزية والهضم الصبياني", queryKeywords: ["مناعة أطفال", "شهية", "نمو", "أطفال"] },
       { id: "autism_adhd", title: "التوحد وفرط الحركة وتشتت الانتباه وتسمم المعادن", humoralNote: "تراكم سموم وفضول على محور الدماغ والأمعاء", queryKeywords: ["توحد", "التوحد", "فرط حركة", "تشتت", "تسمم معادن", "أوتيزم"] },
       { id: "asthma_respiratory", title: "حساسية الصدر والربو وضيق التنفس", humoralNote: "بلغم لزج يضيق الشعيبات الهوائية", queryKeywords: ["ربو", "صدر", "حساسية", "ضيق تنفس"] },
@@ -652,7 +650,6 @@ export default function StoreApp() {
       let matchDiseaseKeyword = false;
       if (q !== "") {
         const isCancerQuery = q.includes("سرطان") || q.includes("ورم") || q.includes("أورام") || q.includes("اورام") || q.includes("تكتل") || q.includes("تكتلات");
-        const isAddictionQuery = q.includes("إدمان") || q.includes("ادمان") || q.includes("تدخين") || q.includes("التدخين") || q.includes("مخدر") || q.includes("المخدرات") || q.includes("نيكوتين") || q.includes("قطران") || q.includes("سجائر") || q.includes("سجاير") || q.includes("طريق الخلاص") || q.includes("الشفاء الأخضر");
         for (const sys of BODY_SYSTEMS_LIST) {
           for (const dis of sys.diseases) {
             const isDisMatched = (dis.id === "cancer_tumors" && isCancerQuery) || 
@@ -666,10 +663,6 @@ export default function StoreApp() {
                 break;
               }
               const pId = product.id || "";
-              if (isAddictionQuery && (pId.includes("addiction") || pId.includes("tussilago") || pId.includes("detox") || pId.includes("green-healing") || pId.includes("path-to-freedom"))) {
-                matchDiseaseKeyword = true;
-                break;
-              }
               if (pId.includes("master") || pId.includes("triyaq") || pId.includes("mumiya") || pId.includes("skanjabin") || pId.includes("propolis") || pId.includes("safoof") || pId.includes("oil") || pId.includes("bundle") || pId.includes("powder") || pId.includes("paste")) {
                 matchDiseaseKeyword = true;
                 break;
@@ -1993,11 +1986,11 @@ export default function StoreApp() {
           isOpen={Boolean(selectedProduct)}
           initialTab={selectedProductTab}
           onClose={() => setSelectedProduct(null)}
-          onAddToCart={(p, weight, price, qty) => {
+          onAddToCart={(p: any, weight?: any, price?: any, qty?: any) => {
             handleAddToCart(p, weight, price, qty);
             setSelectedProduct(null);
           }}
-          onQuickOrder={(p, w, pr, qty) => {
+          onQuickOrder={(p: any, w?: any, pr?: any, qty?: any) => {
             handleQuickOrder(p, w, pr, qty);
             setSelectedProduct(null);
           }}
