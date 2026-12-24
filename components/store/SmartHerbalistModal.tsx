@@ -345,6 +345,15 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   let score = 0;
   const pid = preset.id;
 
+  if (normQuery.includes("إدمان") || normQuery.includes("ادمان") || normQuery.includes("مخدر") || normQuery.includes("المخدرات") || normQuery.includes("كحول") || normQuery.includes("الكحول") || normQuery.includes("سموم") || normQuery.includes("ديتوكس") || normQuery.includes("الشفاء الأخضر")) {
+    if (pid === "addiction_substance_detox") score += 9800;
+    if (pid === "addiction_smoking_detox") score += 6000;
+  }
+  if (normQuery.includes("تدخين") || normQuery.includes("التدخين") || normQuery.includes("سجائر") || normQuery.includes("سجاير") || normQuery.includes("نيكوتين") || normQuery.includes("قطران") || normQuery.includes("طريق الخلاص") || normQuery.includes("حشيشة السعال") || normQuery.includes("جنجل") || normQuery.includes("تبغ")) {
+    if (pid === "addiction_smoking_detox") score += 9800;
+    if (pid === "addiction_substance_detox") score += 6000;
+  }
+
   // Smart Keyword Scoring Rules
   if ((normQuery.includes("غده") || normQuery.includes("الغده") || normQuery.includes("نخاميه") || normQuery.includes("النخاميه")) && !normQuery.includes("درق")) {
     if (pid === "pcos_prolactin") score += 9000;
@@ -552,6 +561,72 @@ export interface ConsultationPreset {
 }
 
 export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
+  {
+    "id": "addiction_substance_detox",
+    "title": "بروتوكول 'الشفاء الأخضر' للتطهير البيولوجي من المخدرات والكحول الكبدي الدماغي 🌿🧠",
+    "icon": "🌿",
+    "symptom": "تراكم الفضول السمية والسموم الخاثرة بالدم والكبد والدماغ (إدمان المواد، تلف الخلايا الكبدية، واضطراب كيمياء الدماغ)",
+    "recommendedProductName": "باقة خلطة 'الشفاء الأخضر' للتطهير البيولوجي + إكسير السكنجبين الدافئ ومعجون الترياق الأعظم",
+    "recommendedProductPrice": 3400,
+    "consultationFee": 0,
+    "protocolType": "single_formula",
+    "keywords": ["إدمان", "الادمان", "مخدرات", "المخدرات", "كحول", "الكحول", "سموم", "تطهير بيولوجي", "الشفاء الأخضر", "كبد دماغي", "ديتوكس", "علاج الإدمان", "حشيش", "حبوب", "شوك الحليب"],
+    "temperament": "بارد رطب بلغمي مع احتباس سموم سوداوية (تطهير وتنقية الدم والكبد وتجديد خلايا الدماغ)",
+    "dosage": "شرب كوب من الخلطة العشبية صباحاً ومساءً، مع تناول ملعقة كبيرة من إكسير السكنجبين الدافئ على الريق صباحاً.",
+    "safety": "الالتزام بشرب إكسير السكنجبين الدافئ على الريق والابتعاد عن الأطعمة المهدرجة.",
+    "explanation": "بروتوكول علاج وصيانة معتمد تحت مسؤولية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات موزونة بعناية تضم خلطة الشفاء الأخضر (10 أعشاب 500غ) مع إكسير السكنجبين المعتق ومعجون الترياق الأعظم.",
+    "preparationMethod": "نقع ملعقة كبيرة في 250مل ماء مغلي وتغطيتها 10 دقائق والشرب قبل الوجبات.",
+    "protocolStages": [
+      "الأسبوع 1: التطهير البيولوجي وتفتيح سدد الكبد والنخامية بإكسير السكنجبين الدافئ.",
+      "الأسبوع 2: كشط الفضول السمية وتجديد خلايا الكبد والتأسيس بعشب شوك الحليب وحبة البركة.",
+      "الأسبوع 3: موازنة كيمياء الدماغ وتثبيت الاسترخاء العصبي بـ المليسة والبابونج.",
+      "الأسبوع 4: التحرر التام وتدعيم الفلورا المعوية وتنقية الدم بالهندباء والقراص."
+    ],
+    "externalTreatments": {
+      "ointment": "دهن أسفل الظهر ومؤخرة الرأس بمركب الزيوت التسخينية ليلاً لتهدئة الأعصاب."
+    },
+    "dietaryAllowed": ["عسل السدر والدغموس", "شوربة الشعير واللحم الضأن", "الخضار المبخرة", "عصير الرمّان والليمون", "زيت الزيتون"],
+    "dietaryForbidden": ["المقليات والزيوت المهدرجة", "المشروبات الغازية", "السكر الأبيض", "الأطعمة الاصطناعية المصنعة"],
+    "herbalItems": [
+      { "name": "باقة خلطة الشفاء الأخضر للتطهير البيولوجي 500غ", "benefit": "تطهير الدم والكبد والدماغ وتجديد الخلايا التالفة" },
+      { "name": "إكسير السكنجبين المعتق الترياقي 250مل", "benefit": "كشط الفضول وتفتيح سدد الكبد والنخامية على الريق" },
+      { "name": "معجون الترياق الأعظم الكبدي الدماغي 250غ", "benefit": "موازنة كيمياء الدماغ ومنع تشنجات الانسحاب" }
+    ]
+  },
+  {
+    "id": "addiction_smoking_detox",
+    "title": "بروتوكول 'طريق الخلاص' للإقلاع عن التدخين وتطهير النيكوتين والقطران 🚭",
+    "icon": "🚭",
+    "symptom": "احتباس النيكوتين ورواسب القطران بالشعب الهوائية والدم (رغبة ملحة بـ السيجارة، أرق الانسحاب، وسعال قطران)",
+    "recommendedProductName": "باقة خلطة طريق الخلاص للإقلاع عن التدخين + عشبة الجنجل المسائية وشاي حشيشة السعال",
+    "recommendedProductPrice": 3200,
+    "consultationFee": 0,
+    "protocolType": "single_formula",
+    "keywords": ["تدخين", "التدخين", "إقلاع", "نيكوتين", "قطران", "سجائر", "سجاير", "شيشة", "طريق الخلاص", "حشيشة السعال", "جنجل", "تبغ"],
+    "temperament": "حار يابس قاطع لسموم التبغ والقطران ومطهر للشعب والرئة ومسهل للنوم المسائي",
+    "dosage": "شرب كوب من الخلطة صباحاً وظهراً، وإضافة ملعقة صغيرة من الجنجل للجرعة المسائية. ومضغ رشّة من المليسة والزعتر جافاً فور هجوم السيجارة.",
+    "safety": "عدم استخدام عشبة الجنجل نهاراً لتجنب النعاس أثناء الدوام.",
+    "explanation": "بروتوكول علاج وصيانة معتمد تحت مسؤولية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مفردات موزونة بعناية تضم خلطة طريق الخلاص (12 عشبة 500غ) مع عبوة الجنجل المسائية وشاي حشيشة السعال.",
+    "preparationMethod": "نقع ملعقة كبيرة في 250مل ماء مغلي والتصفية والشرب قبل الوجبات.",
+    "protocolStages": [
+      "الأسبوع 1: التطهير الرئوي المكثف وقطع طعم النيكوتين بالفم مع مضغ المليسة والزعتر.",
+      "الأسبوع 2: طرد القطران وتنشيط الشعب الهوائية بشاي حشيشة السعال وتمرين (4-7-8).",
+      "الأسبوع 3: تثبيت الاسترخاء العصبي وتنظيف الدم من أول أكسيد الكربون.",
+      "الأسبوع 4: التحرر التام وتجديد حليمات التذوق والتنفس الطبيعي النقي."
+    ],
+    "externalTreatments": {
+      "washSolution": "استنشاق بخار الزعتر والنعناع الفلفلي 5 دقائق يومياً لتطهير مجاري الأنف والرئة."
+    },
+    "dietaryAllowed": ["عصير الليمون والبرتقال", "الرمّان والتفاح", "شوربة الشعير والزعتر", "عسل الدغموس", "الخضار الخضراء"],
+    "dietaryForbidden": ["التدخين والشيشة", "القهوة والمنبهات الكثيفة", "المقليات والسكر الأبيض"],
+    "herbalItems": [
+      { "name": "باقة خلطة طريق الخلاص للإقلاع عن التدخين 500غ", "benefit": "قطع الرغبة بالنيكوتين وطرد القطران والتنظيف الرئوي" },
+      { "name": "عبوة عشبة الجنجل المهدئة المسائية 50غ", "benefit": "مساعدة الدماغ على الاسترخاء والنوم العميق وتجاوز الأرق" },
+      { "name": "قطارة الشخير والتروية الصدرية 50مل", "benefit": "تفتيح المجاري التنفسية وتطهير البلعوم" }
+    ]
+  },
   {
     "id": "male_libido_erection",
     "title": "ضعف الرغبة والشهوة والانتصاب الشرياني للرجال",
@@ -3749,7 +3824,7 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
 ];
 
 export const ORGAN_CATEGORIES = [
-  { id: "all", title: "الكل (66 تخصصاً)", icon: "🌐" },
+  { id: "all", title: "الكل (68 تخصصاً)", icon: "🌐" },
   { id: "heart", title: "القلب والدم والأوعية", icon: "🫀" },
   { id: "digestive", title: "الهضم والقولون والمعدة", icon: "🫁" },
   { id: "neuro", title: "الأعصاب والعين والتروية", icon: "🧠" },
@@ -4222,7 +4297,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     if (selectedCategory === "urinary" && (p.id === "kidney" || p.id === "prostate" || p.id === "urinary_incontinence" || p.id === "kidney_failure")) return true;
     if (selectedCategory === "joints" && (p.id === "joint_pain" || p.id === "varicose_veins" || p.id === "gout" || p.id === "rheumatism_rheumatoid" || p.id === "sciatica" || p.id === "disc_herniation" || p.id === "muscular_dystrophy")) return true;
     if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening" || p.id === "skin_peeling_whitening_mask" || p.id === "female_body_shaping" || p.id === "shingles_herpes" || p.id === "ichthyosis_skin")) return true;
-    if (selectedCategory === "immunity" && (p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula" || p.id === "jamia_lemon_propolis_tonsils" || p.id === "autism_adhd" || p.id === "lupus_autoimmune")) return true;
+    if (selectedCategory === "immunity" && (p.id === "addiction_substance_detox" || p.id === "addiction_smoking_detox" || p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula" || p.id === "jamia_lemon_propolis_tonsils" || p.id === "autism_adhd" || p.id === "lupus_autoimmune")) return true;
     return false;
   });
 
