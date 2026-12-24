@@ -549,6 +549,14 @@ export interface ConsultationPreset {
   externalTreatments?: {
     washSolution?: string;
     ointment?: string;
+    drops?: string;
+    inhalation?: string;
+    steam?: string;
+    massage?: string;
+    sitzBath?: string;
+    gargle?: string;
+    compresses?: string;
+    [key: string]: string | undefined;
   };
   dietaryAllowed?: string[];
   dietaryForbidden?: string[];
