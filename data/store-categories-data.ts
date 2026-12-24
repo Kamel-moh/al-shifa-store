@@ -39,6 +39,7 @@ export interface StoreProduct {
   img?: string;
   iconImage?: string;
   aliases?: string[];
+  [key: string]: any;
 }
 
 export interface StoreCategory {
@@ -183,12 +184,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": "34 تركيبة وباقة متوفرة",
+    "badge": " 34 تركيبة وباقة متوفرة",
     "color": "amber",
-    "productsCount": 34,
-    "productCount": 34,
-    "count": 34,
-    "itemsCount": 34,
+    "productsCount":  34,
+    "productCount":  34,
+    "count":  34,
+    "itemsCount":  34,
     "image": "/images/categories/ready-formulas.png",
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
@@ -6432,10 +6433,10 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "id": "prod-skanjabin-squill",
     "name": "شراب سكنجبين العنصل الترياقي",
     "arabicName": "شراب سكنجبين العنصل الترياقي",
-    "category": "ready_formulas",
-    "categorySlug": "ready-formulas",
+    "category": "vinegar",
+    "categorySlug": "vinegar-fermented",
     "categoryId": "vinegar",
-    "type": "ready_formulas",
+    "type": "vinegar",
     "subcategory": "عام",
     "price": 2600,
     "priceDZD": 2600,
@@ -7109,7 +7110,17 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "حبوب البهمن",
       "طحينة اللوز",
       "ointments-soaps",
-      "formulations"
+      "formulations",
+      "🧼",
+      "المراهم والصابون",
+      "Herbal Ointments & Soaps",
+      "soaps-ointments",
+      "ointments_soaps",
+      "تراكيب",
+      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
+      "مراهم",
+      "صابون",
+      "معاجين"
     ],
     "benefits": [
       "تسمين البدن وتغذية الأعصاب",
@@ -7127,21 +7138,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
-    "iconImage": "/images/categories/ointments-soaps.png",
-    "aliases": [
-      "🧼",
-      "المراهم والصابون",
-      "ointments-soaps",
-      "Herbal Ointments & Soaps",
-      "soaps-ointments",
-      "ointments_soaps",
-      "تراكيب",
-      "المراهم والصابون والتراكيب المعجونة وزبدة الطاقة",
-      "formulations",
-      "مراهم",
-      "صابون",
-      "معاجين"
-    ]
+    "iconImage": "/images/categories/ointments-soaps.png"
   },
   {
     "id": "prod-peanut-honey-protein",
@@ -9769,7 +9766,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
   "id": "prod-rf-slimming-detox-hormone-blend",
   "name": "توليفة التخسيس والتنحيف والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
   "arabicName": "توليفة التخسيس والتنحيف والتنظيف الأخلاطي والرشاقة الحمادية (ترياق حرق الدهون وتنظيم الهرمونات للنساء)",
-  "category": "vinegar",
+  "category": "ready_formulas",
   "categorySlug": "ready-formulas",
   "categoryId": "vinegar",
   "type": "vinegar",
