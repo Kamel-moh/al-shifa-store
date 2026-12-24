@@ -148,9 +148,6 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   const name = productName.trim();
 
   // Explicit mappings for specific herbs and products
-  if (name.includes("سرطان") || name.includes("ورم") || name.includes("أورام") || name.includes("اورام") || name.includes("تكتل") || name.includes("تكتلات")) {
-    return "الأورام والسرطانات والتكيسات الصلبة";
-  }
   if (name.includes("لحاء الصفصاف") || name.includes("الصفصاف الأبيض")) {
     return "المفاصل والعظام والدسك وتآكل الغضاريف";
   }
@@ -544,7 +541,16 @@ export default function StoreApp() {
   ]);
 
   const [isAddReviewOpen, setIsAddReviewOpen] = useState<boolean>(false);
+  const [isSearchRouterOpen, setIsSearchRouterOpen] = useState<boolean>(false);
   const [isVisitorGuideOpen, setIsVisitorGuideOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (searchQuery.trim() !== "") {
+      setIsSearchRouterOpen(true);
+    } else {
+      setIsSearchRouterOpen(false);
+    }
+  }, [searchQuery]);
   const [reviewerName, setReviewerName] = useState<string>("");
   const [reviewerCity, setReviewerCity] = useState<string>("16 الجزائر");
   const [reviewerRating, setReviewerRating] = useState<number>(5);
@@ -631,7 +637,7 @@ export default function StoreApp() {
       const q = searchQuery.trim();
 
       // Level 1: Global Search Bar - if searchQuery is present, search across all catalog items
-      const isCategoryMatched = q !== "" || activeCanonical === "all" || isProductInCategory(product, activeCanonical);
+      const isCategoryMatched = activeCanonical === "all" || isProductInCategory(product, activeCanonical);
 
       let isSearchMatched = true;
       if (q !== "") {
@@ -649,24 +655,16 @@ export default function StoreApp() {
         // Extended match against disease keywords in BODY_SYSTEMS_LIST
       let matchDiseaseKeyword = false;
       if (q !== "") {
-        const isCancerQuery = q.includes("سرطان") || q.includes("ورم") || q.includes("أورام") || q.includes("اورام") || q.includes("تكتل") || q.includes("تكتلات");
         for (const sys of BODY_SYSTEMS_LIST) {
           for (const dis of sys.diseases) {
-            const isDisMatched = (dis.id === "cancer_tumors" && isCancerQuery) || 
-                                 matchArabicSearch(q, dis.title) || 
-                                 dis.queryKeywords.some((kw) => matchArabicSearch(q, kw)) ||
-                                 q.split(/\s+/).some((token) => token.length >= 3 && (matchArabicSearch(token, dis.title) || dis.queryKeywords.some((kw) => matchArabicSearch(token, kw))));
+            const isDisMatched = matchArabicSearch(q, dis.title) || dis.queryKeywords.some((kw) => matchArabicSearch(q, kw));
             if (isDisMatched) {
               const prodText = (product.name + " " + product.arabicName + " " + product.description + " " + (product.badge || "") + " " + ((product as any).symptoms || []).join(" ") + " " + ((product as any).benefits || []).join(" "));
               if (matchArabicSearch(dis.title, prodText) || dis.queryKeywords.some((kw) => matchArabicSearch(kw, prodText))) {
                 matchDiseaseKeyword = true;
                 break;
               }
-              const pId = product.id || "";
-              if (pId.includes("master") || pId.includes("triyaq") || pId.includes("mumiya") || pId.includes("skanjabin") || pId.includes("propolis") || pId.includes("safoof") || pId.includes("oil") || pId.includes("bundle") || pId.includes("powder") || pId.includes("paste")) {
-                matchDiseaseKeyword = true;
-                break;
-              }
+// Erroneous pId wildcard match removed for strict disease accuracy
             }
           }
           if (matchDiseaseKeyword) break;
@@ -925,7 +923,7 @@ export default function StoreApp() {
         selectedCategory={selectedCategory}
         onCategorySelect={(catId) => {
           setSelectedCategory(catId);
-          if (catId === "all") setSearchQuery("");
+          setSearchQuery(""); // تصفير البحث عند اختيار أي قسم
           if (productsGridRef.current) {
             productsGridRef.current.scrollIntoView({ behavior: "smooth" });
           }
@@ -1091,39 +1089,36 @@ export default function StoreApp() {
               </button>
             </div>
           </div>
-          {/* 🛡️ سطر الضمانات الموحد مع زر دليل الإبحار متمركز بالمنتصف */}
-          <div className="mt-6 bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 shadow-xl flex flex-col items-center gap-3.5 text-center text-xs sm:text-sm text-amber-200 font-bold backdrop-blur-sm">
-            <div className="w-full flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-center">
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🛡️</span>
-                <span>ضمان النقاء والجودة 100%</span>
-              </div>
-              <span className="hidden sm:inline text-amber-500/40">•</span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">📦</span>
-                <span>حق معاينة وفحص الطرد قبل الدفع</span>
-              </div>
-              <span className="hidden sm:inline text-amber-500/40">•</span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">🇩🇿</span>
-                <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية</span>
-              </div>
-              <span className="hidden sm:inline text-amber-500/40">•</span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-base">📜</span>
-                <span>إشراف المنهج السريري للأستاذ بلال حمادي 2026</span>
-              </div>
+          {/* 🛡️ سطر الضمانات الموحد تحت العطار الذكي وصيدلية الأعشاب */}
+          <div className="mt-6 bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-around gap-4 text-center text-xs sm:text-sm text-amber-200 font-bold backdrop-blur-sm">
+            <div className="flex items-center gap-2">
+              <span className="text-base">🛡️</span>
+              <span>ضمان النقاء والجودة 100%</span>
             </div>
-            <div className="w-full flex justify-center items-center pt-2.5 border-t border-amber-500/20">
-              <button
-                type="button"
-                onClick={() => setIsVisitorGuideOpen(true)}
-                className="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse mx-auto"
-              >
-                <span className="text-base">📖</span>
-                <span>مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى (دليل الإبحار)</span>
-              </button>
+            <span className="hidden sm:inline text-amber-500/40">•</span>
+            <div className="flex items-center gap-2">
+              <span className="text-base">📦</span>
+              <span>حق معاينة وفحص الطرد قبل الدفع</span>
             </div>
+            <span className="hidden sm:inline text-amber-500/40">•</span>
+            <div className="flex items-center gap-2">
+              <span className="text-base">🇩🇿</span>
+              <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية</span>
+            </div>
+            <span className="hidden sm:inline text-amber-500/40">•</span>
+            <div className="flex items-center gap-2">
+              <span className="text-base">📜</span>
+              <span>إشراف المنهج السريري للأستاذ بلال حمادي 2026</span>
+            </div>
+            <span className="hidden sm:inline text-amber-500/40">•</span>
+            <button
+              type="button"
+              onClick={() => setIsVisitorGuideOpen(true)}
+              className="flex items-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-4 py-2 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse"
+            >
+              <span className="text-base">📖</span>
+              <span>مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى (دليل الإبحار)</span>
+            </button>
           </div>
         </section>
 
@@ -1154,15 +1149,8 @@ export default function StoreApp() {
             )}
           </div>
 
-          {/* 9 Full Columns Grid - Strict 1 Single Horizontal Row */}
-          <div
-            className="w-full items-stretch"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(9, minmax(0, 1fr))',
-              gap: '0.375rem',
-            }}
-          >
+          {/* 9 Full Columns Grid (100% Width) */}
+          <div className="grid grid-cols-9 gap-1 sm:gap-2.5 w-full items-stretch">
             {BODY_SYSTEMS_LIST.map((sys) => {
               const isSelected = selectedBodySystem === sys.id;
               return (
@@ -1180,13 +1168,13 @@ export default function StoreApp() {
                   }}
                   className={
                     isSelected
-                      ? "p-1 sm:p-2.5 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-gradient-to-b from-amber-500 to-amber-600 text-slate-950 border-amber-300 shadow-lg shadow-amber-950/50 font-black scale-105 z-10 min-w-0"
-                      : "p-1 sm:p-2.5 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-slate-950/90 text-slate-200 border-slate-800 hover:border-emerald-500/60 hover:bg-slate-900 hover:text-white min-w-0"
+                      ? "p-1 sm:p-3 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-gradient-to-b from-amber-500 to-amber-600 text-slate-950 border-amber-300 shadow-amber-950/50 font-black scale-105 z-10 min-w-0"
+                      : "p-1 sm:p-3 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-slate-950/90 text-slate-200 border-slate-800 hover:border-emerald-500/60 hover:bg-slate-900 hover:text-white min-w-0"
                   }
                 >
                   <span className="text-base sm:text-2xl block">{sys.icon}</span>
-                  <span className="text-[9px] sm:text-xs font-black block leading-tight line-clamp-1 truncate w-full text-center px-0.5">{sys.name}</span>
-                  <span className={isSelected ? "text-[9px] sm:text-[10px] bg-slate-950 text-amber-300 px-1 py-0.5 rounded font-mono font-bold block" : "text-[9px] sm:text-[10px] bg-slate-900 text-emerald-400 px-1 py-0.5 rounded font-mono font-bold block border border-slate-800"}>
+                  <span className="text-[9px] sm:text-xs font-black block leading-tight line-clamp-1 truncate w-full">{sys.name}</span>
+                  <span className={isSelected ? "text-[10px] bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded-md font-mono font-bold block" : "text-[10px] bg-slate-900 text-emerald-400 px-1.5 py-0.5 rounded-md font-mono font-bold block border border-slate-800"}>
                     {sys.diseases.length} علل
                   </span>
                 </button>
@@ -1296,6 +1284,7 @@ export default function StoreApp() {
                   type="button"
                   onClick={() => {
                     setSelectedCategory(cat.id);
+                    setSearchQuery(""); // تصفير البحث عند اختيار رف قسم مخصص
                     if (productsGridRef.current) {
                       productsGridRef.current.scrollIntoView({ behavior: "smooth" });
                     }
@@ -1352,71 +1341,159 @@ export default function StoreApp() {
 
         {/* Level 1 Global Active Search Results Banner */}
         {searchQuery && (
-          <div className="space-y-3.5 my-4 animate-fadeIn">
-            {/* Main Search Info Bar */}
-            <div className="bg-emerald-950/90 border border-emerald-500/40 rounded-2xl p-3.5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs shadow-lg">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-emerald-300 font-bold text-xs sm:text-sm">
-                  🔍 نتائج البحث عن: <span className="text-amber-300 font-black text-sm sm:text-base">"{searchQuery}"</span>
+          <div className="space-y-4 my-6 animate-fadeIn" dir="rtl">
+            {/* Main Search Bar Info Header */}
+            <div className="bg-slate-900/90 border border-emerald-500/40 rounded-3xl p-4 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs shadow-xl backdrop-blur-md">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="text-emerald-300 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                  <span>🔍</span> <span>نتائج البحث عن:</span> <span className="text-amber-300 font-black text-sm sm:text-base bg-amber-950/60 px-3 py-1 rounded-xl border border-amber-500/30 font-mono">"{searchQuery}"</span>
                 </span>
-                <span className="bg-emerald-900/80 text-emerald-200 text-[11px] px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-semibold">
+                <span className="bg-emerald-900/80 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-500/30 font-bold shadow-inner">
                   تم العثور على {filteredProducts.length} صنف من أصل {ALL_STORE_PRODUCTS.length}
                 </span>
               </div>
-              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
                 <button
                   type="button"
-                  onClick={() => setIsSimpleRecipesOpen(true)}
-                  className="bg-emerald-900/90 hover:bg-emerald-800 text-emerald-100 px-3 py-1.5 rounded-xl font-bold border border-emerald-500/40 cursor-pointer transition-all text-xs flex items-center gap-1 shadow-sm"
+                  onClick={() => setIsSearchRouterOpen(true)}
+                  className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white px-3.5 py-2 rounded-2xl font-black border border-emerald-400/50 cursor-pointer transition-all text-xs flex items-center gap-1.5 shadow-lg hover:scale-[1.02]"
                 >
-                  <span>💡</span>
-                  <span>وصفات سريعة لـ "{searchQuery}"</span>
+                  <span>🎯</span>
+                  <span>التوجيه العلاجي الذكي 🩺</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="bg-slate-900 hover:bg-slate-800 text-amber-300 px-3 py-1.5 rounded-xl font-bold border border-amber-500/30 cursor-pointer transition-all shrink-0 text-xs"
+                  onClick={() => setIsSimpleRecipesOpen(true)}
+                  className="bg-slate-800 hover:bg-slate-700 text-emerald-300 px-3 py-2 rounded-2xl font-bold border border-emerald-500/40 cursor-pointer transition-all text-xs flex items-center gap-1 shadow-sm"
+                >
+                  <span>🍃</span>
+                  <span>وصفات سريعة</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedCategory("all");
+                    setSelectedTemperament("all");
+                  }}
+                  className="bg-slate-950 hover:bg-slate-800 text-amber-300 px-3 py-2 rounded-2xl font-bold border border-amber-500/30 cursor-pointer transition-all shrink-0 text-xs shadow-sm"
                 >
                   ✕ إلغاء البحث والعودة للكل
                 </button>
               </div>
             </div>
 
-            {/* Smart Clinical Direct Guidance Card */}
-            <div className="bg-gradient-to-r from-amber-950/90 via-slate-900 to-emerald-950/90 border border-amber-500/40 rounded-2xl p-4 text-xs shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl p-2.5 bg-slate-950 border border-amber-500/30 rounded-2xl shadow-inner shrink-0">🩺</span>
-                <div>
-                  <h4 className="text-amber-300 font-black text-sm flex items-center gap-2">
-                    <span>هل تبحث عن تشخيص سريري دقيق أو بروتوكول منزلي لـ "{searchQuery}"؟</span>
-                  </h4>
-                  <p className="text-slate-300 text-[11px] sm:text-xs mt-1 leading-relaxed">
-                    يقدم لك النظام مسارين استشفائيين متكاملين: <strong className="text-emerald-300">العطار الذكي</strong> للفرز والتحاليل المعملية (كراسة الشفاء A4)، ومكتبة <strong className="text-amber-200">المجربات والوصفات السريعة</strong> للتداوي المنزلي.
-                  </p>
+            {/* 3 Guided Clinical Pathways Banner */}
+            <div className="bg-slate-900/80 border-2 border-amber-500/40 rounded-3xl p-5 shadow-2xl backdrop-blur-md space-y-4">
+              <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-2xl p-1.5 bg-amber-950/80 rounded-xl border border-amber-500/40 text-amber-300">🩺</span>
+                  <div>
+                    <h3 className="text-amber-300 font-black text-sm sm:text-base">
+                      دليل التوجيه السريري الموجه لـ "{searchQuery}":
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      حرصاً على سلامتك ودقة شفاؤك، اختر المسار الأنسب لحالتك الصحية من المسارات التالية:
+                    </p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setIsSearchRouterOpen(true)}
+                  className="text-xs font-bold text-amber-400 hover:text-amber-300 underline self-end sm:self-center cursor-pointer"
+                >
+                  فتح النافذة التوجيهية المنبثقة ➔
+                </button>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto justify-end">
-                <button
-                  type="button"
-                  onClick={() => openSmartConsultation(searchQuery)}
-                  className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black px-4 py-2.5 rounded-xl border border-amber-300 cursor-pointer transition-all shadow-md flex items-center gap-1.5 text-xs hover:scale-[1.02]"
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* Pathway 1: Clinical Diagnosis */}
+                <div 
+                  onClick={() => {
+                    setIsSearchRouterOpen(false);
+                    openSmartConsultation(searchQuery);
+                  }}
+                  className="bg-slate-950/90 border border-emerald-500/50 hover:border-emerald-400 p-4 rounded-2xl transition-all duration-300 hover:shadow-emerald-950/50 hover:shadow-xl cursor-pointer flex flex-col justify-between space-y-3 group"
                 >
-                  <span>🩺</span>
-                  <span>بدء التشخيص في العطار الذكي ➔</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsSimpleRecipesOpen(true)}
-                  className="bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold px-4 py-2.5 rounded-xl border border-emerald-500/40 cursor-pointer transition-all shadow-sm flex items-center gap-1.5 text-xs hover:scale-[1.02]"
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl p-1.5 bg-emerald-950 rounded-xl border border-emerald-500/30">🩺</span>
+                      <h4 className="font-black text-emerald-300 text-sm group-hover:text-amber-300 transition-colors">
+                        1. التشخيص السريري الآلي
+                      </h4>
+                    </div>
+                    <p className="text-[11px] text-slate-300 leading-relaxed">
+                      💡 <strong>متى تختار هذا المسار؟</strong> للحالات المرضية المزمنة؛ للحصول على بروتوكول متكامل بجرعات دقيقة وطبائع الأخلاط مع استخراج <strong>كراسة الشفاء A4</strong>.
+                    </p>
+                  </div>
+                  <div className="bg-emerald-950/80 border border-emerald-500/30 rounded-xl p-2 text-[10px] text-emerald-200 font-bold flex justify-between items-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                    <span>العطار الذكي A4</span>
+                    <span>دقيق ومكتمل ➔</span>
+                  </div>
+                </div>
+
+                {/* Pathway 2: Ready Formulas */}
+                <div 
+                  onClick={() => {
+                    setIsSearchRouterOpen(false);
+                    setSelectedCategory("ready_formulas");
+                    if (productsGridRef.current) {
+                      productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="bg-slate-950/90 border border-amber-500/50 hover:border-amber-400 p-4 rounded-2xl transition-all duration-300 hover:shadow-amber-950/50 hover:shadow-xl cursor-pointer flex flex-col justify-between space-y-3 group"
                 >
-                  <span>🍃</span>
-                  <span>تصفح مجربات الوصفات السريعة ➔</span>
-                </button>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl p-1.5 bg-amber-950 rounded-xl border border-amber-500/30">🥣</span>
+                      <h4 className="font-black text-amber-300 text-sm group-hover:text-emerald-300 transition-colors">
+                        2. الخلطات والترياقات الجاهزة
+                      </h4>
+                    </div>
+                    <p className="text-[11px] text-slate-300 leading-relaxed">
+                      💡 <strong>متى تختار هذا المسار؟</strong> لشراء معجون أو سفوف أو باقة علاجات مكتملة وموزونة بدقة أُعدت في المختبر للاستعمال المباشر.
+                    </p>
+                  </div>
+                  <div className="bg-amber-950/80 border border-amber-500/30 rounded-xl p-2 text-[10px] text-amber-200 font-bold flex justify-between items-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                    <span>موزونة ومجهزة بالمختبر</span>
+                    <span>جاهز للاستعمال ➔</span>
+                  </div>
+                </div>
+
+                {/* Pathway 3: Single Herbs & Oils */}
+                <div 
+                  onClick={() => {
+                    setIsSearchRouterOpen(false);
+                    setSelectedCategory("herbs");
+                    if (productsGridRef.current) {
+                      productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="bg-slate-950/90 border border-teal-500/50 hover:border-teal-400 p-4 rounded-2xl transition-all duration-300 hover:shadow-teal-950/50 hover:shadow-xl cursor-pointer flex flex-col justify-between space-y-3 group"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl p-1.5 bg-teal-950 rounded-xl border border-teal-500/30">🌿</span>
+                      <h4 className="font-black text-teal-300 text-sm group-hover:text-amber-300 transition-colors">
+                        3. الأعشاب والزيوت المفردة
+                      </h4>
+                    </div>
+                    <p className="text-[11px] text-slate-300 leading-relaxed">
+                      💡 <strong>متى تختار هذا المسار؟</strong> لشراء نبات طبي مفرد أو زيت معصور نقي لتستخدمه كمادة خام في المنزل أو لتجربة وصفة شعبية.
+                    </p>
+                  </div>
+                  <div className="bg-teal-950/80 border border-teal-500/30 rounded-xl p-2 text-[10px] text-teal-200 font-bold flex justify-between items-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                    <span>مفردات وزيوت نقية</span>
+                    <span>مواد خام ➔</span>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
         )}
+        
 
         {/* ============================================================================
            ============================================================================ */}
@@ -2154,6 +2231,143 @@ export default function StoreApp() {
         </div>
       )}
 
+
+            {/* SMART SEARCH ROUTER MODAL */}
+      {isSearchRouterOpen && searchQuery.trim() !== "" && (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
+          <div className="bg-slate-900 border-2 border-emerald-500/60 rounded-3xl p-6 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl relative my-8 text-right font-sans" dir="rtl">
+            
+            {/* Modal Header */}
+            <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl p-2 bg-emerald-950/80 rounded-2xl border border-emerald-500/40">🩺</span>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-black text-amber-300">
+                    دليل التوجيه العلاجي الذكي لـ: «{searchQuery}»
+                  </h3>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    حرصاً على سلامتك ودقة شفاؤك، اختر المسار الأنسب لحالتك الصحية:
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsSearchRouterOpen(false)}
+                className="bg-slate-800 hover:bg-slate-700 text-slate-300 w-9 h-9 rounded-full text-sm font-bold flex items-center justify-center transition-all cursor-pointer border border-slate-700"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Guided Pathways Cards */}
+            <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+              
+              {/* Pathway 1 */}
+              <div 
+                onClick={() => {
+                  setIsSearchRouterOpen(false);
+                  openSmartConsultation(searchQuery);
+                }}
+                className="bg-slate-950 border border-emerald-500/50 hover:border-emerald-400 p-4 sm:p-5 rounded-2xl cursor-pointer transition-all hover:bg-slate-800/80 space-y-2 group shadow-lg"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-2xl p-2 bg-emerald-950 rounded-xl border border-emerald-500/30">🩺</span>
+                    <h4 className="font-black text-emerald-300 text-sm sm:text-base group-hover:text-amber-300 transition-colors">
+                      1. التشخيص السريري الآلي (العطار الذكي)
+                    </h4>
+                  </div>
+                  <span className="bg-emerald-900/80 text-emerald-200 text-xs px-3 py-1 rounded-xl font-bold border border-emerald-500/30 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                    دقيق ومكتمل ➔
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-medium">
+                  💡 <strong>متى تختار هذا المسار؟</strong> للحالات المرضية المزمنة أو المركبة؛ للحصول على بروتوكول متكامل بجرعات دقيقة وطبائع الأخلاط (بلغم، صفراء، سوداء، دم) مع استخراج <strong>كراسة الشفاء A4</strong> المعتمدة بالجرعات والجدول الغذائي وموانع الاستعمال.
+                </p>
+                <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-400 flex items-center gap-1.5">
+                  <span>📌</span> <span>يناسب حالات: (الأورام والتكتلات، القشور والقصور الكلوي، القولون المزمن، والاضطرابات الهرمونية).</span>
+                </div>
+              </div>
+
+              {/* Pathway 2 */}
+              <div 
+                onClick={() => {
+                  setIsSearchRouterOpen(false);
+                  setSelectedCategory("ready_formulas");
+                  if (productsGridRef.current) {
+                    productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="bg-slate-950 border border-amber-500/50 hover:border-amber-400 p-4 sm:p-5 rounded-2xl cursor-pointer transition-all hover:bg-slate-800/80 space-y-2 group shadow-lg"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-2xl p-2 bg-amber-950 rounded-xl border border-amber-500/30">🥣</span>
+                    <h4 className="font-black text-amber-300 text-sm sm:text-base group-hover:text-emerald-300 transition-colors">
+                      2. الخلطات والترياقات الجاهزة (المجربات السريعة)
+                    </h4>
+                  </div>
+                  <span className="bg-amber-950/80 text-amber-300 text-xs px-3 py-1 rounded-xl font-bold border border-amber-500/30 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                    جاهز للاستعمال ➔
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-medium">
+                  💡 <strong>متى تختار هذا المسار؟</strong> إذا كنت تبحث عن <strong>مستحضر معجون أو سفوف أو باقة علاجات مكتملة</strong> أُعدّت في المختبر وموزونة بدقة لتأخذها جاهزة للاستعمال المباشر، دون الحاجة لوزن الأعشاب أو خلطها بنفسك.
+                </p>
+                <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-400 flex items-center gap-1.5">
+                  <span>📌</span> <span>يناسب حالات: (شراء معجون الترياق الأعظم، تلبينة الشعير، سفوف القولون الخماسي، أو باقات التخسيس والتنظيف).</span>
+                </div>
+              </div>
+
+              {/* Pathway 3 */}
+              <div 
+                onClick={() => {
+                  setIsSearchRouterOpen(false);
+                  setSelectedCategory("herbs");
+                  if (productsGridRef.current) {
+                    productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="bg-slate-950 border border-teal-500/50 hover:border-teal-400 p-4 sm:p-5 rounded-2xl cursor-pointer transition-all hover:bg-slate-800/80 space-y-2 group shadow-lg"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-2xl p-2 bg-teal-950 rounded-xl border border-teal-500/30">🌿</span>
+                    <h4 className="font-black text-teal-300 text-sm sm:text-base group-hover:text-amber-300 transition-colors">
+                      3. الأعشاب والزيوت المفردة
+                    </h4>
+                  </div>
+                  <span className="bg-teal-950/80 text-teal-300 text-xs px-3 py-1 rounded-xl font-bold border border-teal-500/30 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                    مواد خام ونقية ➔
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-medium">
+                  💡 <strong>متى تختار هذا المسار؟</strong> إذا كنت تبحث عن <strong>نبات طبي مفرد، صمغ، أو زيت معصور على البارد</strong> لتستخدمه كمادة خام في المنزل أو لتجربة وصفة شعبية ميسرة تعرفها مسبقاً.
+                </p>
+                <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 text-[11px] text-slate-400 flex items-center gap-1.5">
+                  <span>📌</span> <span>يناسب حالات: (شراء عشبة الزعرور، صمغ الأشق، زيت حبة البركة، مقطر البابونج، أو المواد الخام).</span>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Modal Footer Dismiss Action */}
+            <div className="pt-3 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+              <span className="text-xs text-slate-400 font-medium">
+                تم العثور على {filteredProducts.length} صنفاً مطابقاً عبر كافة رفوف المتجر
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsSearchRouterOpen(false)}
+                className="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-5 py-2.5 rounded-xl text-xs transition-all border border-slate-700 cursor-pointer text-center"
+              >
+                إغلاق النافذة وتصفح جميع النتائج بدون تصفية ➔
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
 
       <Footer isCartOpen={isCartOpen} />
     </div>
