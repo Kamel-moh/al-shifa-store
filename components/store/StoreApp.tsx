@@ -1019,7 +1019,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (66 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (68 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
@@ -1090,35 +1090,40 @@ export default function StoreApp() {
             </div>
           </div>
           {/* 🛡️ سطر الضمانات الموحد تحت العطار الذكي وصيدلية الأعشاب */}
-          <div className="mt-6 bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-around gap-4 text-center text-xs sm:text-sm text-amber-200 font-bold backdrop-blur-sm">
-            <div className="flex items-center gap-2">
-              <span className="text-base">🛡️</span>
-              <span>ضمان النقاء والجودة 100%</span>
+          <div className="mt-6 bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 shadow-xl flex flex-col items-center gap-3 text-center text-xs sm:text-sm text-amber-200 font-bold backdrop-blur-sm">
+            <div className="flex flex-wrap items-center justify-center gap-4 w-full">
+              <div className="flex items-center gap-2">
+                <span className="text-base">🛡️</span>
+                <span>ضمان النقاء والجودة 100%</span>
+              </div>
+              <span className="hidden sm:inline text-amber-500/40">•</span>
+              <div className="flex items-center gap-2">
+                <span className="text-base">📦</span>
+                <span>حق معاينة وفحص الطرد قبل الدفع</span>
+              </div>
+              <span className="hidden sm:inline text-amber-500/40">•</span>
+              <div className="flex items-center gap-2">
+                <span className="text-base">🇩🇿</span>
+                <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية</span>
+              </div>
+              <span className="hidden sm:inline text-amber-500/40">•</span>
+              <div className="flex items-center gap-2">
+                <span className="text-base">📜</span>
+                <span>إشراف المنهج السريري للأستاذ بلال حمادي 2026</span>
+              </div>
             </div>
-            <span className="hidden sm:inline text-amber-500/40">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-base">📦</span>
-              <span>حق معاينة وفحص الطرد قبل الدفع</span>
+
+            {/* 📖 زر مرشد الاستخدام والدليل السريري التفاعلي (في المنتصف تماماً) */}
+            <div className="w-full flex justify-center items-center pt-2.5 border-t border-amber-500/20 mt-1">
+              <button
+                type="button"
+                onClick={() => setIsVisitorGuideOpen(true)}
+                className="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse text-center"
+              >
+                <span className="text-base">📖</span>
+                <span>مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى (دليل الإبحار)</span>
+              </button>
             </div>
-            <span className="hidden sm:inline text-amber-500/40">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-base">🇩🇿</span>
-              <span>توصيل سريع ومضمون لـ 69 ولاية جزائرية</span>
-            </div>
-            <span className="hidden sm:inline text-amber-500/40">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-base">📜</span>
-              <span>إشراف المنهج السريري للأستاذ بلال حمادي 2026</span>
-            </div>
-            <span className="hidden sm:inline text-amber-500/40">•</span>
-            <button
-              type="button"
-              onClick={() => setIsVisitorGuideOpen(true)}
-              className="flex items-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-4 py-2 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse"
-            >
-              <span className="text-base">📖</span>
-              <span>مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى (دليل الإبحار)</span>
-            </button>
           </div>
         </section>
 
@@ -1150,7 +1155,7 @@ export default function StoreApp() {
           </div>
 
           {/* 9 Full Columns Grid (100% Width) */}
-          <div className="grid grid-cols-9 gap-1 sm:gap-2.5 w-full items-stretch">
+          <div className="grid grid-cols-9 gap-1 sm:gap-2.5 w-full items-stretch" style={{ gridTemplateColumns: "repeat(9, minmax(0, 1fr))" }}>
             {BODY_SYSTEMS_LIST.map((sys) => {
               const isSelected = selectedBodySystem === sys.id;
               return (

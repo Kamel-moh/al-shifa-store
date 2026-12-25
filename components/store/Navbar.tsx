@@ -111,7 +111,7 @@ export default function Navbar({
         onClick={() => handleConsultClick()}
         className="flex items-center gap-1.5 shrink-0 hover:text-amber-300 transition-colors cursor-pointer text-amber-200 underline decoration-amber-400/50"
       >
-        <span>🩺</span> <span>الاستشارة السريرية الذكية: تشخيص وفرز أخلاطي لـ 66 تخصصاً علاجياً مع كراسة الشفاء A4</span>
+        <span>🩺</span> <span>الاستشارة السريرية الذكية: تشخيص وفرز أخلاطي لـ 68 تخصصاً علاجياً مع كراسة الشفاء A4</span>
       </button>
       <span className="text-amber-400/50">•</span>
 
@@ -269,7 +269,7 @@ export default function Navbar({
           >
             <span>🩺</span>
             <span>الاستشارة الحمادية الذكية</span>
-            <span className="bg-slate-950 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-md font-mono">66 تخصصاً</span>
+            <span className="bg-slate-950 text-amber-300 text-[10px] px-1.5 py-0.5 rounded-md font-mono">68 تخصصاً</span>
           </button>
 
           {/* Cart Button */}
