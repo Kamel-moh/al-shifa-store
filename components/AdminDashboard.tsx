@@ -1495,6 +1495,26 @@ export default function AdminDashboard() {
     });
   }, [recipeSearchQuery, selectedRecipeCategory]);
   const [patientsList, setPatientsList] = useState<PatientProfile[]>(INITIAL_PATIENTS);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("al_shifa_crm_patients");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) setPatientsList(parsed);
+        }
+      } catch (e) { console.error("Error loading CRM patients:", e); }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("al_shifa_crm_patients", JSON.stringify(patientsList));
+      } catch (e) { console.error("Error saving CRM patients:", e); }
+    }
+  }, [patientsList]);
   const [isEditingPatientModalOpen, setIsEditingPatientModalOpen] = useState(false);
   const [editingPatientData, setEditingPatientData] = useState<PatientProfile | null>(null);
 
@@ -1551,6 +1571,26 @@ export default function AdminDashboard() {
     setTimeout(() => setCopiedAngleIndex(null), 2500);
   };
   const [couponsList, setCouponsList] = useState<Coupon[]>(INITIAL_COUPONS);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("al_shifa_coupons");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) setCouponsList(parsed);
+        }
+      } catch (e) { console.error("Error loading coupons:", e); }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("al_shifa_coupons", JSON.stringify(couponsList));
+      } catch (e) { console.error("Error saving coupons:", e); }
+    }
+  }, [couponsList]);
   const [isAddCouponModalOpen, setIsAddCouponModalOpen] = useState(false);
   const [newCouponCode, setNewCouponCode] = useState('');
   const [newCouponValue, setNewCouponValue] = useState('');
@@ -1580,6 +1620,26 @@ export default function AdminDashboard() {
     );
   };
   const [restockAlerts, setRestockAlerts] = useState<RestockAlert[]>(INITIAL_RESTOCK_ALERTS);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("al_shifa_restock_alerts");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) setRestockAlerts(parsed);
+        }
+      } catch (e) { console.error("Error loading restock alerts:", e); }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("al_shifa_restock_alerts", JSON.stringify(restockAlerts));
+      } catch (e) { console.error("Error saving restock alerts:", e); }
+    }
+  }, [restockAlerts]);
   const sendRestockWhatsAppAlert = (alertItem: RestockAlert) => {
     const text = encodeURIComponent(`بشرى سارة 🌿✨\nنفيدكم بتوفر منتج [${alertItem.productName}] بالرفوف الآن بمختبر الشفاء الأخضر 🇩🇿.\nيمكنكم إتمام الطلب مباشرة من المتجر.`);
     alert(`تم تجهيز وتفعيل إشعار الواتساب المباشر لـ ${alertItem.count} زبون مترقب!`);
@@ -1590,7 +1650,54 @@ export default function AdminDashboard() {
   // Simple Recipes & Emergency Management State
   const [adminRecipesList, setAdminRecipesList] = useState<SimpleRecipe[]>(INITIAL_SIMPLE_RECIPES);
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("al_shifa_admin_recipes");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) setAdminRecipesList(parsed);
+        }
+      } catch (e) { console.error("Error loading admin recipes:", e); }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("al_shifa_admin_recipes", JSON.stringify(adminRecipesList));
+      } catch (e) { console.error("Error saving admin recipes:", e); }
+    }
+  }, [adminRecipesList]);
+
   const [resourcesList, setResourcesList] = useState<ClinicalResource[]>(INITIAL_CLINICAL_RESOURCES);
+
+  // 🔄 Portal 15: Clinical Resources localStorage Persistence
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const storedRes = localStorage.getItem("al_shifa_clinical_resources");
+        if (storedRes) {
+          const parsed = JSON.parse(storedRes);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setResourcesList(parsed);
+          }
+        }
+      } catch (e) {
+        console.error("Error loading clinical resources from localStorage:", e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("al_shifa_clinical_resources", JSON.stringify(resourcesList));
+      } catch (e) {
+        console.error("Error saving clinical resources to localStorage:", e);
+      }
+    }
+  }, [resourcesList]);
   const [resourceSearch, setResourceSearch] = useState('');
   const [resourceCatFilter, setResourceCatFilter] = useState<string>('الكل');
   const [activeVideoModalUrl, setActiveVideoModalUrl] = useState<string | null>(null);
@@ -1627,6 +1734,20 @@ export default function AdminDashboard() {
     setNewResUrl('');
     setNewResNotes('');
     alert('تم إدراج المرجع بنجاح في البوابة 15 ✨');
+  };
+
+  const handleResetResourcesToDefault = () => {
+    if (confirm("هل أنت تأكد من استرجاع قائمة الدروس والمراجع السريرية الافتراضية للمكتبة المرئية؟")) {
+      setResourcesList(INITIAL_CLINICAL_RESOURCES);
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.removeItem("al_shifa_clinical_resources");
+        } catch (e) {
+          console.error("Error clearing resources from localStorage:", e);
+        }
+      }
+      alert("تم استرجاع المراجع والدروس الافتراضية بنجاح ✨");
+    }
   };
 
   const filteredResources = useMemo(() => {
@@ -3695,13 +3816,23 @@ export default function AdminDashboard() {
                     توثيق حيوية للفيديوهات الشارحة، الدروس التخصصية، ومستندات التشخيص المعملي لمساعدة المشرف والعطار المصنّع.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowAddResourceModal(true)}
-                  className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs shadow-lg transition-all border border-amber-300 flex items-center gap-1.5 cursor-pointer shrink-0"
-                >
-                  <span>➕</span> <span>إدراج مرجع / فيديو جديد</span>
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleResetResourcesToDefault}
+                    className="bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold px-3.5 py-2.5 rounded-2xl text-xs transition-all border border-slate-700 flex items-center gap-1.5 cursor-pointer shadow-md"
+                    title="استرجاع قائمة المراجع والدروس الافتراضية"
+                  >
+                    <span>🔄</span> <span>استرجاع الافتراضي</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddResourceModal(true)}
+                    className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs shadow-lg transition-all border border-amber-300 flex items-center gap-1.5 cursor-pointer shrink-0"
+                  >
+                    <span>➕</span> <span>إدراج مرجع / فيديو جديد</span>
+                  </button>
+                </div>
               </div>
 
               {/* Search and Category Filter Bar */}
