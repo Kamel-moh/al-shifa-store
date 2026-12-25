@@ -6469,9 +6469,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "الخل العضوي والمخمرات الطبيعية",
     "arabicCategory": "الخل العضوي والمخمرات",
-    "image": "/images/categories/vinegar-fermented.png",
-    "imageUrl": "/images/categories/vinegar-fermented.png",
-    "img": "/images/categories/vinegar-fermented.png",
+    "image": "/images/products/skanjabin_squill.png",
+    "imageUrl": "/images/products/skanjabin_squill.png",
+    "img": "/images/products/skanjabin_squill.png",
     "iconImage": "/images/categories/vinegar-fermented.png",
     "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
   },

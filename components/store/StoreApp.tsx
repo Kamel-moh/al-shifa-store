@@ -219,6 +219,7 @@ export interface DiseaseCondition {
 
 export interface BodySystem {
   id: string;
+  image?: string;
   name: string;
   icon: string;
   desc: string;
@@ -234,6 +235,7 @@ export interface DiseaseCondition {
 
 export interface BodySystem {
   id: string;
+  image?: string;
   name: string;
   icon: string;
   desc: string;
@@ -243,6 +245,7 @@ export interface BodySystem {
 export const BODY_SYSTEMS_LIST: BodySystem[] = [
   {
     id: "heart_blood",
+    image: "/images/systems/sys_heart_blood.png",
     name: "القلب والدم والأوعية",
     icon: "🫀",
     desc: "ضغط الدم، التجلط، الدوالي، تصلب الشرايين، الكوليسترول، والأنيميا",
@@ -256,6 +259,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "digestive_colon",
+    image: "/images/systems/sys_digestive_colon.png",
     name: "الهضم والقولون والمعدة",
     icon: "🫁",
     desc: "القولون العصبي، جرثومة المعدة، حموضة الكبد، الإمساك، والبواسير",
@@ -271,6 +275,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "nervous_eye",
+    image: "/images/systems/sys_nervous_eye.png",
     name: "الأعصاب والعين والتروية",
     icon: "🧠",
     desc: "الشقيقة، ضعف النظر، الأرق، التوتر، التصلب، باركنسون، واللقوة",
@@ -291,6 +296,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "endocrine_tumors",
+    image: "/images/systems/sys_endocrine_tumors.png",
     name: "الغدد والأورام والتكيسات",
     icon: "🦋",
     desc: "الدرقية، الصهدة، السكري، البرولاكتين، والأورام الصلبة",
@@ -304,6 +310,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "fertility_care",
+    image: "/images/systems/sys_fertility_care.png",
     name: "الخصوبة والعقم والعناية",
     icon: "👶",
     desc: "عقم الرجال والنساء، ضعف الانتصاب، البروستاتا، والتكيسات",
@@ -322,6 +329,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "urinary_kidney",
+    image: "/images/systems/sys_urinary_kidney.png",
     name: "الكلى والمجاري البولية",
     icon: "🫘",
     desc: "حصى الكلى، الفشل الكلوي، والتحكم في المثانة",
@@ -333,6 +341,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "joints_bones",
+    image: "/images/systems/sys_joints_bones.png",
     name: "المفاصل والعظام والدسك",
     icon: "🦶",
     desc: "آلام المفاصل، الدسك، عرق النسا، النقرس، وضمور العضلات",
@@ -348,6 +357,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "skin_hair",
+    image: "/images/systems/sys_skin_hair.png",
     name: "الجلد والشعر والتجميل",
     icon: "🌿",
     desc: "تساقط الشعر، الإكزيما، الصدفية، البهاق، الحزام الناري، والسمكية",
@@ -365,6 +375,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
   },
   {
     id: "immunity_children",
+    image: "/images/systems/sys_immunity_children.png",
     name: "المناعة والأطفال والتغذية",
     icon: "🛡️",
     desc: "مناعة الأطفال، التوحد، الربو، اللوزتين، الإعياء، والذئبة الحمراء",
@@ -557,6 +568,7 @@ export default function StoreApp() {
   const [reviewerComment, setReviewerComment] = useState<string>("");
 
   const productsGridRef = useRef<HTMLDivElement>(null);
+  const diseasesDrawerRef = useRef<HTMLDivElement>(null);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -1019,7 +1031,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (68 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (66 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
@@ -1114,11 +1126,11 @@ export default function StoreApp() {
             </div>
 
             {/* 📖 زر مرشد الاستخدام والدليل السريري التفاعلي (في المنتصف تماماً) */}
-            <div className="w-full flex justify-center items-center pt-2.5 border-t border-amber-500/20 mt-1">
+            <div className="w-full flex items-center justify-center text-center pt-3 border-t border-amber-500/20 mt-2">
               <button
                 type="button"
                 onClick={() => setIsVisitorGuideOpen(true)}
-                className="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse text-center"
+                className="mx-auto flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black px-5 py-2.5 rounded-xl shadow-xl transition-all cursor-pointer animate-pulse text-center"
               >
                 <span className="text-base">📖</span>
                 <span>مرشد الاستخدام والدليل السريري التفاعلي الشامل للزائر والمرضى (دليل الإبحار)</span>
@@ -1154,10 +1166,11 @@ export default function StoreApp() {
             )}
           </div>
 
-          {/* 9 Full Columns Grid (100% Width) */}
-          <div className="grid grid-cols-9 gap-1 sm:gap-2.5 w-full items-stretch" style={{ gridTemplateColumns: "repeat(9, minmax(0, 1fr))" }}>
+          {/* 3x3 Compact Grid for 9 Body Systems with Visual Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full items-stretch">
             {BODY_SYSTEMS_LIST.map((sys) => {
               const isSelected = selectedBodySystem === sys.id;
+              const sysImg = sys.image || ("/images/systems/sys_" + sys.id + ".png");
               return (
                 <button
                   key={sys.id}
@@ -1169,19 +1182,50 @@ export default function StoreApp() {
                     } else {
                       setSelectedBodySystem(sys.id);
                       setSelectedDisease(null);
+                      if (diseasesDrawerRef.current) {
+                        setTimeout(() => {
+                          diseasesDrawerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                        }, 100);
+                      }
                     }
                   }}
                   className={
                     isSelected
-                      ? "p-1 sm:p-3 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-gradient-to-b from-amber-500 to-amber-600 text-slate-950 border-amber-300 shadow-amber-950/50 font-black scale-105 z-10 min-w-0"
-                      : "p-1 sm:p-3 rounded-xl sm:rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1 bg-slate-950/90 text-slate-200 border-slate-800 hover:border-emerald-500/60 hover:bg-slate-900 hover:text-white min-w-0"
+                      ? "group relative overflow-hidden rounded-2xl border-2 border-amber-400 bg-slate-900 text-right transition-all duration-300 shadow-xl shadow-amber-500/20 ring-2 ring-amber-400/50 scale-[1.02] cursor-pointer flex flex-col justify-between p-0 min-w-0"
+                      : "group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/90 text-right transition-all duration-300 hover:border-amber-500/50 hover:bg-slate-900 cursor-pointer shadow-md flex flex-col justify-between p-0 min-w-0"
                   }
                 >
-                  <span className="text-base sm:text-2xl block">{sys.icon}</span>
-                  <span className="text-[9px] sm:text-xs font-black block leading-tight line-clamp-1 truncate w-full">{sys.name}</span>
-                  <span className={isSelected ? "text-[10px] bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded-md font-mono font-bold block" : "text-[10px] bg-slate-900 text-emerald-400 px-1.5 py-0.5 rounded-md font-mono font-bold block border border-slate-800"}>
-                    {sys.diseases.length} علل
-                  </span>
+                  <div className="relative h-28 w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={sysImg}
+                      alt={sys.name}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                    <div className="absolute top-2.5 right-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-amber-500/40 bg-slate-950/80 text-lg shadow-md backdrop-blur-md">
+                        {sys.icon}
+                      </span>
+                    </div>
+                    <div className="absolute top-2.5 left-2.5">
+                      <span className={isSelected ? "inline-block rounded-lg bg-amber-400 px-2 py-0.5 text-[10px] font-black text-slate-950 font-mono shadow-md" : "inline-block rounded-lg border border-amber-500/40 bg-slate-950/80 px-2 py-0.5 text-[10px] font-bold text-amber-300 backdrop-blur-md font-mono"}>
+                        {sys.diseases.length} علل
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-slate-950/90 border-t border-slate-800/80 flex-1 flex flex-col justify-between space-y-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className={isSelected ? "text-xs sm:text-sm font-black text-amber-300 truncate" : "text-xs sm:text-sm font-black text-slate-100 group-hover:text-amber-300 transition-colors truncate"}>
+                        {sys.name}
+                      </h3>
+                      <span className="text-[10px] text-amber-400 shrink-0 font-bold opacity-80">
+                        {isSelected ? "▲ المحدد" : "🎯 تصفية"}
+                      </span>
+                    </div>
+                    <p className="text-[10px] text-slate-400 line-clamp-1 leading-tight">
+                      {sys.desc}
+                    </p>
+                  </div>
                 </button>
               );
             })}
@@ -1189,7 +1233,7 @@ export default function StoreApp() {
 
           {/* Diseases & Conditions Drawer for Active System */}
           {activeSystemObj && (
-            <div className="bg-slate-950 border-2 border-amber-500/40 p-5 rounded-2xl space-y-4 shadow-2xl animate-fadeIn">
+            <div ref={diseasesDrawerRef} className="bg-slate-950 border-2 border-amber-500/40 p-5 rounded-2xl space-y-4 shadow-2xl animate-fadeIn">
               <div className="flex justify-between items-center border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{activeSystemObj.icon}</span>
@@ -1278,36 +1322,109 @@ export default function StoreApp() {
             </span>
           </div>
 
-          {/* 7 Full Columns Grid (100% Width) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 w-full">
-            {STORE_CATEGORIES.map((cat) => {
-              const isSelected = activeCanonical === get_canonical_category(cat.id);
-              const count = ALL_STORE_PRODUCTS.filter((p) => isProductInCategory(p, cat.id)).length;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                    setSearchQuery(""); // تصفير البحث عند اختيار رف قسم مخصص
-                    if (productsGridRef.current) {
-                      productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+          {/* 7 Categories Cards in 2 Rows (Matching Proportions) */}
+          <div className="space-y-3 w-full">
+            {/* Row 1: First 4 Categories */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+              {STORE_CATEGORIES.slice(0, 4).map((cat) => {
+                const isSelected = activeCanonical === get_canonical_category(cat.id);
+                const count = ALL_STORE_PRODUCTS.filter((p) => isProductInCategory(p, cat.id)).length;
+                const catImg = (cat as any).image || (cat as any).img || ("/images/categories/" + (cat.slug || cat.id) + ".png");
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat.id);
+                      setSearchQuery("");
+                      if (productsGridRef.current) {
+                        productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
+                    className={
+                      isSelected
+                        ? "group relative overflow-hidden rounded-2xl border-2 border-emerald-400 bg-slate-900 text-right transition-all duration-300 shadow-xl shadow-emerald-950/60 scale-[1.02] cursor-pointer flex flex-col justify-between p-0 min-w-0"
+                        : "group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/90 text-right transition-all duration-300 hover:border-emerald-500/50 hover:bg-slate-900 cursor-pointer shadow-md flex flex-col justify-between p-0 min-w-0"
                     }
-                  }}
-                  className={
-                    isSelected
-                      ? "p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1.5 bg-gradient-to-b from-emerald-600 to-teal-700 text-white border-emerald-300 shadow-emerald-950/60 font-black scale-102 border-2"
-                      : "p-3 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1.5 bg-slate-950/90 text-slate-200 border-slate-800 hover:border-emerald-500/50 hover:bg-slate-900 hover:text-white"
-                  }
-                >
-                  <span className="text-2xl sm:text-3xl block">{cat.icon}</span>
-                  <span className="text-[11px] sm:text-xs font-black block leading-snug line-clamp-2">{cat.title}</span>
-                  <span className={isSelected ? "text-[10px] bg-slate-950 text-amber-300 px-2 py-0.5 rounded-md font-mono font-bold block" : "text-[10px] bg-slate-900 text-emerald-400 px-2 py-0.5 rounded-md font-mono font-bold block border border-slate-800"}>
-                    {count} أصناف
-                  </span>
-                </button>
-              );
-            })}
+                  >
+                    <div className="relative h-28 w-full overflow-hidden bg-slate-900">
+                      <img
+                        src={catImg}
+                        alt={cat.title}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                      <div className="absolute top-2.5 right-2.5">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-500/40 bg-slate-950/80 text-lg shadow-md backdrop-blur-md">
+                          {cat.icon}
+                        </span>
+                      </div>
+                      <div className="absolute top-2.5 left-2.5">
+                        <span className={isSelected ? "inline-block rounded-lg bg-emerald-400 px-2 py-0.5 text-[10px] font-black text-slate-950 font-mono shadow-md" : "inline-block rounded-lg border border-emerald-500/40 bg-slate-950/80 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-md font-mono"}>
+                          {count} أصناف
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-slate-950/90 border-t border-slate-800/80 flex-1 flex items-center justify-between">
+                      <h3 className={isSelected ? "text-xs sm:text-sm font-black text-emerald-300 leading-snug line-clamp-2" : "text-xs sm:text-sm font-black text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug line-clamp-2"}>
+                        {cat.title}
+                      </h3>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Row 2: Remaining 3 Categories (Centered) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-4xl mx-auto">
+              {STORE_CATEGORIES.slice(4).map((cat) => {
+                const isSelected = activeCanonical === get_canonical_category(cat.id);
+                const count = ALL_STORE_PRODUCTS.filter((p) => isProductInCategory(p, cat.id)).length;
+                const catImg = (cat as any).image || (cat as any).img || ("/images/categories/" + (cat.slug || cat.id) + ".png");
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat.id);
+                      setSearchQuery("");
+                      if (productsGridRef.current) {
+                        productsGridRef.current.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
+                    className={
+                      isSelected
+                        ? "group relative overflow-hidden rounded-2xl border-2 border-emerald-400 bg-slate-900 text-right transition-all duration-300 shadow-xl shadow-emerald-950/60 scale-[1.02] cursor-pointer flex flex-col justify-between p-0 min-w-0"
+                        : "group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/90 text-right transition-all duration-300 hover:border-emerald-500/50 hover:bg-slate-900 cursor-pointer shadow-md flex flex-col justify-between p-0 min-w-0"
+                    }
+                  >
+                    <div className="relative h-28 w-full overflow-hidden bg-slate-900">
+                      <img
+                        src={catImg}
+                        alt={cat.title}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                      <div className="absolute top-2.5 right-2.5">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-500/40 bg-slate-950/80 text-lg shadow-md backdrop-blur-md">
+                          {cat.icon}
+                        </span>
+                      </div>
+                      <div className="absolute top-2.5 left-2.5">
+                        <span className={isSelected ? "inline-block rounded-lg bg-emerald-400 px-2 py-0.5 text-[10px] font-black text-slate-950 font-mono shadow-md" : "inline-block rounded-lg border border-emerald-500/40 bg-slate-950/80 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-md font-mono"}>
+                          {count} أصناف
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-slate-950/90 border-t border-slate-800/80 flex-1 flex items-center justify-between">
+                      <h3 className={isSelected ? "text-xs sm:text-sm font-black text-emerald-300 leading-snug line-clamp-2" : "text-xs sm:text-sm font-black text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug line-clamp-2"}>
+                        {cat.title}
+                      </h3>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </section>
 
