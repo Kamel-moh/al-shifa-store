@@ -1494,19 +1494,18 @@ export default function AdminDashboard() {
       return matchSearch && matchCat;
     });
   }, [recipeSearchQuery, selectedRecipeCategory]);
-  const [patientsList, setPatientsList] = useState<PatientProfile[]>(INITIAL_PATIENTS);
-
-  useEffect(() => {
+  const [patientsList, setPatientsList] = useState<PatientProfile[]>(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_crm_patients");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) setPatientsList(parsed);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch (e) { console.error("Error loading CRM patients:", e); }
     }
-  }, []);
+    return INITIAL_PATIENTS;
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1570,19 +1569,18 @@ export default function AdminDashboard() {
     setCopiedAngleIndex(index);
     setTimeout(() => setCopiedAngleIndex(null), 2500);
   };
-  const [couponsList, setCouponsList] = useState<Coupon[]>(INITIAL_COUPONS);
-
-  useEffect(() => {
+  const [couponsList, setCouponsList] = useState<Coupon[]>(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_coupons");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) setCouponsList(parsed);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch (e) { console.error("Error loading coupons:", e); }
     }
-  }, []);
+    return INITIAL_COUPONS;
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1619,19 +1617,18 @@ export default function AdminDashboard() {
       prev.map((c) => (c.id === id ? { ...c, status: c.status === 'نشط' ? 'معطل' : 'نشط' } : c))
     );
   };
-  const [restockAlerts, setRestockAlerts] = useState<RestockAlert[]>(INITIAL_RESTOCK_ALERTS);
-
-  useEffect(() => {
+  const [restockAlerts, setRestockAlerts] = useState<RestockAlert[]>(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_restock_alerts");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) setRestockAlerts(parsed);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch (e) { console.error("Error loading restock alerts:", e); }
     }
-  }, []);
+    return INITIAL_RESTOCK_ALERTS;
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1648,19 +1645,18 @@ export default function AdminDashboard() {
 
 
   // Simple Recipes & Emergency Management State
-  const [adminRecipesList, setAdminRecipesList] = useState<SimpleRecipe[]>(INITIAL_SIMPLE_RECIPES);
-
-  useEffect(() => {
+  const [adminRecipesList, setAdminRecipesList] = useState<SimpleRecipe[]>(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_admin_recipes");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) setAdminRecipesList(parsed);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch (e) { console.error("Error loading admin recipes:", e); }
     }
-  }, []);
+    return INITIAL_SIMPLE_RECIPES;
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1670,24 +1666,23 @@ export default function AdminDashboard() {
     }
   }, [adminRecipesList]);
 
-  const [resourcesList, setResourcesList] = useState<ClinicalResource[]>(INITIAL_CLINICAL_RESOURCES);
-
-  // 🔄 Portal 15: Clinical Resources localStorage Persistence
-  useEffect(() => {
+  // 🔄 Portal 15: Clinical Resources localStorage Persistence (Lazy Initializer Fix)
+  const [resourcesList, setResourcesList] = useState<ClinicalResource[]>(() => {
     if (typeof window !== "undefined") {
       try {
         const storedRes = localStorage.getItem("al_shifa_clinical_resources");
         if (storedRes) {
           const parsed = JSON.parse(storedRes);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            setResourcesList(parsed);
+            return parsed;
           }
         }
       } catch (e) {
         console.error("Error loading clinical resources from localStorage:", e);
       }
     }
-  }, []);
+    return INITIAL_CLINICAL_RESOURCES;
+  });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
