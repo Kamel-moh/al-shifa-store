@@ -1145,195 +1145,195 @@ export interface ClinicalResource {
 
 export const INITIAL_CLINICAL_RESOURCES: ClinicalResource[] = [
   {
-    id: "res-1",
+    id: "res-101",
     title: "استخلاص زيت أي عشبة",
     url: "https://drive.google.com/file/d/1zkYM5HMoVpmNR8HZ_tebI-fz79y4pCVx/view?usp=sharing",
     category: "تشخيص ومعايرة",
     resourceType: "طريقة تصنيع معملي 🧪",
     protocolMatch: "oil_extraction",
-    notes: "شرح طريقة استخلاص الزيوت النباتية والطبية من الأعشاب والمعايرة المعملية.",
+    notes: "طريقة سريرية معملية لاستخلاص الزيوت الطبية من الأعشاب المفردة والمركبة.",
     isPinned: true,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-2",
-    title: "إعادة تدوير الصابون الرخيص — الجزء الأول",
+    id: "res-102",
+    title: "إعادة تدوير الصابون الرخيص — فيديو 1",
     url: "https://drive.google.com/file/d/1N1BWtqp-vA7m7ZKyCl7ObG-B3zpXRNJC/view?usp=sharing",
     category: "عام ومستندات",
     resourceType: "فيديو شرح 🎥",
     protocolMatch: "soap_recycling_1",
-    notes: "طريقة إعادة تدوير وتصنيع الصابون الطبيعي المعملي — الفيديو الأول.",
+    notes: "الدرس الأول في إعادة تدوير الصابون التجاري وتحويله إلى صابون استشفائي علاجية.",
     isPinned: true,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-3",
-    title: "إعادة تدوير الصابون الرخيص — الجزء الثاني",
+    id: "res-103",
+    title: "إعادة تدوير الصابون الرخيص — فيديو 2",
     url: "https://drive.google.com/file/d/1N1BWtqp-vA7m7ZKyCl7ObG-B3zpXRNJC/view?usp=sharing",
     category: "عام ومستندات",
     resourceType: "فيديو شرح 🎥",
     protocolMatch: "soap_recycling_2",
-    notes: "متابعة خطوات صهر وإعادة تصليح وتدوير خلطات الصابون بالصودا والزيوت.",
+    notes: "الدرس الثاني لضبط معايير القلوية وإضافة الزيوت الشافية للصابون المعاد تصنيعه.",
     isPinned: false,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-4",
-    title: "إعادة تدوير الصابون الرخيص — الجزء الثالث (وثيقة ومستند)",
+    id: "res-104",
+    title: "إعادة تدوير الصابون الرخيص — وثيقة ومستند فيديو 3",
     url: "https://docs.google.com/document/d/1lZwZ_cLa70A98jj3gvX6_Dh7op9pE74go1AR6Bdq2Lc/edit?usp=sharing",
     category: "عام ومستندات",
     resourceType: "مستند PDF 📄",
     protocolMatch: "soap_recycling_doc",
-    notes: "مستند ووثيقة خطوات وإرشادات إعادة تدوير وتحسين جودة الصابون.",
+    notes: "المستند والجدول المعملي الموثق لمقادير إعادة تدوير وتحسين الصابون.",
     isPinned: false,
-    duration: "مستند رقمي",
+    duration: "مستند رقمي 📄",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-5",
+    id: "res-105",
     title: "تركيبة زيوت لكافة الأمراض الجلدية",
     url: "https://drive.google.com/file/d/1aISgTLh5XoLe-fYLn83RavBXduI3t_t8/view?usp=sharing",
-    category: "تشخيص ومعايرة",
+    category: "عام ومستندات",
     resourceType: "درس تخصصي 🎓",
     protocolMatch: "skin_oils_formula",
-    notes: "تركيبة معملية للزيوت الشافية لمختلف حالات الإكزيما والصدفية والطفح الجلدي.",
+    notes: "توليفة زيوت حمادية جامعة للإكزيما والصدفية والحكة والتحسس الجلدي.",
     isPinned: true,
-    duration: "درس تخصصي",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-6",
+    id: "res-106",
     title: "تفريغات بنان الشريف للدورة التخصصية (PDF)",
     url: "https://drive.google.com/file/d/1d0utrwmRIRJA5Xrac8EGZnGld5Z40j4A/view?usp=sharing",
     category: "عام ومستندات",
     resourceType: "مستند PDF 📄",
-    protocolMatch: "bonan_transcriptions",
-    notes: "التفريغ النصي الشامل والمدقق للدورة التخصصية المعتمدة للأستاذ بلال حمادي.",
+    protocolMatch: "specialized_course_notes",
+    notes: "التفريغات السريرية الكاملة الموثقة للدورة التخصصية للأستاذ بلال حمادي.",
     isPinned: true,
-    duration: "وثيقة PDF",
+    duration: "وثيقة PDF 📄",
     speaker: "بنان الشريف"
   },
   {
-    id: "res-7",
+    id: "res-107",
     title: "مناقشة الدورة التخصصية — الأسئلة والأجوبة والوصفات (PDF)",
     url: "https://drive.google.com/file/d/1_VfDP2i8uXXORIOCF1vBT92_A10X8EAV/view?usp=sharing",
     category: "عام ومستندات",
     resourceType: "مستند PDF 📄",
-    protocolMatch: "course_qna_recipes",
-    notes: "كتيب إجابات الاستفسارات السريرية والوصفات المجربة والدقيقة بالدورة.",
+    protocolMatch: "qa_course_recipes",
+    notes: "تجميع إجابات الأسئلة السريرية والوصفات العلاجية المعتمدة بالدورة.",
     isPinned: false,
-    duration: "وثيقة PDF",
+    duration: "وثيقة PDF 📄",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-8",
-    title: "نصائح من ذهب عن تصنيع الصابون الطبيعي",
+    id: "res-108",
+    title: "نصائح من ذهب عن الصابون الطبيعي",
     url: "https://drive.google.com/file/d/1digD3ADwSqu6f4X19FdI26sH4QMPNSCW/view?usp=sharing",
     category: "تشخيص ومعايرة",
-    resourceType: "فيديو شرح 🎥",
+    resourceType: "درس تخصصي 🎓",
     protocolMatch: "soap_golden_tips",
-    notes: "إرشادات معملية ذهبية لنجاح الصابون الطبيعي وضبط نسب الزيوت والهيدروكسيد.",
+    notes: "توجيهات معملية ذهبية لحفظ القوام ومنع تزنخ الزيوت في تصنيع الصابون العلاجي.",
     isPinned: false,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-9",
+    id: "res-109",
     title: "بروتوكول علاج هشاشة العظام وآلام الفقرات",
     url: "https://drive.google.com/file/d/1XfH5tixIpTO44GgwXmLaY-Psi7wO4PBA/view?usp=sharing",
-    category: "تشخيص ومعايرة",
-    resourceType: "درس تخصصي 🎓",
-    protocolMatch: "osteoporosis_protocol",
-    notes: "شرح علاج هشاشة العظام وتقوية البنية الخلطية وإعادة بناء الغضاريف والمفاصل.",
-    isPinned: false,
-    duration: "درس تخصصي",
+    category: "دماغ وذاكرة",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "bone_osteoporosis",
+    notes: "شرح علاج ضعف العظام والدسك وتغذية الغضاريف بالمعاجين المسخنة.",
+    isPinned: true,
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-10",
-    title: "منافع الخل العضوي والشراب السكنجبيني",
+    id: "res-110",
+    title: "منافع الخل العضوي والمخمرات الطبيعية",
     url: "https://drive.google.com/file/d/1DxKjcMmz3sxHBDsJdnJa05kJw3f5AV4v/view?usp=sharing",
     category: "قولون وهضم",
-    resourceType: "فيديو شرح 🎥",
+    resourceType: "درس تخصصي 🎓",
     protocolMatch: "vinegar_benefits",
-    notes: "خواص الخل العضوي لتطهير الأمعاء وفتح سدد الكبد وتقوية الهضم والقولون.",
+    notes: "تأصيل منافع الخل الملكي والسكنجبين في فتح سدد الكبد وتطهير الأمعاء.",
     isPinned: false,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-11",
+    id: "res-111",
     title: "كيفية استخلاص زيت العكبر (البروبوليس)",
     url: "https://drive.google.com/file/d/1rNnMgzOoZgyGOkg_EdCEqh9TP1c0U19a/view?usp=sharing",
     category: "تشخيص ومعايرة",
     resourceType: "طريقة تصنيع معملي 🧪",
-    protocolMatch: "propolis_oil_extraction",
-    notes: "خطوات استخلاص زيت الصمغ العكبري النقي لاستخدامه في الترياقات والمراهم.",
+    protocolMatch: "propolis_oil_extract",
+    notes: "خطوات حل واستخلاص العكبر النقي بالزيوت المسخنة لرفع المناعة وتطهير اللوزتين.",
     isPinned: false,
-    duration: "طريقة معملية",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-12",
+    id: "res-112",
     title: "نحو ثقافة طبية علمية — الرؤية والمنهج السريري",
     url: "https://drive.google.com/file/d/1OZkkwxHmo8OWXPSk21MNyT-TjuoQnsED/view?usp=sharing",
     category: "عام ومستندات",
     resourceType: "درس تخصصي 🎓",
-    protocolMatch: "scientific_herbal_culture",
-    notes: "محاضرة منهجية لتأصيل الطب العربي والخلطي وفق الأسس العلمية المعاصرة.",
+    protocolMatch: "medical_culture_vision",
+    notes: "محاضرة تأصيلية لبناء الوعي الطبي السليم والقواعد الخلطية السريرية.",
     isPinned: false,
-    duration: "درس تخصصي",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-13",
+    id: "res-113",
     title: "طريقة تصنيع كرياتين الشعر الطبيعي",
     url: "https://drive.google.com/file/d/1eEadxfPePjIv01VJPR9kQeseYnJwLADt/view?usp=sharing",
     category: "تشخيص ومعايرة",
     resourceType: "طريقة تصنيع معملي 🧪",
-    protocolMatch: "natural_keratin_hair",
-    notes: "تركيبة معملية لتمليس وتنبيت وتغذية بصيلات الشعر بالمكونات الطبيعية.",
+    protocolMatch: "natural_hair_keratin",
+    notes: "تركيبة معملية آمنة لتنعيم الشعر وتغذية البصيلات بالزيوت والأعشاب.",
     isPinned: false,
-    duration: "طريقة معملية",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-14",
+    id: "res-114",
     title: "علاج داخلي لروائح الإبط والعرق والفضول الخلطية",
     url: "https://drive.google.com/file/d/1qBJrwy7eUF4EEMwpBYyIsxmEbq8znV3U/view?usp=sharing",
     category: "إدمان وتطهير",
     resourceType: "فيديو شرح 🎥",
-    protocolMatch: "internal_body_odor",
-    notes: "برنامج تطهير السموم والفضول الصفراوية لمنع روائح العرق من الجذور.",
+    protocolMatch: "body_odor_internal",
+    notes: "تنقية الأخلاط الرديئة وتعديل إفراز الغدد العرقية من الداخل.",
     isPinned: false,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-15",
+    id: "res-115",
     title: "بروتوكول علاج السليوليت وتصريف الدهون تحت الجلد",
     url: "https://drive.google.com/file/d/14GUGweZszfKALbECaRwVQh_DW9bCxc_v/view?usp=sharing",
-    category: "تشخيص ومعايرة",
+    category: "عام ومستندات",
     resourceType: "فيديو شرح 🎥",
-    protocolMatch: "cellulite_treatment",
-    notes: "وصفة وطريقة تدليك لتفكيك الترسبات البلغمية والدهنية وشد البشرة.",
+    protocolMatch: "cellulite_therapy",
+    notes: "تفتيت التكتلات البلغمية والدهنية تحت الجلد بالمراهم والزيوت الحارة.",
     isPinned: false,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   },
   {
-    id: "res-16",
-    title: "العلاج الداخلي والخارجي للتعرق الزائد وتطهير البدن",
+    id: "res-116",
+    title: "التطهير الداخلي والوقاية من التعرق الخلطي",
     url: "https://drive.google.com/file/d/1qBJrwy7eUF4EEMwpBYyIsxmEbq8znV3U/view?usp=sharing",
     category: "إدمان وتطهير",
     resourceType: "فيديو شرح 🎥",
-    protocolMatch: "sweat_detox_protocol",
-    notes: "بروتوكول تكميلي لتعديل الخلط الحار وتطهير الإبط والمجاري العرقية.",
+    protocolMatch: "body_detox_sweat_v2",
+    notes: "إكمال برنامج التخلص من السموم الفائضة والتعرق الحاد بمشروبات التنقية.",
     isPinned: false,
-    duration: "درس فيديو",
+    duration: "فيديو شرح 🎥",
     speaker: "الأستاذ بلال حمادي"
   }
 ];
@@ -1796,7 +1796,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       try {
-        const storedRes = localStorage.getItem("al_shifa_clinical_resources");
+        const storedRes = localStorage.getItem("al_shifa_clinical_resources_v3");
         if (storedRes) {
           const parsed = JSON.parse(storedRes);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -1812,7 +1812,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("al_shifa_clinical_resources", JSON.stringify(resourcesList));
+        localStorage.setItem("al_shifa_clinical_resources_v3", JSON.stringify(resourcesList));
       } catch (e) {
         console.error("Error saving clinical resources to localStorage:", e);
       }
@@ -1861,7 +1861,7 @@ export default function AdminDashboard() {
       setResourcesList(INITIAL_CLINICAL_RESOURCES);
       if (typeof window !== "undefined") {
         try {
-          localStorage.removeItem("al_shifa_clinical_resources");
+          localStorage.removeItem("al_shifa_clinical_resources_v3");
         } catch (e) {
           console.error("Error clearing resources from localStorage:", e);
         }
