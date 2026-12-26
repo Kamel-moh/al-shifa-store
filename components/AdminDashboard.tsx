@@ -1146,74 +1146,194 @@ export interface ClinicalResource {
 export const INITIAL_CLINICAL_RESOURCES: ClinicalResource[] = [
   {
     id: "res-1",
-    title: "شرح بروتوكول علاج إدمان التبغ والمخدرات وتطهير الكبد الدماغي",
-    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    category: "إدمان وتطهير",
-    resourceType: "فيديو شرح 🎥",
-    protocolMatch: "addiction_smoking_detox",
-    notes: "يتضمن تفصيل استعمال عشبة حشيشة السعال لقطع رغبة النيكوتين، ومعجون الترياق الأعظم لتنقية الكبد والنخامية وإكسير السكنجبين.",
+    title: "استخلاص زيت أي عشبة",
+    url: "https://drive.google.com/file/d/1zkYM5HMoVpmNR8HZ_tebI-fz79y4pCVx/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "طريقة تصنيع معملي 🧪",
+    protocolMatch: "oil_extraction",
+    notes: "شرح طريقة استخلاص الزيوت النباتية والطبية من الأعشاب والمعايرة المعملية.",
     isPinned: true,
-    duration: "18:45 دقيقة",
+    duration: "درس فيديو",
     speaker: "الأستاذ بلال حمادي"
   },
   {
     id: "res-2",
-    title: "البروتوكول الشامل لعلاج القصور والفشل الكلوي ومرحلة التنقية الـ 45 يوماً",
-    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    category: "كلى وقصور",
-    resourceType: "درس تخصصي 🎓",
-    protocolMatch: "kidney_failure",
-    notes: "شرح خطوات إنضاج المادة وتنظيف المسالك وتطهير البول ورواسب القارورة مع تتبع دلالات اللسان.",
+    title: "إعادة تدوير الصابون الرخيص — الجزء الأول",
+    url: "https://drive.google.com/file/d/1N1BWtqp-vA7m7ZKyCl7ObG-B3zpXRNJC/view?usp=sharing",
+    category: "عام ومستندات",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "soap_recycling_1",
+    notes: "طريقة إعادة تدوير وتصنيع الصابون الطبيعي المعملي — الفيديو الأول.",
     isPinned: true,
-    duration: "24:10 دقيقة",
+    duration: "درس فيديو",
     speaker: "الأستاذ بلال حمادي"
   },
   {
     id: "res-3",
-    title: "طريقة توزين وتحضير معجون الترياق الأعظم وإكسير السكنجبين معملياً",
-    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    category: "تشخيص ومعايرة",
-    resourceType: "طريقة تصنيع معملي 🧪",
-    protocolMatch: "batch_formulas",
-    notes: "معايرة بالجرامات بدقة الصيدلة الخلطية مع ضبط الحرارة وشمع العسل وتخليط الأكاسير.",
-    isPinned: true,
-    duration: "12:30 دقيقة",
+    title: "إعادة تدوير الصابون الرخيص — الجزء الثاني",
+    url: "https://drive.google.com/file/d/1N1BWtqp-vA7m7ZKyCl7ObG-B3zpXRNJC/view?usp=sharing",
+    category: "عام ومستندات",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "soap_recycling_2",
+    notes: "متابعة خطوات صهر وإعادة تصليح وتدوير خلطات الصابون بالصودا والزيوت.",
+    isPinned: false,
+    duration: "درس فيديو",
     speaker: "الأستاذ بلال حمادي"
   },
   {
     id: "res-4",
-    title: "دليل التشغيل والقيادة السريرية المعتمد للمشرف والعطار المصنّع (2026)",
-    url: "https://example.com/clinical-manual-2026.pdf",
+    title: "إعادة تدوير الصابون الرخيص — الجزء الثالث (وثيقة ومستند)",
+    url: "https://docs.google.com/document/d/1lZwZ_cLa70A98jj3gvX6_Dh7op9pE74go1AR6Bdq2Lc/edit?usp=sharing",
     category: "عام ومستندات",
     resourceType: "مستند PDF 📄",
-    protocolMatch: "general_doc",
-    notes: "المستند الرسمي الموثق الشامل الذي يغطي الـ 66 بروتوكولاً وضوابط السلامة وفحوصات اللسان والقارورة.",
-    isPinned: true,
-    duration: "وثيقة PDF",
-    speaker: "مكتب التحكيم السريري"
+    protocolMatch: "soap_recycling_doc",
+    notes: "مستند ووثيقة خطوات وإرشادات إعادة تدوير وتحسين جودة الصابون.",
+    isPinned: false,
+    duration: "مستند رقمي",
+    speaker: "الأستاذ بلال حمادي"
   },
   {
     id: "res-5",
-    title: "علامات اللسان والقارورة في التشخيص الأخلاطي المتقدم (بلغمي، سوداوي، صفراوي)",
-    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    category: "دماغ وذاكرة",
-    resourceType: "فيديو شرح 🎥",
-    protocolMatch: "diagnosis_signs",
-    notes: "فيديو تدريبي للمشرفين لتميز الحمرة الجانبية والطبقة الرمادية ورواسب القارورة وقراءات التحاليل.",
-    isPinned: false,
-    duration: "15:20 دقيقة",
+    title: "تركيبة زيوت لكافة الأمراض الجلدية",
+    url: "https://drive.google.com/file/d/1aISgTLh5XoLe-fYLn83RavBXduI3t_t8/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "درس تخصصي 🎓",
+    protocolMatch: "skin_oils_formula",
+    notes: "تركيبة معملية للزيوت الشافية لمختلف حالات الإكزيما والصدفية والطفح الجلدي.",
+    isPinned: true,
+    duration: "درس تخصصي",
     speaker: "الأستاذ بلال حمادي"
   },
   {
     id: "res-6",
-    title: "علاج القولون العصبي التقرحي وسفوف القولون الخماسي",
-    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    title: "تفريغات بنان الشريف للدورة التخصصية (PDF)",
+    url: "https://drive.google.com/file/d/1d0utrwmRIRJA5Xrac8EGZnGld5Z40j4A/view?usp=sharing",
+    category: "عام ومستندات",
+    resourceType: "مستند PDF 📄",
+    protocolMatch: "bonan_transcriptions",
+    notes: "التفريغ النصي الشامل والمدقق للدورة التخصصية المعتمدة للأستاذ بلال حمادي.",
+    isPinned: true,
+    duration: "وثيقة PDF",
+    speaker: "بنان الشريف"
+  },
+  {
+    id: "res-7",
+    title: "مناقشة الدورة التخصصية — الأسئلة والأجوبة والوصفات (PDF)",
+    url: "https://drive.google.com/file/d/1_VfDP2i8uXXORIOCF1vBT92_A10X8EAV/view?usp=sharing",
+    category: "عام ومستندات",
+    resourceType: "مستند PDF 📄",
+    protocolMatch: "course_qna_recipes",
+    notes: "كتيب إجابات الاستفسارات السريرية والوصفات المجربة والدقيقة بالدورة.",
+    isPinned: false,
+    duration: "وثيقة PDF",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-8",
+    title: "نصائح من ذهب عن تصنيع الصابون الطبيعي",
+    url: "https://drive.google.com/file/d/1digD3ADwSqu6f4X19FdI26sH4QMPNSCW/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "soap_golden_tips",
+    notes: "إرشادات معملية ذهبية لنجاح الصابون الطبيعي وضبط نسب الزيوت والهيدروكسيد.",
+    isPinned: false,
+    duration: "درس فيديو",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-9",
+    title: "بروتوكول علاج هشاشة العظام وآلام الفقرات",
+    url: "https://drive.google.com/file/d/1XfH5tixIpTO44GgwXmLaY-Psi7wO4PBA/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "درس تخصصي 🎓",
+    protocolMatch: "osteoporosis_protocol",
+    notes: "شرح علاج هشاشة العظام وتقوية البنية الخلطية وإعادة بناء الغضاريف والمفاصل.",
+    isPinned: false,
+    duration: "درس تخصصي",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-10",
+    title: "منافع الخل العضوي والشراب السكنجبيني",
+    url: "https://drive.google.com/file/d/1DxKjcMmz3sxHBDsJdnJa05kJw3f5AV4v/view?usp=sharing",
     category: "قولون وهضم",
     resourceType: "فيديو شرح 🎥",
-    protocolMatch: "colon_ibs",
-    notes: "تطبيق عملي لإنضاج القولون النازل ودبغ جدار المعدة مع صمغ الهشاب وخل الأعشاب.",
+    protocolMatch: "vinegar_benefits",
+    notes: "خواص الخل العضوي لتطهير الأمعاء وفتح سدد الكبد وتقوية الهضم والقولون.",
     isPinned: false,
-    duration: "09:40 دقيقة",
+    duration: "درس فيديو",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-11",
+    title: "كيفية استخلاص زيت العكبر (البروبوليس)",
+    url: "https://drive.google.com/file/d/1rNnMgzOoZgyGOkg_EdCEqh9TP1c0U19a/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "طريقة تصنيع معملي 🧪",
+    protocolMatch: "propolis_oil_extraction",
+    notes: "خطوات استخلاص زيت الصمغ العكبري النقي لاستخدامه في الترياقات والمراهم.",
+    isPinned: false,
+    duration: "طريقة معملية",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-12",
+    title: "نحو ثقافة طبية علمية — الرؤية والمنهج السريري",
+    url: "https://drive.google.com/file/d/1OZkkwxHmo8OWXPSk21MNyT-TjuoQnsED/view?usp=sharing",
+    category: "عام ومستندات",
+    resourceType: "درس تخصصي 🎓",
+    protocolMatch: "scientific_herbal_culture",
+    notes: "محاضرة منهجية لتأصيل الطب العربي والخلطي وفق الأسس العلمية المعاصرة.",
+    isPinned: false,
+    duration: "درس تخصصي",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-13",
+    title: "طريقة تصنيع كرياتين الشعر الطبيعي",
+    url: "https://drive.google.com/file/d/1eEadxfPePjIv01VJPR9kQeseYnJwLADt/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "طريقة تصنيع معملي 🧪",
+    protocolMatch: "natural_keratin_hair",
+    notes: "تركيبة معملية لتمليس وتنبيت وتغذية بصيلات الشعر بالمكونات الطبيعية.",
+    isPinned: false,
+    duration: "طريقة معملية",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-14",
+    title: "علاج داخلي لروائح الإبط والعرق والفضول الخلطية",
+    url: "https://drive.google.com/file/d/1qBJrwy7eUF4EEMwpBYyIsxmEbq8znV3U/view?usp=sharing",
+    category: "إدمان وتطهير",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "internal_body_odor",
+    notes: "برنامج تطهير السموم والفضول الصفراوية لمنع روائح العرق من الجذور.",
+    isPinned: false,
+    duration: "درس فيديو",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-15",
+    title: "بروتوكول علاج السليوليت وتصريف الدهون تحت الجلد",
+    url: "https://drive.google.com/file/d/14GUGweZszfKALbECaRwVQh_DW9bCxc_v/view?usp=sharing",
+    category: "تشخيص ومعايرة",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "cellulite_treatment",
+    notes: "وصفة وطريقة تدليك لتفكيك الترسبات البلغمية والدهنية وشد البشرة.",
+    isPinned: false,
+    duration: "درس فيديو",
+    speaker: "الأستاذ بلال حمادي"
+  },
+  {
+    id: "res-16",
+    title: "العلاج الداخلي والخارجي للتعرق الزائد وتطهير البدن",
+    url: "https://drive.google.com/file/d/1qBJrwy7eUF4EEMwpBYyIsxmEbq8znV3U/view?usp=sharing",
+    category: "إدمان وتطهير",
+    resourceType: "فيديو شرح 🎥",
+    protocolMatch: "sweat_detox_protocol",
+    notes: "بروتوكول تكميلي لتعديل الخلط الحار وتطهير الإبط والمجاري العرقية.",
+    isPinned: false,
+    duration: "درس فيديو",
     speaker: "الأستاذ بلال حمادي"
   }
 ];
@@ -1494,18 +1614,19 @@ export default function AdminDashboard() {
       return matchSearch && matchCat;
     });
   }, [recipeSearchQuery, selectedRecipeCategory]);
-  const [patientsList, setPatientsList] = useState<PatientProfile[]>(() => {
+  const [patientsList, setPatientsList] = useState<PatientProfile[]>(INITIAL_PATIENTS);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_crm_patients");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) setPatientsList(parsed);
         }
       } catch (e) { console.error("Error loading CRM patients:", e); }
     }
-    return INITIAL_PATIENTS;
-  });
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1569,18 +1690,19 @@ export default function AdminDashboard() {
     setCopiedAngleIndex(index);
     setTimeout(() => setCopiedAngleIndex(null), 2500);
   };
-  const [couponsList, setCouponsList] = useState<Coupon[]>(() => {
+  const [couponsList, setCouponsList] = useState<Coupon[]>(INITIAL_COUPONS);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_coupons");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) setCouponsList(parsed);
         }
       } catch (e) { console.error("Error loading coupons:", e); }
     }
-    return INITIAL_COUPONS;
-  });
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1617,18 +1739,19 @@ export default function AdminDashboard() {
       prev.map((c) => (c.id === id ? { ...c, status: c.status === 'نشط' ? 'معطل' : 'نشط' } : c))
     );
   };
-  const [restockAlerts, setRestockAlerts] = useState<RestockAlert[]>(() => {
+  const [restockAlerts, setRestockAlerts] = useState<RestockAlert[]>(INITIAL_RESTOCK_ALERTS);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_restock_alerts");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) setRestockAlerts(parsed);
         }
       } catch (e) { console.error("Error loading restock alerts:", e); }
     }
-    return INITIAL_RESTOCK_ALERTS;
-  });
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1645,18 +1768,19 @@ export default function AdminDashboard() {
 
 
   // Simple Recipes & Emergency Management State
-  const [adminRecipesList, setAdminRecipesList] = useState<SimpleRecipe[]>(() => {
+  const [adminRecipesList, setAdminRecipesList] = useState<SimpleRecipe[]>(INITIAL_SIMPLE_RECIPES);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("al_shifa_admin_recipes");
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) setAdminRecipesList(parsed);
         }
       } catch (e) { console.error("Error loading admin recipes:", e); }
     }
-    return INITIAL_SIMPLE_RECIPES;
-  });
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1666,23 +1790,24 @@ export default function AdminDashboard() {
     }
   }, [adminRecipesList]);
 
-  // 🔄 Portal 15: Clinical Resources localStorage Persistence (Lazy Initializer Fix)
-  const [resourcesList, setResourcesList] = useState<ClinicalResource[]>(() => {
+  const [resourcesList, setResourcesList] = useState<ClinicalResource[]>(INITIAL_CLINICAL_RESOURCES);
+
+  // 🔄 Portal 15: Clinical Resources localStorage Persistence
+  useEffect(() => {
     if (typeof window !== "undefined") {
       try {
         const storedRes = localStorage.getItem("al_shifa_clinical_resources");
         if (storedRes) {
           const parsed = JSON.parse(storedRes);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
+            setResourcesList(parsed);
           }
         }
       } catch (e) {
         console.error("Error loading clinical resources from localStorage:", e);
       }
     }
-    return INITIAL_CLINICAL_RESOURCES;
-  });
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
