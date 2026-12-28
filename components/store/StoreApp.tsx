@@ -147,15 +147,16 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   if (!productName) return "";
   const name = productName.trim();
 
+  if (name.includes("روح الخل") || name.includes("الزوائد الجلدية") || name.includes("الثآليل") || name.includes("التآليل")) {
+    return "الزوائد الجلدية والثآليل ومسمار القدم والشامات";
+  }
+  if (name.includes("تالم السحايا") || name.includes("أغشية الدماغ") || name.includes("تعديل السحايا") || name.includes("تبريد الدماغ")) {
+    return "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة";
+  }
+
   // Explicit mappings for specific herbs and products
   if (name.includes("لحاء الصفصاف") || name.includes("الصفصاف الأبيض")) {
     return "المفاصل والعظام والدسك وتآكل الغضاريف";
-  }
-  if (name.includes("روح الخل") || name.includes("الزوائد الجلدية") || name.includes("الثآليل") || name.includes("مسمار القدم")) {
-    return "الجلد والشعر والتجميل";
-  }
-  if (name.includes("السحايا") || name.includes("أغشية الدماغ") || name.includes("مغلي أعشاب تبريد الدماغ")) {
-    return "الأعصاب والعين والتروية";
   }
   if (name.includes("إزالة الشعر") || name.includes("زيت السعد") || name.includes("النشادر")) {
     return "الجلد والشعر والتجميل";
@@ -286,8 +287,8 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🧠",
     desc: "الشقيقة، ضعف النظر، الأرق، التوتر، التصلب، باركنسون، واللقوة",
     diseases: [
+      { id: "meningitis", title: "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة", humoralNote: "ورم حار بأغشية الدماغ من غلبة الدم والصفراء المحترقة والتبريد الباطني والموضعي مع فصد القيفال", queryKeywords: ["سحايا", "السحايا", "أغشية الدماغ", "حرارة الرأس", "ورم حار بالرأس", "صداع حاد", "عناب", "شعير", "بنفسج"] },
       { id: "stroke_brain", title: "الجلطات وتقوية التروية الدماغية والذاكرة", humoralNote: "انسداد بلغمي سوداوي بمجاري الدم الدماغية", queryKeywords: ["جلطة", "تروية", "دماغ", "مخ"] },
-      { id: "meningitis", title: "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة", humoralNote: "ورم حار بأغشية الدماغ من غلبة الدم والصفراء المحترقة ويتطلب التبريد الباطني والموضعي وفصد القيفال", queryKeywords: ["سحايا", "التهاب السحايا", "أغشية الدماغ", "حرارة الرأس", "صداع حاد", "عناب", "شعير", "بنفسج"] },
       { id: "migraine", title: "الشقيقة والصداع النصفي المزمن", humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب", queryKeywords: ["شقيقة", "صداع", "رأس"] },
       { id: "eye_weakness", title: "ضعف النظر وإجهاد العين والماء الأبيض", humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري", queryKeywords: ["نظر", "عين", "ماء أبيض", "رؤية"] },
       { id: "insomnia_anxiety", title: "الأرق والتوتر واعتلال المزاج والوسواس", humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة", queryKeywords: ["أرق", "توتر", "وسواس", "مزاج", "نوم"] },
@@ -377,8 +378,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
       { id: "hair_removal_whitening", title: "مركب النشادر وزيت السعد لإزالة الشعر وتبييض البشرة", humoralNote: "إضعاف بصيلات الشعر الزائد وتبييض الجلد", queryKeywords: ["إزالة شعر", "زيت سعد", "نشادر"] },
       { id: "skin_peeling_whitening_mask", title: "قناع سكر النبات وقشور الفواكه لتفتيح وتقشير البشرة", humoralNote: "تقشير وتصفية الطبقة السطحية للبشرة", queryKeywords: ["تقشير", "تفتيح", "بشرة", "قناع"] },
       { id: "shingles_herpes", title: "الحزام الناري والهربس العصبي والطفح المؤلم", humoralNote: "التهاب ناري صفراوي بمسار الأعصاب الجلدية", queryKeywords: ["حزام ناري", "الحزام الناري", "هربس", "طفح عصبي"] },
-      { id: "ichthyosis_skin", title: "مرض السمكية والتحرشف والجفاف الجلدي الوراثي", humoralNote: "يبوسة وتجلد قشري جاف بجلد البدن", queryKeywords: ["سمكية", "السمكية", "تحرشف", "جفاف جلدي"] },
-      { id: "skin_tags_warts", title: "الزوائد الجلدية والثآليل ومسمار القدم والشامات", humoralNote: "رطوبة سوداوية أو بلغمية تجمدت بالجلد وتتطلب الكيّ الموضعي بـ روح الخل والبيتادين", queryKeywords: ["زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"] }
+      { id: "ichthyosis_skin", title: "مرض السمكية والتحرشف والجفاف الجلدي الوراثي", humoralNote: "يبوسة وتجلد قشري جاف بجلد البدن", queryKeywords: ["سمكية", "السمكية", "تحرشف", "جفاف جلدي"] }
     ]
   },
   {
@@ -429,7 +429,7 @@ export function normalizeArSearch(s: string): string {
   str = str.replace(/[ً-ْ]/g, "");
   str = str.replace(/[أإآء]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
   str = str.replace(/باركينسون/g, "باركنسون");
-  str = str.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, " ");
+  str = str.replace(/[\(\)\[\]\{\}\-\+\/\,\.\:\;\!\؟\?"'\`\_]/g, " ");
   return str.split(/\s+/).filter(Boolean).join(" ");
 }
 
@@ -493,21 +493,16 @@ export function matchArabicSearch(query: string, targetText: string): boolean {
 }
 
 export const ARABIC_SEARCH_CONCEPT_MAP: Record<string, string[]> = {
-  "السحايا": ["meningitis", "prod-meningitis-barley-cooling-tea", "rec-meningitis-barley-cooling-protocol", "سحايا", "التهاب السحايا", "أغشية الدماغ", "شعير", "عناب", "ورد", "بنفسج", "فصد القيفال", "عكبر", "تمر هندي"],
-  "التهاب السحايا": ["meningitis", "prod-meningitis-barley-cooling-tea", "rec-meningitis-barley-cooling-protocol", "سحايا", "التهاب السحايا", "أغشية الدماغ", "شعير", "عناب", "ورد", "بنفسج", "فصد القيفال", "عكبر", "تمر هندي"],
-  "التهاب اغشية الدماغ": ["meningitis", "prod-meningitis-barley-cooling-tea", "rec-meningitis-barley-cooling-protocol", "سحايا", "التهاب السحايا", "أغشية الدماغ", "شعير", "عناب", "ورد", "بنفسج", "فصد القيفال", "عكبر", "تمر هندي"],
-  "الزوائد الجلدية": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "زوائد جلدية": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "الثآليل": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "ثآليل": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "ثؤلول": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "الشامات": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "مسمار القدم": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "عين السمكة": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  "روح الخل": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
-  
-  
-  
+  "التآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
+  "تآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
+  "الثآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
+  "ثآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
+  "الزوائد الجلدية": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات"],
+  "مسمار القدم": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "كالو", "عين السمكة"],
+
+  "السحايا": ["stroke_brain", "epilepsy_seizures", "brain_neuro", "master_formula", "jamia_lemon_propolis_tonsils", "دماغ", "عاقر قرحا", "ترياق", "اللبان الذكر", "السكنجبين", "سحايا", "أغشية الدماغ"],
+  "التهاب السحايا": ["stroke_brain", "epilepsy_seizures", "brain_neuro", "master_formula", "jamia_lemon_propolis_tonsils", "دماغ", "عاقر قرحا", "ترياق", "اللبان الذكر", "السكنجبين", "سحايا", "أغشية الدماغ"],
+  "التهاب اغشية الدماغ": ["stroke_brain", "epilepsy_seizures", "brain_neuro", "master_formula", "jamia_lemon_propolis_tonsils", "دماغ", "عاقر قرحا", "ترياق", "اللبان الذكر", "السكنجبين", "سحايا", "أغشية الدماغ"],
   "قرح الفراش": ["bedsores_ulcers", "sijil", "قرحة فراش", "طريح الفراش", "تسلخات", "قرح"],
   "قرحة فراش": ["bedsores_ulcers", "sijil", "قرحة فراش", "طريح الفراش", "تسلخات", "قرح"],
   "طريح الفراش": ["bedsores_ulcers", "sijil", "قرحة فراش", "طريح الفراش", "تسلخات", "قرح"],
@@ -1130,7 +1125,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (70 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (66 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
