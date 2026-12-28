@@ -184,12 +184,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": " 35 تركيبة وباقة متوفرة",
+    "badge": " 36 تركيبة وباقة متوفرة",
     "color": "amber",
-    "productsCount":  35,
-    "productCount":  35,
-    "count":  35,
-    "itemsCount":  35,
+    "productsCount":  36,
+    "productCount":  36,
+    "count":  36,
+    "itemsCount":  36,
     "image": "/images/categories/ready-formulas.png",
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
@@ -410,6 +410,256 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
 ];
 
 const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
+{
+  "id": "prod-rf-sijil-powder-bedsores",
+  "image": "/images/products/divine_dry_powder.png",
+  "imageUrl": "/images/products/divine_dry_powder.png",
+  "img": "/images/products/divine_dry_powder.png",
+  "name": "تركيبة سجيل السريرية لعلاج قرح الفراش وترميم الأنسجة المنضغطة",
+  "arabicName": "تركيبة سجيل السريرية لعلاج قرح الفراش وترميم الأنسجة المنضغطة",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 2800,
+  "priceDZD": 2800,
+  "unit": "عبوة مطهرة 100غ فائقة التنعيم بالمختبر",
+  "stock": 50,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "بارد يابس مجفف للرطوبات العفنة وقاطع للتعفن والروائح",
+  "salesCount": 140,
+  "rating": 4.98,
+  "description": "تركيبة سجيل الترياقية السريرية من مطحون العكبر الجبلي والمرة والصبر الأسود والقسط الهندي والحناء والشبة وأكسيد الزنك. مخصصة لتطهير وتجفيف قرح الفراش الشديدة والتسلخات لدى طريحي الفراش وكبار السن، وكتم الروائح العفنة وسحب التقيحات مع تسريع بناء الأنسجة الجديدة.",
+  "badge": "شفاء قرح الفراش 🛏️🌿",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "تجفيف تقرحات قرح الفراش العفنة وتطهير الصديد والتقيحات الخرجية",
+    "إزالة الروائح الكريهة وحماية الأنسجة المنضغطة من التنخر النسيجي",
+    "تسريع ترميم الأنسجة الجلديّة وإغلاق القروح لدى طريحي الفراش"
+  ],
+  "safetyNotes": "تُمح المنطقة بمحلول بيكربونات الصوديوم المعقم ثم البوفيدون الأحمر قبل رش البودرة مرتين يومياً.",
+  "weightVariants": [
+    {
+      "weight": "100غ بودرة",
+      "price": 2800
+    }
+  ],
+  "symptoms": [
+    "قرح الفراش",
+    "قرحة فراش",
+    "طريح الفراش",
+    "تسلخات الجلد",
+    "تنخر الأنسجة",
+    "سجيل",
+    "أكسيد الزنك"
+  ],
+  "aliases": [
+    "قرح الفراش",
+    "سجيل",
+    "قرحة فراش",
+    "طريح الفراش",
+    "تسلخات"
+  ]
+},
+{
+  "id": "prod-rf-sijil-powder-gangrene",
+  "image": "/images/products/divine_dry_powder.png",
+  "imageUrl": "/images/products/divine_dry_powder.png",
+  "img": "/images/products/divine_dry_powder.png",
+  "name": "تركيبة سجيل السريرية لعلاج الغرغرينا والتقرحات الشريانية والسكري",
+  "arabicName": "تركيبة سجيل السريرية لعلاج الغرغرينا والتقرحات الشريانية والسكري",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 3200,
+  "priceDZD": 3200,
+  "unit": "عبوة ترياقية مطهرة 100غ فائقة التنعيم",
+  "stock": 45,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس مفتح ومجفف محارب للتعفن النسيجي والبتار",
+  "salesCount": 165,
+  "rating": 4.99,
+  "description": "تركيبة سجيل السريرية من مطحون الأعشاب السبعة الترياقية وأكسيد الزنك، مجهزة لمقاومة تعفن الأنسجة الشريانية والغرغرينا المفتوحة والأقدام السكرية، وتجفيف الصديد العفن وقطع الروائح وحصار امتداد بتار الأنسجة.",
+  "badge": "حصار الغرغرينا 🩸🌿",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "مقاومة تنخر الأنسجة الشريانية وحصار امتداد الغرغرينا",
+    "تجفيف التقيحات والصديد العفن وقطع الروائح الكريهة بالقدم السكرية",
+    "تحفيز بناء الأنسجة الحية وتنشيط التروية الجدارية"
+  ],
+  "safetyNotes": "تُمسح المنطقة بمحلول البيكربونات ثم البوفيدون الأحمر وتُرش البودرة مرتين يومياً.",
+  "weightVariants": [
+    {
+      "weight": "100غ بودرة",
+      "price": 3200
+    }
+  ],
+  "symptoms": [
+    "الغرغرينا",
+    "غرغرينا",
+    "قدم سكرية",
+    "تقرحات شريانية",
+    "تنخر الأنسجة",
+    "سجيل"
+  ],
+  "aliases": [
+    "الغرغرينا",
+    "غرغرينا",
+    "سجيل",
+    "قدم سكرية"
+  ]
+},
+{
+  "id": "prod-rf-sijil-powder-breast-cancer",
+  "image": "/images/products/divine_dry_powder.png",
+  "imageUrl": "/images/products/divine_dry_powder.png",
+  "img": "/images/products/divine_dry_powder.png",
+  "name": "تركيبة سجيل السريرية لعلاج تقرحات سرطان الثدي والأورام الجلدية",
+  "arabicName": "تركيبة سجيل السريرية لعلاج تقرحات سرطان الثدي والأورام الجلدية",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 3500,
+  "priceDZD": 3500,
+  "unit": "عبوة تخصصية 100غ مطحونة ومغربلة بالمختبر",
+  "stock": 40,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "حار يابس مجفف للفضول التقيحية ومكثف للأنسجة",
+  "salesCount": 130,
+  "rating": 4.97,
+  "description": "تركيبة سجيل التخصصية لتطهير وتجفيف تقرحات وإفرازات أورام الثدي والجلد المفتوحة، وكتم الروائح العفنة وحصار انتشار الفضول التقيحية بالموضع مع تسكين تهيج الأنسجة المحيطة بالورم.",
+  "badge": "ترميم تقرحات الورم 🎗️🌿",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "تجفيف تقرحات وإفرازات أورام الثدي والجلد المفتوحة",
+    "كتم الروائح العفنة وحصار انتشار الفضول التقيحية بالجلد",
+    "تطهير القروح وتسكين التهيج النسيجي المحيط بالورم"
+  ],
+  "safetyNotes": "تُستخدم مع بروتوكول التأسيس الباطني للأورام (صمغ الأشق والقطف العكبر).",
+  "weightVariants": [
+    {
+      "weight": "100غ بودرة",
+      "price": 3500
+    }
+  ],
+  "symptoms": [
+    "سرطان الثدي المتقرح",
+    "تقرحات سرطان الثدي",
+    "أورام جلدية مفتوحة",
+    "صديد الورم",
+    "سجيل"
+  ],
+  "aliases": [
+    "سرطان الثدي المتقرح",
+    "تقرحات سرطان الثدي",
+    "سجيل"
+  ]
+},
+{
+  "id": "prod-rf-sijil-powder-haemorrhoids",
+  "image": "/images/products/divine_dry_powder.png",
+  "imageUrl": "/images/products/divine_dry_powder.png",
+  "img": "/images/products/divine_dry_powder.png",
+  "name": "مرهم وبودرة سجيل لعلاج البواسير والنواسير والشرخ النازف",
+  "arabicName": "مرهم وبودرة سجيل لعلاج البواسير والنواسير والشرخ النازف",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 2900,
+  "priceDZD": 2900,
+  "unit": "طقم موزع (بودرة 100غ + عبوة فازلين معقم 100غ)",
+  "stock": 60,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "بارد قابض يابس لانكماش الأوردة وإيقاف النزيف",
+  "salesCount": 180,
+  "rating": 4.96,
+  "description": "طقم سجيل المزدوج (بودرة سجيل السريرية + فازلين معقم) لخلط وتدهين البواسير والنواسير النازفة والشرخ الشرجي مرتين يومياً. يضمن انكماش الحلمات البارزة وقطع النزيف وإغلاق النواسير المفتوحة.",
+  "badge": "إغلاق النواسير والبواسير 💩🌿",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "انكماش حلمات البواسير البارزة وقطع النزيف الشرجي الفوري",
+    "إغلاق وتجفيف إفرازات النواسير والشرخ الشرجي",
+    "تسكين الآلام والحكة الشرجية وتطهير الموضع"
+  ],
+  "safetyNotes": "يُخلط جزيء من البودرة مع الفازلين أولاً بأول وتُدهن المنطقة مرتين يومياً.",
+  "weightVariants": [
+    {
+      "weight": "طقم مزدوج",
+      "price": 2900
+    }
+  ],
+  "symptoms": [
+    "بواسير نازفة",
+    "نواسير",
+    "شرخ شرجي",
+    "نزيف شرجي",
+    "مرهم سجيل",
+    "فازلين للبواسير"
+  ],
+  "aliases": [
+    "بواسير نازفة",
+    "نواسير",
+    "مرهم سجيل",
+    "شرخ شرجي"
+  ]
+},
+{
+  "id": "prod-rf-sijil-powder-fungi-skin",
+  "image": "/images/products/divine_dry_powder.png",
+  "imageUrl": "/images/products/divine_dry_powder.png",
+  "img": "/images/products/divine_dry_powder.png",
+  "name": "بودرة سجيل المطهرة لعلاج الفطريات والتسلخات وتقرحات الجلد",
+  "arabicName": "بودرة سجيل المطهرة لعلاج الفطريات والتسلخات وتقرحات الجلد",
+  "category": "ready_formulas",
+  "categorySlug": "ready-formulas",
+  "categoryId": "ready_formulas",
+  "type": "ready_formulas",
+  "price": 2600,
+  "priceDZD": 2600,
+  "unit": "عبوة بودرة جافة 100غ مع محقن رش مطهر",
+  "stock": 55,
+  "stockStatus": "in_stock",
+  "inStock": true,
+  "temperament": "بارد يابس مجفف للرطوبات القاتل للفطريات",
+  "salesCount": 210,
+  "rating": 4.95,
+  "description": "بودرة سجيل المطهرة الجافة المخصصة للرش المباشر بين أصابع القدمين وعلى تسلخات الجلد وتقرحات الصدفية والأكزيما. تقضي فوراً على الفطريات المزمنة وتزيل الروائح الكريهة وتجفف التسلخات.",
+  "badge": "مطهر الفطريات والتسلخات 🌿✨",
+  "origin": "مختبر الشفاء الأخضر 🇩🇿",
+  "benefits": [
+    "القضاء الفوري على فطريات بين أصابع القدمين وتسلخات الجلد",
+    "قطع الروائح الكريهة الناتجة عن التعرق والرطوبة الفطرية",
+    "تجفيف بثور وتقرحات الصدفية والأكزيما وتسكين الحكة"
+  ],
+  "safetyNotes": "تُرش البودرة جافة ومباشرة على مكان الفطريات والتسلخات 1-2 مرة يومياً.",
+  "weightVariants": [
+    {
+      "weight": "100غ بودرة",
+      "price": 2600
+    }
+  ],
+  "symptoms": [
+    "فطريات القدمين",
+    "تسلخات بين الأصابع",
+    "روائح القدمين",
+    "تقرحات الصدفية",
+    "سجيل"
+  ],
+  "aliases": [
+    "فطريات القدمين",
+    "تسلخات الجلد",
+    "سجيل",
+    "روائح القدمين"
+  ]
+},
+
   {
     "id": "prod-rf-green-healing-detox-bundle",
     "image": "/images/products/green_healing_detox_bundle.png",
@@ -6469,9 +6719,9 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     ],
     "categoryName": "الخل العضوي والمخمرات الطبيعية",
     "arabicCategory": "الخل العضوي والمخمرات",
-    "image": "/images/products/skanjabin_squill.png",
-    "imageUrl": "/images/products/skanjabin_squill.png",
-    "img": "/images/products/skanjabin_squill.png",
+    "image": "/images/categories/vinegar-fermented.png",
+    "imageUrl": "/images/categories/vinegar-fermented.png",
+    "img": "/images/categories/vinegar-fermented.png",
     "iconImage": "/images/categories/vinegar-fermented.png",
     "aliases": ["ready_formulas", "ready-formulas", "الخلطات والتركيبات الجاهزة", "معجون", "سفوف", "باك"]
   },
@@ -9886,7 +10136,108 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
     "الخواجوا"
   ]
 }
-];
+,
+    {
+      "id": "prod-triyaq-azam-shamil",
+      "name": "توليفة \"الترياق الأعظم الشامل\" (لتطهير البدن وتنقية الأحشاء والجلد)",
+      "categoryId": "ready-formulas",
+      "type": "ready_formulas",
+      "subcategory": "أورام وتغذية وتنقية",
+      "price": 3800,
+      "priceDZD": 3800,
+      "unit": "عبوة ترياقية تخصصية (500غ) مطحونة ومجهزة للاستعمال المباشر",
+      "stock": 35,
+      "stockStatus": "available",
+      "inStock": true,
+      "temperament": "حار يابس جامِع ومفتح للسدد وترياقي عام",
+      "salesCount": 140,
+      "rating": 5.0,
+      "description": "التوليفة الترياقية الملكية الباطنية الشاملة من 9 أعشاب ترياقية نادرة (الأرقطيون، حماض الأغنام، الدردار الزلق، حبة البركة، الراوند، القسط الهندي، الإشناسيا، الإذريون، والكمون) لتصريف الفضول السوداوية والصفراوية، وحصار التكتلات والأورام، وتطهير الأحشاء والدم وتنقية ظاهر الجلد.",
+      "badge": "👑 الترياق الأعظم الشامل",
+      "origin": "الجزائر / تركيبات الأستاذ بلال حمادي 2026",
+      "benefits": [
+        "حصار الخلايا الرديئة وتكليس التكتلات والأورام بمختلف أجهزة البدن",
+        "تغسيل وتنقية الدم والأحشاء وتفتيح سدد الكبد والطحال والمساريق",
+        "تصفية ظاهر الجلد من الأكزيما والصدفية والتقرحات الناتجة عن تعفن الأخلاط",
+        "رفع الكفاءة المناعية العامة وتصفية الفضول السوداوية والصفراوية الخاثرة"
+      ],
+      "usage": "تناول ملعقة صغيرة (أو سف 1غ) 4 مرات يومياً قبل الوجبات وقبل النوم مع كوب ماء دافئ أو إكسير السكنجبين.",
+      "safetyNotes": "تجنب الحوامل والنزيف الحاد. يلتزم المعالج بتتبع حركة القولون يومياً.",
+      "keywords": [
+        "الترياق الأعظم",
+        "الترياق الأعظم الشامل",
+        "الأرقطيون",
+        "حماض الأغنام",
+        "الحميض",
+        "الدردار الزلق",
+        "إشناسيا",
+        "إذريون",
+        "سرطان",
+        "أورام",
+        "تنقية الدم",
+        "أمراض جلدية",
+        "أمراض داخلية"
+      ],
+      "symptoms": [
+        "الأورام والسرطانات",
+        "تنقية الدم والأحشاء",
+        "تفتيح سدد الكبد والمساريق",
+        "الصدفية والأكزيما الجلدية المستعصية",
+        "الأمراض الباطنية المزمنة"
+      ]
+    },
+    {
+      "id": "prod-skin-tags-warts-remedy",
+      "name": "مركب روح الخل والبيتادين لعلاج الزوائد الجلدية والثآليل ومسمار القدم والشامات",
+      "arabicName": "مركب روح الخل والبيتادين لعلاج الزوائد الجلدية والثآليل ومسمار القدم والشامات",
+      "category": "ointments-soaps",
+      "categoryName": "المراهم والصوابين العشبية والتقشير",
+      "canonicalCategory": "ointments-soaps",
+      "price": 1800,
+      "unit": "عبوة 50مل",
+      "badge": "علاج موضعي كاوٍ 🌿",
+      "image": "/images/products/ointments_soaps_category.png",
+      "imageUrl": "/images/products/ointments_soaps_category.png",
+      "img": "/images/products/ointments_soaps_category.png",
+      "description": "تركيبة سريرية موضعية مر مركزة من روح الخل ومحلول البيتادين (أو الخل الأبيض والبيتادين للمناطق الحساسة) لكيّ وإسقاط الزوائد الجلدية والثآليل والشامات ومسمار القدم (عين السمكة) موضعياً دون أثر.",
+      "dosage": "توضع نقطة واحدة بعود قطني على رأس الزائدة أو الثؤلول حصراً 2-3 مرات يومياً مع تجنب ملامسة الجلد السليم.",
+      "symptoms": [
+        "الزوائد الجلدية",
+        "زوائد جلدية",
+        "الثآليل",
+        "ثآليل",
+        "ثؤلول",
+        "الشامات",
+        "شامات",
+        "مسمار القدم",
+        "عين السمكة",
+        "كالو"
+      ]
+    },
+    {
+      "id": "prod-meningitis-barley-cooling-tea",
+      "name": "مغلي أعشاب تبريد الدماغ وأغشية السحايا (الشعير والعناب والورد والبنفسج)",
+      "arabicName": "مغلي أعشاب تبريد الدماغ وأغشية السحايا (الشعير والعناب والورد والبنفسج)",
+      "category": "herbs-plants",
+      "categoryName": "المفردات والنباتات والأعشاب المفرودة",
+      "canonicalCategory": "herbs-plants",
+      "price": 2800,
+      "unit": "عبوة 350غ خشن",
+      "badge": "مغلي تبريدي لدماغ 🧠❄️",
+      "image": "/images/products/herbs_plants_category.png",
+      "imageUrl": "/images/products/herbs_plants_category.png",
+      "img": "/images/products/herbs_plants_category.png",
+      "description": "توليفة مبردة صريحة بـ المصادر لكسر حرارة الدم والصفراء المرتفعة بالرأس وتسكين صداع أغشية الدماغ وحمرة العينين وتخفيف أعراض التهاب السحايا.",
+      "dosage": "يُشرب ماء المغلي بمقدار كوب مرتين يومياً مع التبريد الموضعي للفروة بالخل وماء الورد.",
+      "symptoms": [
+        "السحايا",
+        "التهاب السحايا",
+        "أغشية الدماغ",
+        "حرارة الرأس",
+        "ورم حار بالرأس",
+        "صداع حاد"
+      ]
+    }];
 
 function makeSmartArray<T extends Record<string, any>>(arr: T[]): T[] {
   const proxyTarget = [...arr];

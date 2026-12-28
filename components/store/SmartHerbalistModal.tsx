@@ -15,6 +15,18 @@ const FILLER_DISEASE_WORDS = new Set([
 ]);
 
 const ORGAN_SYNONYM_MAP: Record<string, string[]> = {
+  // التهاب السحايا والزوائد الجلدية
+  "سحايا": ["meningitis", "stroke_brain", "epilepsy_seizures"],
+  "السحايا": ["meningitis", "stroke_brain", "epilepsy_seizures"],
+  "ثآليل": ["skin_tags_warts", "skin_eczema"],
+  "الثآليل": ["skin_tags_warts", "skin_eczema"],
+  "زوائد": ["skin_tags_warts"],
+  "الزوائد": ["skin_tags_warts"],
+  "شامات": ["skin_tags_warts"],
+  "الشامات": ["skin_tags_warts"],
+  "كالو": ["skin_tags_warts"],
+  "عين السمكة": ["skin_tags_warts"],
+  "مسمار": ["skin_tags_warts"],
   // القلب والأوعية
   "قلب": ["heart_valves", "hypertension", "hypotension", "anemia", "cholesterol"],
   "القلب": ["heart_valves", "hypertension", "hypotension", "anemia", "cholesterol"],
@@ -478,6 +490,15 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   if (pid === "haemorrhoids" && (normQuery.includes("بواسير") || normQuery.includes("شرخ") || normQuery.includes("الشروخ"))) {
     score += 3500;
   }
+  if (normQuery.includes("سحايا") || normQuery.includes("السحايا") || normQuery.includes("أغشية الدماغ") || normQuery.includes("اغشية الدماغ")) {
+    if (pid === "meningitis") score += 10000;
+  }
+  if (normQuery.includes("زوائد") || normQuery.includes("الزوائد") || normQuery.includes("ثآليل") || normQuery.includes("الثآليل") || normQuery.includes("ثؤلول") || normQuery.includes("شامات") || normQuery.includes("الشامات") || normQuery.includes("مسمار القدم") || normQuery.includes("كالو") || normQuery.includes("عين السمكة") || normQuery.includes("روح الخل")) {
+    if (pid === "skin_tags_warts") score += 10000;
+  }
+  if ((normQuery.includes("سجيل") || normQuery.includes("السجيل")) && (pid === "bedsores_ulcers" || pid === "gangrene_arterial" || pid === "cancer_tumors" || pid === "haemorrhoids" || pid === "skin_eczema" || pid === "psoriasis")) {
+    score += 10000;
+  }
 
   // 1. Organ Synonym Map Boost
   const rawWordsInQuery = normQuery.split(/\s+/);
@@ -911,6 +932,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "full_protocol",
     "keywords": [
+      "سجيل",
+      "السجيل",
       "سرطان",
       "ورم",
       "تكيس",
@@ -988,6 +1011,76 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     ],
     "clinicalNotes": "تحديد العضو المصاب بالأورام إجبارياً بالخطوة 2 لضبط التوجيه السريري (الثدي، القولون، الرئة، البروستاتا، الدم، التكيسات).",
     "pulseAndTongueDiagnosis": "النبض: صلب متوتر منقبض (سوداوي محترق). اللسان: يابس داكن مع طبقة بلغمية رمادية ركامية."
+  },
+  {
+    "id": "bedsores_ulcers",
+    "title": "قرح الفراش وترميم الأنسجة المنضغطة",
+    "icon": "🛏️",
+    "symptom": "تسلخات وتفريغ الجلد وركود التروية لدى طريحي الفراش وكبار السن (تطهير التقيحات ورش بودرة سجيل)",
+    "recommendedProductName": "تركيبة سجيل السريرية لعلاج قرح الفراش وترميم الأنسجة المنضغطة",
+    "recommendedProductPrice": 2800,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["قرح الفراش", "قرحة فراش", "طريح الفراش", "تسلخات", "سجيل", "السجيل"],
+    "temperament": "بارد رطب مع انضغاط نسيجي (رفع المناعة والرش المطهر المباشر)",
+    "dosage": "تناول الجرعة التخصصية الباطنية، ومسح قرحة الفراش بقطنة مبللة بمحلول بيكربونات الصوديوم ثم البوفيدون الأحمر ورش بودرة سجيل فوقه مرتين يومياً.",
+    "safety": "مراعاة التعقيم التام واستخدام أدوات معقمة عند مسح الخراجات والتقيحات.",
+    "explanation": "بروتوكول تطهير وترميم قرح الفراش المسجلي برعاية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "تركيبة سجيل السريرية (العكبر، المرة، الصبر الأسود، القسط الهندي، الحناء، الشبة، أكسيد الزنك) مع معجون التأسيس المناعي.",
+    "preparationMethod": "التطهير الموضعي بمحلول بيكربونات الصوديوم ثم البوفيدون الأحمر والرش المباشر لبودرة سجيل.",
+    "protocolStages": [
+      "المرحلة 1 (اليوم 1 ➔ 15): التمهيد وتفتيح السدد بـ إكسير السكنجبين الدافئ وشاي الأعشاب المطرد.",
+      "المرحلة 2 (ابتداءً من اليوم 16): التأسيس المناعي الباطني ورش بودرة سجيل السريرية على قرح الفراش مرتين يومياً."
+    ],
+    "externalTreatments": {
+      "washSolution": "مسح وتطهير قرحة الفراش بقطنة معقمة مبللة بمحلول (ملعقة بيكربونات الصوديوم في قدحين ماء مقطر) لإزالة التقيحات بحذر، ثم التطهير بالبوفيدون الأحمر.",
+      "ointment": "رش بودرة سجيل السريرية مباشرة فوق قرحة الفراش قبل جفاف البوفيدون الأحمر (مرتين يومياً)."
+    },
+    "clinicalManual": "دليل العطار السريري المعتمد للأستاذ بلال حمادي 2026: بروتوكول قرح الفراش والترميم النسيجي.",
+    "dietaryAllowed": ["عسل السدر", "شوربة الشعير بالتمر", "مرق الدجاج البلدي", "زيت الزيتون"],
+    "dietaryForbidden": ["المقليات", "السكر الأبيض", "المشروبات الغازية"],
+    "herbalItems": [
+      { "name": "تركيبة سجيل السريرية 100غ (تركيبة الأستاذ بلال حمادي)", "benefit": "رش مباشر لتجفيف تقرحات قرح الفراش وإزالة الروائح والتسلخات" },
+      { "name": "إكسير السكنجبين الدافئ وشاي الأعشاب المطرد 500مل", "benefit": "كشط المخاط البلغمي وتفتيح سدد الكبد والمساريق على الريق" },
+      { "name": "عسل سدر محلي معتق 1كغ", "benefit": "الحامل والناقل الشافي للمكونات وتأسيس غشاء البطانة وتنعيم الحرارة" }
+    ],
+    "clinicalNotes": "يجب مراعاة التغيير الدوري لوضعية المريض طريح الفراش كل ساعتين لمنع انضغاط الأنسجة.",
+    "pulseAndTongueDiagnosis": "النبض: بطيء خائر. اللسان: رطب مع طبقة بلغمية رمادية."
+  },
+  {
+    "id": "gangrene_arterial",
+    "title": "الغرغرينا والتقرحات الشريانية والسكري",
+    "icon": "🩸",
+    "symptom": "انفتاح الجلد ونخر الأنسجة وركود التروية الشريانية والأقدام السكرية (تطهير العفن ورش بودرة سجيل)",
+    "recommendedProductName": "تركيبة سجيل السريرية لعلاج الغرغرينا والتقرحات الشريانية والسكري",
+    "recommendedProductPrice": 3200,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["غرغرينا", "الغرغرينا", "قدم سكري", "نخر", "تسلخات", "سجيل", "السجيل"],
+    "temperament": "بارد يابس مع ركود شرياني ونخر نسيجي (تفتيح السدد الشريانية والرش المطهر المباشر)",
+    "dosage": "تناول الجرعة التخصصية الباطنية، ومسح الغرغرينا بقطنة مبللة بمحلول بيكربونات الصوديوم ثم البوفيدون الأحمر ورش بودرة سجيل فوقه مرتين يومياً.",
+    "safety": "مراعاة التعقيم الشديد وتتبع مستوى سكر الدم يومياً.",
+    "explanation": "بروتوكول كبح نخر الأنسجة وتطهير الغرغرينا المسجلي برعاية المنهج السريري للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "تركيبة سجيل السريرية مع إكسير السكنجبين بخل الثوم لتفتيح سدد الشرايين الدقيقة مع معجون التأسيس.",
+    "preparationMethod": "التطهير الموضعي ببيكربونات الصوديوم ثم البوفيدون الأحمر والرش المباشر لبودرة سجيل على موضع الغرغرينا.",
+    "protocolStages": [
+      "المرحلة 1 (اليوم 1 ➔ 15): التمهيد وتفتيح سدد الشرايين بـ إكسير السكنجبين الدافئ بخل الثوم.",
+      "المرحلة 2 (ابتداءً من اليوم 16): التأسيس الباطني الشرياني ورش بودرة سجيل السريرية على موضع الغرغرينا مرتين يومياً."
+    ],
+    "externalTreatments": {
+      "washSolution": "مسح وتطهير نخر الغرغرينا بقطنة معقمة مبللة بمحلول (ملعقة بيكربونات الصوديوم في قدحين ماء مقطر) لإزالة التقيحات والعفن بحذر، ثم التطهير بالبوفيدون الأحمر.",
+      "ointment": "رش بودرة سجيل السريرية مباشرة فوق موضع الغرغرينا قبل جفاف البوفيدون الأحمر (مرتين يومياً)."
+    },
+    "clinicalManual": "دليل العطار السريري المعتمد للأستاذ بلال حمادي 2026: بروتوكول الغرغرينا والترميم الشرياني.",
+    "dietaryAllowed": ["عسل الدغموس", "شوربة الشعير", "ثوم هندي", "زيت الزيتون المعصور على البارد"],
+    "dietaryForbidden": ["السكر الأبيض", "المقليات", "الأطعمة الاصطناعية"],
+    "herbalItems": [
+      { "name": "تركيبة سجيل السريرية 100غ (تركيبة الأستاذ بلال حمادي)", "benefit": "رش مباشر لحصار نخر الأنسجة العفنة وتجفيف تقرحات الغرغرينا" },
+      { "name": "إكسير السكنجبين الدافئ بخل الثوم الجبلي 500مل", "benefit": "تفتيح سدد الشرايين الدقيقة وتنشيط التروية الشريانية للأطراف" },
+      { "name": "عسل دغموس جبلي معتق 1كغ", "benefit": "الحامل والناقل الشافي للمكونات وتأسيس غشاء البطانة وتنعيم الحرارة" }
+    ],
+    "clinicalNotes": "تتبع حركة التروية الشريانية بالأطراف ومراقبة قياس السكر التراكمي.",
+    "pulseAndTongueDiagnosis": "النبض: صلب دقيق غائر. اللسان: داكن مع جفاف وتعفن."
   },
   {
     "id": "stomach_germ",
@@ -1775,6 +1868,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "full_protocol",
     "keywords": [
+      "سجيل",
+      "السجيل",
       "إكزيما",
       "صدفية",
       "جلد",
@@ -2204,6 +2299,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "single_formula",
     "keywords": [
+      "سجيل",
+      "السجيل",
       "بواسير",
       "شرخ",
       "دوالي",
@@ -2440,6 +2537,8 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "consultationFee": 0,
     "protocolType": "full_protocol",
     "keywords": [
+      "سجيل",
+      "السجيل",
       "صدفية",
       "جلد",
       "قشور",
@@ -3595,7 +3694,7 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
     "recommendedProductPrice": 4700,
     "consultationFee": 0,
     "protocolType": "full_protocol",
-    "keywords": ["صرع", "تشنج", "دماغ", "كهرباء", "أعصاب", "عاقر قرحا", "لبان"],
+    "keywords": ["صرع", "تشنج", "دماغ", "كهرباء", "أعصاب", "عاقر قرحا", "لبان", "سحايا", "السحايا", "التهاب السحايا"],
     "temperament": "بارد رطب غليظ بالدماغ (تنقية البلغم الدماغي وتفتيح سدد الأعصاب وتسكين التشنج)",
     "dosage": "تناول ملعقة صغيرة من المعجون صباحاً ومساءً قبل الطعام.",
     "safety": "تجنب الإجهاد النفسي والمشروبات المنبهة والسهر.",
@@ -3821,10 +3920,70 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
       { "name": "إكسير السكنجبين العسلي المنقي للدم 500مل", "benefit": "تصفية الفضول السوداوية من الدم ومنع تكون القشور الجديدة" }
     ]
   }
+,
+  {
+    "id": "skin_tags_warts",
+    "title": "الزوائد الجلدية والثآليل ومسمار القدم والشامات",
+    "icon": "🧫",
+    "symptom": "زوائد جلدية وثآليل وشامات سطحية ومسمار القدم (عين السمكة) بالبدن والمناطق الحساسة (كيّ وإسقاط بـ مركب روح الخل والبيتادين)",
+    "recommendedProductName": "مركب روح الخل والبيتادين لعلاج الزوائد الجلدية والثآليل ومسمار القدم والشامات",
+    "recommendedProductPrice": 1800,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["الزوائد الجلدية", "زوائد جلدية", "ثآليل", "الثآليل", "ثؤلول", "شامات", "الشامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "البيتادين"],
+    "temperament": "حار يابس كاوٍ ومطهر (كيّ وإسقاط الزوائد الجلدية والثآليل موضعياً)",
+    "dosage": "تُوضع نقطة واحدة بعود قطني مطهر على رأس الزائدة الجلدية أو الثؤلول أو الشامة حصراً 2-3 مرات يومياً، مع تجنب ملامسة الجلد السليم.",
+    "safety": "الامتناع عن وضع المركب المركز على الأغشية المخاطية أو حول العينين مباشرة. للمناطق الحساسة يُستخدم تخفيف الخل الأبيض والبيتادين (10مل خل + 40مل بيتادين).",
+    "explanation": "بروتوكول إسقاط الزوائد الجلدية والثآليل الموضعي المعتمد بـ المصادر الاستشفائية للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "مركب موهّج كاوٍ يجمع بين روح الخل المذيب للنسيج الزائد والبيتادين المطهر لحماية الجلد من التجرثم.",
+    "preparationMethod": "تُخلط المقادير وتُطبق على رأس الزائدة أو الثؤلول حصراً حتى تجف وتسقط تماماً خلال أسبوعين.",
+    "protocolStages": [
+      "المرحلة 1 (الأسبوع 1): تنظيف الموضع بقطنة معقمة والتطبيق المباشر لنقطة واحدة من مركب روح الخل والبيتادين على رأس الزائدة 2-3 مرات يومياً.",
+      "المرحلة 2 (الأسبوع 2): متابعة جفاف وضمور الزائدة الجلدية أو الثؤلول لحين سقوطها، وتطبيق مرهم الحروق والجروح لترميم الموضع دون أثر."
+    ],
+    "externalTreatments": {
+      "washSolution": "غسل الموضع بماء الورد والمطهر المعقم قبل التطبيق.",
+      "ointment": "تدهن نقطة واحدة بعود قطني على رأس الزائدة أو الثؤلول حصراً مرتين يومياً."
+    },
+    "herbalItems": [
+      { "name": "محلول روح الخل الطبي (أو الخل الأبيض للمناطق الحساسة) 25مل", "benefit": "إذابة النسيج الزائد وكيّ جذور الزائدة الجلدية والثؤلول موضعياً" },
+      { "name": "محلول البيتادين المطهر (بوفيدون أيودين 10%) 25مل", "benefit": "تطهير الموضع وحماية الجلد من الالتهاب الثانوي أثناء الضمور" }
+    ]
+  },
+  {
+    "id": "meningitis",
+    "title": "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة",
+    "icon": "🧠",
+    "symptom": "ورم حار بأغشية الدماغ وصداع شديد وحمى حادة وهذيان وحمرة العينين واسوداد اللسان (تبريد باطني وموقعي وفصد القيفال)",
+    "recommendedProductName": "مغلي أعشاب تبريد الدماغ وأغشية السحايا (الشعير والعناب والورد والبنفسج) + معجون العكبر وتمر هندي",
+    "recommendedProductPrice": 2800,
+    "consultationFee": 0,
+    "protocolType": "full_protocol",
+    "keywords": ["السحايا", "التهاب السحايا", "أغشية الدماغ", "حرارة الرأس", "ورم حار بالرأس", "صداع حاد", "هذيان", "فصد القيفال"],
+    "temperament": "دموي صفراوي حار يابس (ورم حار بأغشية الدماغ يستدعي الفصد والتبريد المباشر)",
+    "dosage": "شرب مغلي الأعشاب المبردة (الشعير، العناب، الورد، والبنفسج) 2-3 أكواب يومياً كالشاي المبرد، مع مسح فروة الرأس بمزيج الخل وماء الورد، واستعمال تحميلة شمع العسل والحرمل السفلية لجذب المادة الحادة أسفلاً.",
+    "safety": "الرقابة الطبية الحثيثة واستشارة معالج متمكن لفصد عرق القيفال عند اشتداد الحرارة وضغط الرأس. الامتناع التام عن اللحوم الحمراء والأطعمة الغليظة.",
+    "explanation": "بروتوكول تبريد السحايا وتصفية ورم أغشية الدماغ المعتمد صراحة بـ المصادر الاستشفائية للأستاذ بلال حمادي 2026.",
+    "recipeDetails": "توليفة تبريدية حاسمة تجمع بين الشاي المبرد لكسر حرارة الصفراء والدم، ومسح الرأس بالخل وماء الورد، والتحاميل السفلية لفرغ الأحشاء وجذب المادة عن الدماغ.",
+    "preparationMethod": "تُطحن أعشاب التبريد خشناً دون طحن الشعير وتُغلى وتُشرب مبردة. تُدهن الفروة بمزيج الخل وماء الورد وتُدرج تحميلة الشمع والحرمل من الأسفل.",
+    "protocolStages": [
+      "المرحلة 1 (الأيام 1 ➔ 7): الفصد من عرق القيفال بحسب بنية المريض وشرب مغلي الشعير والعناب والورد والبنفسج مبرداً مع مسح الفروة بالخل وماء الورد.",
+      "المرحلة 2 (الأيام 8 ➔ 21): استخدام التحاميل السفلية (شمع العسل والحرمل) والتغذية الشديدة على القرعيات والتلبينة حتى زوال الحمى والصداع تماماً."
+    ],
+    "externalTreatments": {
+      "washSolution": "مسح فروة الرأس والجبهة بقطنة مبللة بمزيج متساوٍ من الخل العضوي وماء الورد الجوري لتخفيف الحرارة موضعياً.",
+      "ointment": "تحميلة معجونة من شمع العسل الطبيعي ومطحون الحرمل من الأسفل لجذب الفضول عن الرأس."
+    },
+    "herbalItems": [
+      { "name": "توليفة أعشاب التبريد الدماغي (شعير بلدي 100غ، عناب 50غ، ورد دمشقي 40غ، بنفسج 40غ)", "benefit": "تبريد حرارة الدم والصفراء العفنة وإطغاء حرة أغشية الدماغ كالشاي المبرد" },
+      { "name": "مركب مسح الفروة وتحميلة التفريغ (خل + ماء ورد + تحميلة شمع العسل والحرمل)", "benefit": "تخفيف الضغط الحراري موضعياً عن الفروة وجذب الفضول الحادة أسفلاً من الأحشاء" },
+      { "name": "معجون العكبر الملكي وغذاء الملكات وحبوب اللقاح 250غ", "benefit": "تقوية مناعة البدن والدماغ وتغذية الحرارة الغريزية أثناء التعافي" }
+    ]
+  }
 ];
 
 export const ORGAN_CATEGORIES = [
-  { id: "all", title: "الكل (68 تخصصاً)", icon: "🌐" },
+  { id: "all", title: "الكل (70 تخصصاً)", icon: "🌐" },
   { id: "heart", title: "القلب والدم والأوعية", icon: "🫀" },
   { id: "digestive", title: "الهضم والقولون والمعدة", icon: "🫁" },
   { id: "neuro", title: "الأعصاب والعين والتروية", icon: "🧠" },
@@ -3895,7 +4054,8 @@ export const FEMALE_TO_MALE_MAP: Record<string, string> = {
 
 export const CANCER_SUBTYPES = [
   { id: "general_master", title: "البروتوكول العلاجي الترياقي الشامل لكافة الأورام والتكتلات 👑", icon: "👑" },
-  { id: "breast_ovary", title: "سرطان الثدي والأرحام والمبايض والتكيسات الصلبة", icon: "🎗️" },
+  { id: "breast_ovary", title: "أورام وتكيسات الثدي والأرحام المغلقة (بدون تقرحات)", icon: "🎗️" },
+  { id: "breast_ulcerated", title: "تقرحات سرطان الثدي والأورام الجلدية المفتوحة (مع طفح وخرائج) 🩸", icon: "🩺" },
   { id: "colon_gi", title: "سرطان القولون والجهاز الهضمي والمعدة والأمعاء", icon: "🥣" },
   { id: "liver_gallbladder", title: "سرطان الكبد والمرارة والقنوات الصفراوية واليرقان", icon: "🫁" },
   { id: "lung_respiratory", title: "سرطان الرئة والصدر والجهاز التنفسي وذات الجنب", icon: "🌬️" },
@@ -4085,7 +4245,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
         if (bestPreset) {
           setSelectedPresetId(bestPreset.id);
           setHasExplicitSelection(true);
-          setActiveStep(2);
+          // Keep activeStep as 1 when opened with initialQuery so user stays on Step 1 (68 Specialties Map)
         }
       }
     } else {
@@ -4291,12 +4451,12 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     if (selectedCategory === "all") return true;
     if (selectedCategory === "heart" && (p.id === "hypertension" || p.id === "hypotension" || p.id === "anemia" || p.id === "cholesterol" || p.id === "heart_valves")) return true;
     if (selectedCategory === "digestive" && (p.id === "stomach_germ" || p.id === "colon" || p.id === "fatty_liver" || p.id === "haemorrhoids" || p.id === "ibs_diarrhea" || p.id === "ulcerative_colitis" || p.id === "gallstones")) return true;
-    if (selectedCategory === "neuro" && (p.id === "insomnia_anxiety" || p.id === "stroke_brain" || p.id === "migraine" || p.id === "tinnitus" || p.id === "eye_weakness" || p.id === "memory_loss" || p.id === "epilepsy_seizures" || p.id === "ear_infections" || p.id === "snoring" || p.id === "multiple_sclerosis" || p.id === "parkinsons_disease" || p.id === "bells_palsy_facial")) return true;
+    if (selectedCategory === "neuro" && (p.id === "insomnia_anxiety" || p.id === "stroke_brain" || p.id === "migraine" || p.id === "tinnitus" || p.id === "eye_weakness" || p.id === "memory_loss" || p.id === "epilepsy_seizures" || p.id === "ear_infections" || p.id === "snoring" || p.id === "multiple_sclerosis" || p.id === "parkinsons_disease" || p.id === "bells_palsy_facial" || p.id === "meningitis")) return true;
     if (selectedCategory === "endocrine" && (p.id === "cancer_tumors" || p.id === "thyroid_hypo" || p.id === "thyroid_hyper" || p.id === "diabetes" || p.id === "pcos_prolactin")) return true;
     if (selectedCategory === "fertility" && (p.id === "infertility_men" || p.id === "infertility_women" || p.id === "varicocele_epididymitis" || p.id === "pcos_prolactin" || p.id === "fibroids_endometriosis" || p.id === "fallopian_blockage" || p.id === "recurrent_miscarriage" || p.id === "female_vaginal_tightening" || p.id === "male_libido_erection")) return true;
     if (selectedCategory === "urinary" && (p.id === "kidney" || p.id === "prostate" || p.id === "urinary_incontinence" || p.id === "kidney_failure")) return true;
     if (selectedCategory === "joints" && (p.id === "joint_pain" || p.id === "varicose_veins" || p.id === "gout" || p.id === "rheumatism_rheumatoid" || p.id === "sciatica" || p.id === "disc_herniation" || p.id === "muscular_dystrophy")) return true;
-    if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening" || p.id === "skin_peeling_whitening_mask" || p.id === "female_body_shaping" || p.id === "shingles_herpes" || p.id === "ichthyosis_skin")) return true;
+    if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening" || p.id === "skin_peeling_whitening_mask" || p.id === "female_body_shaping" || p.id === "shingles_herpes" || p.id === "ichthyosis_skin" || p.id === "skin_tags_warts")) return true;
     if (selectedCategory === "immunity" && (p.id === "addiction_substance_detox" || p.id === "addiction_smoking_detox" || p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula" || p.id === "jamia_lemon_propolis_tonsils" || p.id === "autism_adhd" || p.id === "lupus_autoimmune")) return true;
     return false;
   });
@@ -5561,34 +5721,16 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                     </h4>
                     <p className="text-xs text-slate-700 font-bold">
                       📦 <strong>المنتج:</strong> {
-                        isTopicalCosmetic
-                          ? "قناع سكر النبات وقشور الفواكه لتفتيح وتقشير البشرة"
-                          : isChild
-                              ? "شربة التمر الهندي الخفيف + إكسير السكنجبين المظروف"
-                              : bowelCondition === "normal"
-                                  ? "إكسير السكنجبين الدافئ وشاي الأعشاب المطرد"
-                                  : isDiabetic
-                                      ? (isSevereConstipation ? "سفوف الدواء الإلهي الجاف (كبسولات بدون عسل) + مغلي السنا مكي والخل العضوي" : "مغلي السنا مكي والتمر الهندي + إكسير السكنجبين الدافئ (بدون عسل)")
-                                      : (isSevereConstipation ? "تركيبة الدواء الإلهي المقدس (المسهل بالشراب المعتق 40 يوماً)" : isProtocol ? "مغلي السنا مكي والتمر الهندي + إكسير السكنجبين الدافئ (بالعسل)" : "إكسير السكنجبين الدافئ (على الريق يومياً)")
+                        isMasterFormulaDecision
+                          ? "التركيبة الجامعة والترياق الدماغي المخصص"
+                          : (activePreset.recommendedProductName || activePreset.title)
                       }
                     </p>
                     <p className="text-[11px] text-slate-600 font-medium">
                       ⏰ <strong>الجرعة والتوقيت:</strong> {
-                        isChild
-                          ? "شرب نصف كوب دافئ من شربة التمر الهندي أو ماء العسل الدافئ على الريق للتليين الهادئ رفقاً بأمعاء الطفل."
-                          : bowelCondition === "normal"
-                              ? "شرب كوب من إكسير السكنجبين الدافئ صباحاً على الريق لتفتيح السدد + فنجان من شاي الأعشاب المطرد بعد الوجبات."
-                              : isDiabetic
-                                  ? (isElderly 
-                                      ? "شرب مغلي (11 ورقة سنا مكي + 1 ملعقة تمر هندي) على الريق مرة كل 10 إلى 14 يوماً (رفقاً بالأمعاء وتجنباً لإجهاد القوة الهاضمة لكبار السن) + ملعقة خل تفاح عضوي في كوب ماء دافئ يومياً على الريق (بدون عسل)."
-                                      : "شرب مغلي (11 ورقة سنا مكي + 1 ملعقة تمر هندي) على الريق مرة أسبوعياً لتسهيل الخلط الصفراوي + ملعقة كبيرة خل تفاح عضوي في كوب ماء دافئ يومياً على الريق (بدون عسل).")
-                                  : (isSevereConstipation
-                                      ? (isElderly 
-                                          ? "3غ فقط مرة كل 3 أيام قبل النوم مع كوب ماء دافئ لطرد الفضول برفق وتليين الأحشاء لغير القادرين على الإسهال الحاد." 
-                                          : "3غ فقط يومياً قبل النوم أو على الريق مع كوب ماء دافئ لطرد الفضول وانغلاق الأحشاء وتليين القولون.")
-                                      : (isElderly
-                                          ? "شرب مغلي (11 ورقة سنا مكي + 1 ملعقة تمر هندي) على الريق مرة كل 10 إلى 14 يوماً رفقاً بالقوة الهاضمة + ملعقة كبيرة خل تفاح عضوي مع ملعقة عسل سدر في كوب ماء دافئ يومياً على الريق."
-                                          : "شرب ملعقة كبيرة من الخل العضوي مع ملعقة عسل سدر في كوب ماء دافئ على الريق."))
+                        isMasterFormulaDecision
+                          ? "تناول ملعقة صغيرة صباحاً ومساءً من المعجون الترياقي المخصص."
+                          : (activePreset.dosage || "تناول الجرعة التخصصية ملعقة صغيرة قبل الوجبة بـ 20 دقيقة مع شرب إكسير السكنجبين الدافئ صباحاً على الريق.")
                       }
                     </p>
                     
@@ -5737,6 +5879,36 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                       ))}
                     </div>
                   </div>
+
+                  {/* 🧴 قسم التطبيقات الموضعية والضمادات الخارجية */}
+                  {(activePreset.externalTreatments || (selectedPresetId === "cancer_tumors" && selectedCancerSubtypeId === "breast_ulcerated")) && (
+                    <div className="bg-amber-500/10 border border-amber-500/30 p-3 rounded-2xl space-y-1.5 mt-3">
+                      <h5 className="text-xs font-black text-amber-950 flex items-center gap-1.5">
+                        <span>🧴</span>
+                        <span>التطبيقات الموضعية والضمادات الخارجية (منهج الأستاذ بلال حمادي 2026):</span>
+                      </h5>
+                      {activePreset.externalTreatments?.washSolution && (
+                        <p className="text-[11px] font-bold text-slate-800 leading-relaxed">
+                          🧼 <strong>الغسول والتطهر:</strong> {activePreset.externalTreatments.washSolution}
+                        </p>
+                      )}
+                      {activePreset.externalTreatments?.ointment && (
+                        <p className="text-[11px] font-bold text-slate-800 leading-relaxed">
+                          🧴 <strong>الدهن والرش الموضعي:</strong> {activePreset.externalTreatments.ointment}
+                        </p>
+                      )}
+                      {selectedPresetId === "cancer_tumors" && selectedCancerSubtypeId === "breast_ulcerated" && !activePreset.externalTreatments && (
+                        <>
+                          <p className="text-[11px] font-bold text-slate-800 leading-relaxed">
+                            🧼 <strong>الغسول والتطهر:</strong> مسح وتطهير الموضع المصاب بقطنة مبللة بـ (ملعقة طعام من بيكربونات الصوديوم في قدحين ماء مقطر) لإزالة التقيحات والخراجات بحذر، ثم التطهير بمحلول البوفيدون الأحمر الطبي.
+                          </p>
+                          <p className="text-[11px] font-bold text-slate-800 leading-relaxed">
+                            🧴 <strong>الدهن والرش الموضعي:</strong> رش بودرة سجيل السريرية مباشرة فوق الموضع المصاب بـ تقرحات الثدي أو الأورام المفتوحة قبل جفاف البوفيدون الأحمر (مرتين يومياً).
+                          </p>
+                        </>
+                      )}
+                    </div>
+                  )}
 
                 </div>
 

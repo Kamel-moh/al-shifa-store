@@ -151,6 +151,12 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   if (name.includes("لحاء الصفصاف") || name.includes("الصفصاف الأبيض")) {
     return "المفاصل والعظام والدسك وتآكل الغضاريف";
   }
+  if (name.includes("روح الخل") || name.includes("الزوائد الجلدية") || name.includes("الثآليل") || name.includes("مسمار القدم")) {
+    return "الجلد والشعر والتجميل";
+  }
+  if (name.includes("السحايا") || name.includes("أغشية الدماغ") || name.includes("مغلي أعشاب تبريد الدماغ")) {
+    return "الأعصاب والعين والتروية";
+  }
   if (name.includes("إزالة الشعر") || name.includes("زيت السعد") || name.includes("النشادر")) {
     return "الجلد والشعر والتجميل";
   }
@@ -281,6 +287,7 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     desc: "الشقيقة، ضعف النظر، الأرق، التوتر، التصلب، باركنسون، واللقوة",
     diseases: [
       { id: "stroke_brain", title: "الجلطات وتقوية التروية الدماغية والذاكرة", humoralNote: "انسداد بلغمي سوداوي بمجاري الدم الدماغية", queryKeywords: ["جلطة", "تروية", "دماغ", "مخ"] },
+      { id: "meningitis", title: "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة", humoralNote: "ورم حار بأغشية الدماغ من غلبة الدم والصفراء المحترقة ويتطلب التبريد الباطني والموضعي وفصد القيفال", queryKeywords: ["سحايا", "التهاب السحايا", "أغشية الدماغ", "حرارة الرأس", "صداع حاد", "عناب", "شعير", "بنفسج"] },
       { id: "migraine", title: "الشقيقة والصداع النصفي المزمن", humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب", queryKeywords: ["شقيقة", "صداع", "رأس"] },
       { id: "eye_weakness", title: "ضعف النظر وإجهاد العين والماء الأبيض", humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري", queryKeywords: ["نظر", "عين", "ماء أبيض", "رؤية"] },
       { id: "insomnia_anxiety", title: "الأرق والتوتر واعتلال المزاج والوسواس", humoralNote: "يبوسة دماغية سوداوية تمنع السكون والراحة", queryKeywords: ["أرق", "توتر", "وسواس", "مزاج", "نوم"] },
@@ -370,7 +377,8 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
       { id: "hair_removal_whitening", title: "مركب النشادر وزيت السعد لإزالة الشعر وتبييض البشرة", humoralNote: "إضعاف بصيلات الشعر الزائد وتبييض الجلد", queryKeywords: ["إزالة شعر", "زيت سعد", "نشادر"] },
       { id: "skin_peeling_whitening_mask", title: "قناع سكر النبات وقشور الفواكه لتفتيح وتقشير البشرة", humoralNote: "تقشير وتصفية الطبقة السطحية للبشرة", queryKeywords: ["تقشير", "تفتيح", "بشرة", "قناع"] },
       { id: "shingles_herpes", title: "الحزام الناري والهربس العصبي والطفح المؤلم", humoralNote: "التهاب ناري صفراوي بمسار الأعصاب الجلدية", queryKeywords: ["حزام ناري", "الحزام الناري", "هربس", "طفح عصبي"] },
-      { id: "ichthyosis_skin", title: "مرض السمكية والتحرشف والجفاف الجلدي الوراثي", humoralNote: "يبوسة وتجلد قشري جاف بجلد البدن", queryKeywords: ["سمكية", "السمكية", "تحرشف", "جفاف جلدي"] }
+      { id: "ichthyosis_skin", title: "مرض السمكية والتحرشف والجفاف الجلدي الوراثي", humoralNote: "يبوسة وتجلد قشري جاف بجلد البدن", queryKeywords: ["سمكية", "السمكية", "تحرشف", "جفاف جلدي"] },
+      { id: "skin_tags_warts", title: "الزوائد الجلدية والثآليل ومسمار القدم والشامات", humoralNote: "رطوبة سوداوية أو بلغمية تجمدت بالجلد وتتطلب الكيّ الموضعي بـ روح الخل والبيتادين", queryKeywords: ["زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"] }
     ]
   },
   {
@@ -421,8 +429,21 @@ export function normalizeArSearch(s: string): string {
   str = str.replace(/[ً-ْ]/g, "");
   str = str.replace(/[أإآء]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
   str = str.replace(/باركينسون/g, "باركنسون");
-  str = str.replace(/[\(\)\[\]\{\}\-\+\/\,\.\:\;\!\؟\?"'\`\_]/g, " ");
+  str = str.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, " ");
   return str.split(/\s+/).filter(Boolean).join(" ");
+}
+
+export function stripArPrefix(w: string): string {
+  if (!w) return "";
+  let norm = normalizeArSearch(w);
+  if (norm.startsWith("وال") && norm.length > 4) norm = norm.slice(3);
+  else if (norm.startsWith("بال") && norm.length > 4) norm = norm.slice(3);
+  else if (norm.startsWith("كال") && norm.length > 4) norm = norm.slice(3);
+  else if (norm.startsWith("فال") && norm.length > 4) norm = norm.slice(3);
+  else if (norm.startsWith("لل") && norm.length > 3) norm = norm.slice(2);
+  else if (norm.startsWith("ال") && norm.length > 3) norm = norm.slice(2);
+  else if (norm.startsWith("و") && norm.length > 2) norm = norm.slice(1);
+  return norm;
 }
 
 export function matchArabicSearch(query: string, targetText: string): boolean {
@@ -470,6 +491,104 @@ export function matchArabicSearch(query: string, targetText: string): boolean {
   }
   return true;
 }
+
+export const ARABIC_SEARCH_CONCEPT_MAP: Record<string, string[]> = {
+  "السحايا": ["meningitis", "prod-meningitis-barley-cooling-tea", "rec-meningitis-barley-cooling-protocol", "سحايا", "التهاب السحايا", "أغشية الدماغ", "شعير", "عناب", "ورد", "بنفسج", "فصد القيفال", "عكبر", "تمر هندي"],
+  "التهاب السحايا": ["meningitis", "prod-meningitis-barley-cooling-tea", "rec-meningitis-barley-cooling-protocol", "سحايا", "التهاب السحايا", "أغشية الدماغ", "شعير", "عناب", "ورد", "بنفسج", "فصد القيفال", "عكبر", "تمر هندي"],
+  "التهاب اغشية الدماغ": ["meningitis", "prod-meningitis-barley-cooling-tea", "rec-meningitis-barley-cooling-protocol", "سحايا", "التهاب السحايا", "أغشية الدماغ", "شعير", "عناب", "ورد", "بنفسج", "فصد القيفال", "عكبر", "تمر هندي"],
+  "الزوائد الجلدية": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "زوائد جلدية": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "الثآليل": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "ثآليل": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "ثؤلول": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "الشامات": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "مسمار القدم": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "عين السمكة": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  "روح الخل": ["skin_tags_warts", "prod-skin-tags-warts-remedy", "rec-skin-tags-warts-remedy", "زوائد جلدية", "ثآليل", "ثؤلول", "شامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "بيتادين"],
+  
+  
+  
+  "قرح الفراش": ["bedsores_ulcers", "sijil", "قرحة فراش", "طريح الفراش", "تسلخات", "قرح"],
+  "قرحة فراش": ["bedsores_ulcers", "sijil", "قرحة فراش", "طريح الفراش", "تسلخات", "قرح"],
+  "طريح الفراش": ["bedsores_ulcers", "sijil", "قرحة فراش", "طريح الفراش", "تسلخات", "قرح"],
+  "الغرغرينا": ["gangrene_arterial", "sijil", "غرغرينا", "قدم سكري", "نخر", "تقرحات شريانية"],
+  "غرغرينا": ["gangrene_arterial", "sijil", "غرغرينا", "قدم سكري", "نخر", "تقرحات شريانية"],
+  "قدم سكري": ["gangrene_arterial", "sijil", "غرغرينا", "قدم سكري", "نخر", "تقرحات شريانية"],
+  "السجيل": ["sijil", "سجيل", "بودرة سجيل", "تركيبة سجيل", "قرح الفراش", "غرغرينا", "بواسير"],
+  "سجيل": ["sijil", "سجيل", "بودرة سجيل", "تركيبة سجيل", "قرح الفراش", "غرغرينا", "بواسير"],
+  "بودرة سجيل": ["sijil", "سجيل", "بودرة سجيل", "تركيبة سجيل", "قرح الفراش", "غرغرينا", "بواسير"],
+  "تقرحات السرطان": ["breast_ulcerated", "sijil", "سرطان الثدي المتقرح", "أورام جلدية مفتوحة"],
+  "سرطان الثدي المتقرح": ["breast_ulcerated", "sijil", "أورام جلدية مفتوحة", "تقرحات"],
+  "البواسير": ["haemorrhoids", "sijil", "بواسير", "نواسير", "شرخ نازف", "فازلين"],
+  "النواسير": ["haemorrhoids", "sijil", "بواسير", "نواسير", "شرخ نازف", "فازلين"],
+  "الشرخ النازف": ["haemorrhoids", "sijil", "بواسير", "نواسير", "شرخ نازف", "فازلين"],
+  "امراض النساء": ["نساء", "النساء", "مراه", "المراه", "انثى", "الرحم", "رحم", "مبيض", "مبايض", "دوره", "طمث", "هرمونات", "برولاكتين", "خصوبه", "عقم", "حمل", "نفاس"],
+  "امراض الجلد": ["جلد", "جلدي", "بشره", "صدفيه", "اكزيما", "حروق", "جروح", "تثليل", "فطريات", "بهاق", "برص", "تفتيح", "تبريمه", "عكر", "عرقسوس", "عرق السوس", "حكه"],
+  "امراض الانف": ["انف", "الانف", "جيوب", "انسداد", "شخير", "زكام", "شم", "رعاف", "كاليبتوس", "منثول", "نعناع"],
+  "الفشل الكلوي": ["كلى", "كلوي", "قصور", "فشل", "كرياتينين", "بول", "مدر", "شعير", "تلبينه", "عنصل", "صمغ عربي"],
+  "ارتفاع الضغط": ["ضغط", "الضغط", "شرايين", "قلب", "وعائي", "ثوم", "زهر الزيتون", "خلة", "سكنجبين"],
+  "الدوالي": ["دوالي", "اورده", "وريد", "احتقان", "ساقين", "سرو", "ضرو"],
+  "الاطفال": ["اطفال", "طفل", "رضيع", "مناعه", "زهر البرتقال", "لوز"],
+  "الصرع": ["صرع", "تشنج", "دماغ", "اعصاب", "عود الصليب", "فوانيا"],
+  "الطاقة": ["طاقه", "ارهاق", "خمول", "نشاط", "جنسنج", "موميان", "شيلاجيت", "عسل ملكي"],
+  "الدورة الشهرية": ["دوره", "طمث", "حيض", "تكيس", "مبايض", "بردقوش", "ميرميه", "هرمونات", "برولاكتين"],
+  "الربو": ["ربو", "تنفس", "شعب", "سكنجبين", "عنصل", "نشادر", "لبان"]
+};
+
+export function calculateRelevanceScore(query: string, product: any): { matched: boolean; score: number } {
+  const qNorm = normalizeArSearch(query);
+  const qBase = stripArPrefix(query);
+  if (!qNorm) return { matched: true, score: 0 };
+
+  const pName = normalizeArSearch((product.name || "") + " " + (product.arabicName || ""));
+  const pBadge = normalizeArSearch(product.badge || "");
+  const pDesc = normalizeArSearch(product.description || "");
+  const pCatName = normalizeArSearch((product as any).categoryName || "");
+  const pSymptoms = Array.isArray(product.symptoms) ? product.symptoms.map((s: any) => normalizeArSearch(s)).join(" ") : "";
+  const pBenefits = Array.isArray(product.benefits) ? product.benefits.map((b: any) => normalizeArSearch(b)).join(" ") : "";
+  const pFull = `${pName} ${pBadge} ${pDesc} ${pCatName} ${pSymptoms} ${pBenefits}`;
+
+  const directMatch = matchArabicSearch(query, pFull) || 
+                     (Array.isArray(product.aliases) && product.aliases.some((a: string) => matchArabicSearch(query, a))) ||
+                     (Array.isArray(product.symptoms) && product.symptoms.some((s: string) => matchArabicSearch(query, s))) ||
+                     (Array.isArray(product.benefits) && product.benefits.some((b: string) => matchArabicSearch(query, b)));
+
+  let concepts: string[] = [];
+  for (const [cKey, cTerms] of Object.entries(ARABIC_SEARCH_CONCEPT_MAP)) {
+    const cKeyNorm = normalizeArSearch(cKey);
+    const cKeyBase = stripArPrefix(cKey);
+    if (cKeyBase === qBase || cKeyNorm.includes(qNorm) || qNorm.includes(cKeyNorm)) {
+      concepts.push(...cTerms);
+    }
+  }
+
+  if (qBase === "اطفال") {
+    if (pFull.includes("تخسيس") || pFull.includes("تنحيف") || pFull.includes("شهوه") || pFull.includes("تضخيم") || pFull.includes("ارداف")) {
+      return { matched: false, score: 0 };
+    }
+  }
+
+  let score = 0;
+  if (directMatch) {
+    score += 100;
+  }
+
+  if (pName.includes(qBase) || pBadge.includes(qBase)) {
+    score += 200;
+  }
+
+  for (const term of concepts) {
+    const tNorm = normalizeArSearch(term);
+    if (!tNorm) continue;
+    if (pName.includes(tNorm)) score += 120;
+    else if (pBadge.includes(tNorm)) score += 90;
+    else if (pFull.includes(tNorm)) score += 40;
+  }
+
+  return { matched: score > 0, score };
+}
+
+
 
 export default function StoreApp() {
   // Search & Navigation Filter States
@@ -556,8 +675,12 @@ export default function StoreApp() {
   const [isVisitorGuideOpen, setIsVisitorGuideOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    if (searchQuery.trim() !== "") {
-      setIsSearchRouterOpen(true);
+    const q = searchQuery.trim();
+    if (q !== "") {
+      const timer = setTimeout(() => {
+        setIsSearchRouterOpen(true);
+      }, 700);
+      return () => clearTimeout(timer);
     } else {
       setIsSearchRouterOpen(false);
     }
@@ -645,48 +768,16 @@ export default function StoreApp() {
      خوارزمية البحث والفرز الثلاثية دون أخطاء برمجة أو تكرار متغيّرات
      ============================================================================ */
   const filteredProducts = useMemo(() => {
-    return ALL_STORE_PRODUCTS.filter((product) => {
-      const q = searchQuery.trim();
-
-      // Level 1: Global Search Bar - if searchQuery is present, search across all catalog items
+    const q = searchQuery.trim();
+    let list = ALL_STORE_PRODUCTS.filter((product) => {
       const isCategoryMatched = activeCanonical === "all" || isProductInCategory(product, activeCanonical);
 
       let isSearchMatched = true;
       if (q !== "") {
-        const matchName = matchArabicSearch(q, product.name || "") || matchArabicSearch(q, product.arabicName || "");
-        const matchTemp = matchArabicSearch(q, product.temperament || "");
-        const matchDesc = matchArabicSearch(q, product.description || "");
-        const matchBadge = matchArabicSearch(q, product.badge || "");
-        const matchCatName = matchArabicSearch(q, (product as any).categoryName || "");
-        const matchCatSlug = matchArabicSearch(q, (product as any).categorySlug || "");
-        const matchCatId = matchArabicSearch(q, (product as any).categoryId || "");
-        const matchAlias = Array.isArray((product as any).aliases) && (product as any).aliases.some((a: string) => matchArabicSearch(q, a));
-        const matchSymptoms = Array.isArray((product as any).symptoms) && (product as any).symptoms.some((s: string) => matchArabicSearch(q, s));
-        const matchBenefits = Array.isArray((product as any).benefits) && (product as any).benefits.some((b: string) => matchArabicSearch(q, b));
-
-        // Extended match against disease keywords in BODY_SYSTEMS_LIST
-      let matchDiseaseKeyword = false;
-      if (q !== "") {
-        for (const sys of BODY_SYSTEMS_LIST) {
-          for (const dis of sys.diseases) {
-            const isDisMatched = matchArabicSearch(q, dis.title) || dis.queryKeywords.some((kw) => matchArabicSearch(q, kw));
-            if (isDisMatched) {
-              const prodText = (product.name + " " + product.arabicName + " " + product.description + " " + (product.badge || "") + " " + ((product as any).symptoms || []).join(" ") + " " + ((product as any).benefits || []).join(" "));
-              if (matchArabicSearch(dis.title, prodText) || dis.queryKeywords.some((kw) => matchArabicSearch(kw, prodText))) {
-                matchDiseaseKeyword = true;
-                break;
-              }
-// Erroneous pId wildcard match removed for strict disease accuracy
-            }
-          }
-          if (matchDiseaseKeyword) break;
-        }
+        const { matched } = calculateRelevanceScore(q, product);
+        isSearchMatched = matched;
       }
 
-      isSearchMatched = Boolean(matchName || matchTemp || matchDesc || matchBadge || matchCatName || matchCatSlug || matchCatId || matchAlias || matchSymptoms || matchBenefits || matchDiseaseKeyword);
-      }
-
-      // Temperament Filter
       let isTemperamentMatched = true;
       if (selectedTemperament !== "all") {
         const tempLower = (product.temperament || "").toLowerCase();
@@ -698,6 +789,14 @@ export default function StoreApp() {
 
       return isCategoryMatched && isSearchMatched && isTemperamentMatched;
     });
+
+    if (q !== "") {
+      list = list.map(p => ({ p, res: calculateRelevanceScore(q, p) }))
+                 .sort((a, b) => b.res.score - a.res.score)
+                 .map(item => item.p);
+    }
+
+    return list;
   }, [activeCanonical, searchQuery, selectedTemperament]);
 
   // Categories list to display
@@ -1031,7 +1130,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (66 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (70 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
