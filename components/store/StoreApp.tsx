@@ -147,13 +147,6 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   if (!productName) return "";
   const name = productName.trim();
 
-  if (name.includes("روح الخل") || name.includes("الزوائد الجلدية") || name.includes("الثآليل") || name.includes("التآليل")) {
-    return "الزوائد الجلدية والثآليل ومسمار القدم والشامات";
-  }
-  if (name.includes("تالم السحايا") || name.includes("أغشية الدماغ") || name.includes("تعديل السحايا") || name.includes("تبريد الدماغ")) {
-    return "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة";
-  }
-
   // Explicit mappings for specific herbs and products
   if (name.includes("لحاء الصفصاف") || name.includes("الصفصاف الأبيض")) {
     return "المفاصل والعظام والدسك وتآكل الغضاريف";
@@ -287,7 +280,6 @@ export const BODY_SYSTEMS_LIST: BodySystem[] = [
     icon: "🧠",
     desc: "الشقيقة، ضعف النظر، الأرق، التوتر، التصلب، باركنسون، واللقوة",
     diseases: [
-      { id: "meningitis", title: "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة", humoralNote: "ورم حار بأغشية الدماغ من غلبة الدم والصفراء المحترقة والتبريد الباطني والموضعي مع فصد القيفال", queryKeywords: ["سحايا", "السحايا", "أغشية الدماغ", "حرارة الرأس", "ورم حار بالرأس", "صداع حاد", "عناب", "شعير", "بنفسج"] },
       { id: "stroke_brain", title: "الجلطات وتقوية التروية الدماغية والذاكرة", humoralNote: "انسداد بلغمي سوداوي بمجاري الدم الدماغية", queryKeywords: ["جلطة", "تروية", "دماغ", "مخ"] },
       { id: "migraine", title: "الشقيقة والصداع النصفي المزمن", humoralNote: "أبخرة صفراوية تصعد إلى الرأس والأعصاب", queryKeywords: ["شقيقة", "صداع", "رأس"] },
       { id: "eye_weakness", title: "ضعف النظر وإجهاد العين والماء الأبيض", humoralNote: "رطوبات زجاجية يابسة تضعف العصب البصري", queryKeywords: ["نظر", "عين", "ماء أبيض", "رؤية"] },
@@ -493,13 +485,6 @@ export function matchArabicSearch(query: string, targetText: string): boolean {
 }
 
 export const ARABIC_SEARCH_CONCEPT_MAP: Record<string, string[]> = {
-  "التآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
-  "تآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
-  "الثآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
-  "ثآليل": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات", "عين السمكة"],
-  "الزوائد الجلدية": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "ثآليل", "تآليل", "زوائد جلدية", "مسمار القدم", "شامات"],
-  "مسمار القدم": ["skin_tags_warts", "skin_eczema", "روح الخل", "بيتادين", "كالو", "عين السمكة"],
-
   "السحايا": ["stroke_brain", "epilepsy_seizures", "brain_neuro", "master_formula", "jamia_lemon_propolis_tonsils", "دماغ", "عاقر قرحا", "ترياق", "اللبان الذكر", "السكنجبين", "سحايا", "أغشية الدماغ"],
   "التهاب السحايا": ["stroke_brain", "epilepsy_seizures", "brain_neuro", "master_formula", "jamia_lemon_propolis_tonsils", "دماغ", "عاقر قرحا", "ترياق", "اللبان الذكر", "السكنجبين", "سحايا", "أغشية الدماغ"],
   "التهاب اغشية الدماغ": ["stroke_brain", "epilepsy_seizures", "brain_neuro", "master_formula", "jamia_lemon_propolis_tonsils", "دماغ", "عاقر قرحا", "ترياق", "اللبان الذكر", "السكنجبين", "سحايا", "أغشية الدماغ"],
@@ -1125,7 +1110,7 @@ export default function StoreApp() {
                 onClick={() => openSmartConsultation()}
                 className="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-black py-3.5 px-6 rounded-2xl text-xs shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-98 border border-amber-200 mt-2"
               >
-                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (66 تخصصاً) ✨</span>
+                <span>🧙‍♂️ جرب استشارة العطار الذكي الآن (72 تخصصاً) ✨</span>
                 <span>➔</span>
               </button>
             </div>
@@ -1408,7 +1393,7 @@ export default function StoreApp() {
                 <span>🗂️</span> <span>الأقسام السبعة الكبرى لرفوف العطارة والمنتجات:</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                تصفح رفوف الأصناف الـ 162 المعروضة بسعر الدينار الجزائري لـ 69 ولاية
+                تصفح رفوف الأصناف الـ 186 المعروضة بسعر الدينار الجزائري لـ 69 ولاية
               </p>
             </div>
             <span className="text-xs bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full font-bold">
@@ -2344,10 +2329,10 @@ export default function StoreApp() {
               <div className="bg-slate-950/90 border border-amber-500/40 rounded-2xl p-5 space-y-3 shadow-lg">
                 <div className="flex items-center gap-2 text-amber-300 font-black text-sm sm:text-base border-b border-slate-800 pb-2">
                   <span>🧙‍♂️</span>
-                  <h3>1. العطار الذكي والتشخيص السريري التفاعلي (66 تخصصاً استشفائياً)</h3>
+                  <h3>1. العطار الذكي والتشخيص السريري التفاعلي (72 تخصصاً استشفائياً)</h3>
                 </div>
                 <p className="text-slate-300">
-                  منظومة فحص سريري مؤتمتة بكتالوج تشخيصي يغطي 66 تخصصاً وطبعاً أبدانياً. تقوم الخدمة بتحليل الأعراض الشائعة والمزمنة، وتحديد طبع البدن السائد (حار، بارد، رطب، يابس، صفراوي، بلغمي)، ثم استخراج <strong>كراسة الشفاء السريرية الرقمية (A4 + QR)</strong> بالجرعات والوصفات المعتمدة وطريقة الاستخدام السليمة.
+                  منظومة فحص سريري مؤتمتة بكتالوج تشخيصي يغطي 72 تخصصاً وطبعاً أبدانياً. تقوم الخدمة بتحليل الأعراض الشائعة والمزمنة، وتحديد طبع البدن السائد (حار، بارد، رطب، يابس، صفراوي، بلغمي)، ثم استخراج <strong>كراسة الشفاء السريرية الرقمية (A4 + QR)</strong> بالجرعات والوصفات المعتمدة وطريقة الاستخدام السليمة.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button

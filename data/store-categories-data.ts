@@ -184,17 +184,25 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخلطات والتركيبات الجاهزة",
     "icon": "🥣",
     "subtitle": "توليفات سريرية، معاجين شفائية، وباقات علاجية مكتملة وموزونة وفق منهج الأستاذ بلال حمادي 2026",
-    "badge": " 42 تركيبة وباقة متوفرة",
+    "badge": "41 خلطة وتركيبة متوفرة",
     "color": "amber",
-    "productsCount":  42,
-    "productCount":  42,
-    "count":  42,
-    "itemsCount":  42,
+    "productsCount": 41,
+    "productCount": 41,
+    "count": 41,
+    "itemsCount": 41,
     "image": "/images/categories/ready-formulas.png",
     "imageUrl": "/images/categories/ready-formulas.png",
     "img": "/images/categories/ready-formulas.png",
     "iconImage": "/images/categories/ready-formulas.png",
-    "aliases": ["الخلطات والتركيبات الجاهزة", "ready_formulas", "ready-formulas", "خلطات", "تركيبات", "باقات", "🥣"]
+    "aliases": [
+      "الخلطات والتركيبات الجاهزة",
+      "ready_formulas",
+      "ready-formulas",
+      "خلطات",
+      "تركيبات",
+      "باقات",
+      "🥣"
+    ]
   },
   {
     "id": "herbs",
@@ -277,12 +285,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "الخل العضوي والمخمرات",
     "icon": "🍎",
     "subtitle": "شراب السكنجبين الترياقي، الخل الملكي، والخل المعتق لفتح سدد الكبد وتطهير القولون",
-    "badge": "12 خل ومخمر متوفر",
+    "badge": "10 خل ومخمر متوفر",
     "color": "rose",
-    "productsCount": 12,
-    "productCount": 12,
-    "count": 12,
-    "itemsCount": 12,
+    "productsCount": 10,
+    "productCount": 10,
+    "count": 10,
+    "itemsCount": 10,
     "image": "/images/categories/vinegar-fermented.png",
     "imageUrl": "/images/categories/vinegar-fermented.png",
     "img": "/images/categories/vinegar-fermented.png",
@@ -311,12 +319,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "المراهم والصابون",
     "icon": "🧼",
     "subtitle": "معاجين العكبر، زبدة الطاقة للرياضيين، مراهم الضرو والصدفية، وصابون الدلال السريري",
-    "badge": "29 مرهم وصابون متوفر",
+    "badge": "31 مرهم وصابون متوفر",
     "color": "teal",
-    "productsCount": 29,
-    "productCount": 29,
-    "count": 29,
-    "itemsCount": 29,
+    "productsCount": 31,
+    "productCount": 31,
+    "count": 31,
+    "itemsCount": 31,
     "image": "/images/categories/ointments-soaps.png",
     "imageUrl": "/images/categories/ointments-soaps.png",
     "img": "/images/categories/ointments-soaps.png",
@@ -347,12 +355,12 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
     "shortName": "مواد الصنع والتركيبات",
     "icon": "🧪",
     "subtitle": "قواعد المستحلبات، الفيتامينات النقية، الشموع الطبيعية، وأكسيد الزنك غير النانوي",
-    "badge": "18 منتجاً متوفراً",
+    "badge": "19 منتجاً متوفراً",
     "color": "purple",
-    "productsCount": 18,
-    "productCount": 18,
-    "count": 18,
-    "itemsCount": 18,
+    "productsCount": 19,
+    "productCount": 19,
+    "count": 19,
+    "itemsCount": 19,
     "image": "/images/categories/raw-materials.png",
     "imageUrl": "/images/categories/raw-materials.png",
     "img": "/images/categories/raw-materials.png",
@@ -410,7 +418,6 @@ const RAW_STORE_CATEGORIES: StoreCategory[] = [
 ];
 
 const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
-
   {
     "id": "prod-rf-sijil-powder-bedsores",
     "image": "/images/products/divine_dry_powder.png",
@@ -10241,7 +10248,7 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
   {
     "id": "prod-triyaq-azam-shamil",
     "name": "توليفة \"الترياق الأعظم الشامل\" (لتطهير البدن وتنقية الأحشاء والجلد)",
-    "categoryId": "ready-formulas",
+    "categoryId": "ready_formulas",
     "type": "ready_formulas",
     "subcategory": "أورام وتغذية وتنقية",
     "price": 3800,
@@ -10286,83 +10293,216 @@ const RAW_ALL_STORE_PRODUCTS: StoreProduct[] = [
       "الصدفية والأكزيما الجلدية المستعصية",
       "الأمراض الباطنية المزمنة"
     ],
-    "category": "ready-formulas"
+    "category": "ready_formulas",
+    "categorySlug": "ready-formulas"
   },
   {
-    "id": "prod-skin-tags-warts-remedy",
-    "name": "مركب روح الخل والبيتادين لعلاج الزوائد الجلدية والثآليل ومسمار القدم والشامات",
-    "arabicName": "مركب روح الخل والبيتادين لعلاج الزوائد الجلدية والثآليل ومسمار القدم والشامات",
-    "category": "ointments-soaps",
-    "categoryId": "ointments-soaps",
-    "categorySlug": "ointments-soaps",
-    "type": "مركب قطرة وطلاء موضع",
-    "subcategory": "العناية بالبشرة والزوائد الجلدية",
-    "price": 1800,
-    "priceDZD": 1800,
-    "unit": "عبوة 50مل مع عود قطني مطهر",
-    "stock": 50,
-    "stockStatus": "in_stock",
-    "inStock": true,
-    "temperament": "حار يابس كاوٍ ومطهر (إسقاط الزوائد الجلدية والثآليل موضعياً)",
-    "badge": "مركب معملي مجرب للزوائد والثآليل 🌿✨",
-    "origin": "توليفة معملية بمتجر الشفاء الأخضر",
-    "description": "تركيبة سريرية موضعية من روح الخل ومحلول البيتادين (أو الخل الأبيض والبيتادين للمناطق الحساسة) لكيّ وإسقاط الزوائد الجلدية والثآليل والشامات ومسمار القدم (عين السمكة) موضعياً.",
-    "benefits": [
-      "كيّ وإسقاط الزوائد الجلدية الشفافة والداكنة بالبدن والمناطق الحساسة موضعياً",
-      "تذويب وإزالة الثآليل الجرثومية ومسمار القدم (عين السمكة) والكالو دون أثر",
-      "تطهير الموضع بالبيتادين لمنع الالتهاب الثانوي أثناء ضمور وسقوط النسيج الزائد"
-    ],
-    "symptoms": [
-      "الزوائد الجلدية",
-      "زوائد جلدية",
-      "الثآليل",
-      "ثآليل",
-      "ثؤلول",
-      "الشامات",
-      "شامات",
-      "مسمار القدم",
-      "كالو",
-      "عين السمكة",
-      "روح الخل"
-    ]
-  },
-  {
-    "id": "prod-meningitis-barley-cooling-tea",
-    "name": "مغلي أعشاب تبريد الدماغ وأغشية السحايا (الشعير والعناب والورد والبنفسج)",
-    "arabicName": "مغلي أعشاب تبريد الدماغ وأغشية السحايا (الشعير والعناب والورد والبنفسج)",
-    "category": "ready-formulas",
-    "categoryId": "ready-formulas",
+    "id": "prod-rf-pomegranate-bicarbonate-propolis",
+    "image": "/images/products/jamia_lemon_propolis.png",
+    "imageUrl": "/images/products/jamia_lemon_propolis.png",
+    "img": "/images/products/jamia_lemon_propolis.png",
+    "name": "خلطة دبس الرمان والبيكاربونات والعكبر الملكي (المستحضر الترياقي الأعظم)",
+    "arabicName": "خلطة دبس الرمان والبيكاربونات والعكبر الملكي (المستحضر الترياقي الأعظم)",
+    "category": "ready_formulas",
     "categorySlug": "ready-formulas",
-    "type": "توليفة أعشاب مبردة للشرب",
-    "subcategory": "الترياقات الاستشفائية والدماغية",
-    "price": 2800,
-    "priceDZD": 2800,
-    "unit": "عبوة 350غ مطحونة خشناً",
+    "categoryId": "ready_formulas",
+    "type": "ready_formulas",
+    "price": 3500,
+    "priceDZD": 3500,
+    "unit": "قارورة زجاجية معتمة 250مل (معجون ترياقي مركّز)",
     "stock": 40,
     "stockStatus": "in_stock",
     "inStock": true,
-    "temperament": "بارد رطب مبرد لأغشية الدماغ والدم والصفراء",
-    "badge": "توليفة تبريد السحايا والدماغ 🧠❄️",
-    "origin": "المصادر الاستشفائية للأستاذ بلال حمادي وابن سينا",
-    "description": "توليفة مبردة صريحة بـ المصادر لكسر حرارة الدم والصفراء المرتفعة بالرأس وتسكين صداع أغشية الدماغ وحمرة العينين والهذيان.",
+    "temperament": "معتدل ترياقي يجفف الفضول السوداوية ويعادل حموضة الجوف والبدن",
+    "salesCount": 185,
+    "rating": 4.99,
+    "description": "التوليفة الترياقية السريرية العظمى المعتمدة في منهج الأستاذ بلال حمادي 2026. تجمع بين دبس الرمان الطبيعي الصافي، وعسل السدر المعتق، وبودرة بيكربونات الصوديوم العلاجية، والعكبر الجبلي النقي (البروبوليس). مخصصة لعلاج التهاب اللوزتين الحاد والمزمن والقلاع، وتلطيف القرحة وحموضة المعدة وارتجاع المريء، وتعديل حموضة البدن للأورام والتكيسات، وتنظيف أسفل اللسان لتأخر النطق لدى الأطفال.",
+    "badge": "الترياق الأعظم 🍯🫐",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿 / إشراف الأستاذ بلال حمادي 2026",
     "benefits": [
-      "تبريد حرارة الدم والصفراء العفنة وإطغاء حرة أغشية الدماغ كالشاي المبرد",
-      "تسكين الصداع الدماغي الشديد وإزالة حمرة العينين والعطش الحاد المصاحب للسحايا",
-      "تقوية قلب ودماغ المريض وفتح انسداد مجاري الرأس وتسكين التشنج الحراري"
+      "علاج التهاب اللوزتين المزمن وقروح الفم والقلاع بمفعول يفوق شراب التوت بـ 100 ضعف",
+      "تعديل حموضة المعدة والجوف وتغليف جدار المعدة والمريء من الارتجاع والقرحة",
+      "تعديل PH البدن وقمع التكتلات السوداوية والعفونة لمرضى الأورام والتكيسات",
+      "تطهير الرطوبات البلغمية تحت اللسان لتأخر النطق وعقدة الكلام لدى الأطفال"
+    ],
+    "safetyNotes": "تؤخذ ملعقة متوسطة 3 مرات يومياً قبل الطعام أو تُحل في نصف كوب ماء دافئ. للأطفال نصف ملعقة.",
+    "weightVariants": [
+      {
+        "weight": "250مل معجون ترياقي",
+        "price": 3500
+      },
+      {
+        "weight": "500مل (عبوة عائلية)",
+        "price": 6200
+      }
     ],
     "symptoms": [
-      "السحايا",
-      "التهاب السحايا",
-      "أغشية الدماغ",
-      "حرارة الرأس",
-      "ورم حار بالرأس",
-      "صداع حاد",
-      "عناب",
-      "شعير",
-      "بنفسج"
+      "دبس الرمان والبيكاربونات",
+      "البيكاربونات والعكبر",
+      "دبس الرمان",
+      "التهاب اللوزتين",
+      "اللوزتين",
+      "حموضة المعدة",
+      "ارتجاع المريء",
+      "قرحة المعدة",
+      "التوحد وتأخر النطق",
+      "تأخر النطق",
+      "الأورام"
+    ],
+    "aliases": [
+      "خلطة دبس الرمان والبيكاربونات",
+      "دبس الرمان والبيكاربونات",
+      "الترياق الأعظم",
+      "بيكربونات الصوديوم والعكبر",
+      "دبس رمان بيكربونات"
+    ]
+  },
+  {
+    "id": "prod-formulation-bicarbonate-wash",
+    "image": "/images/products/divine_dry_powder.png",
+    "imageUrl": "/images/products/divine_dry_powder.png",
+    "img": "/images/products/divine_dry_powder.png",
+    "name": "محلول غسول البيكاربونات المعقم المطهر للتقرحات والغرغرينا 250مل",
+    "arabicName": "محلول غسول البيكاربونات المعقم المطهر للتقرحات والغرغرينا 250مل",
+    "category": "formulations",
+    "categorySlug": "ointments-soaps",
+    "categoryId": "formulations",
+    "type": "formulations",
+    "price": 1400,
+    "priceDZD": 1400,
+    "unit": "قارورة معقمة 250مل",
+    "stock": 45,
+    "stockStatus": "in_stock",
+    "inStock": true,
+    "temperament": "بارد مطهر يجفف العفونة ويقضي على الجراثيم",
+    "salesCount": 120,
+    "rating": 4.95,
+    "description": "محلول مطهر معقم من بيكربونات الصوديوم والماء المقطر المعالج، مصمم خصيصاً لمسح وتنظيف قرح الفراش والغرغرينا والتسلخات النسيجية قبل رش بودرة سجيل أو تطبيق المراهم الشافية.",
+    "badge": "غسول سجيل المعقم 🧼🧪",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿",
+    "benefits": [
+      "مسح وتنظيف التقيحات والصديد من قرح الفراش والغرغرينا",
+      "تعديل حموضة الجلد المحترق وقتل الجراثيم العفنة",
+      "تهيئة الجلد والأنسجة المنضغطة للامتصاص السريع لبودرة سجيل"
+    ],
+    "safetyNotes": "تُمكّن قطنة معقمة بالمحلول وتُمشح بها التقرحات مرتين يومياً قبل الدواء.",
+    "weightVariants": [
+      {
+        "weight": "250مل محلول",
+        "price": 1400
+      }
+    ],
+    "symptoms": [
+      "غسول البيكاربونات",
+      "غسول قرح الفراش",
+      "مطهر الغرغرينا",
+      "البيكربونات المعقمة"
+    ],
+    "aliases": [
+      "محلول البيكاربونات",
+      "غسول البيكاربونات",
+      "مطهر البيكربونات"
+    ]
+  },
+  {
+    "id": "prod-formulation-alum-bicarbonate-mouthwash",
+    "image": "/images/products/jamia_lemon_propolis.png",
+    "imageUrl": "/images/products/jamia_lemon_propolis.png",
+    "img": "/images/products/jamia_lemon_propolis.png",
+    "name": "مضمضة وغسول الشبة والبيكاربونات لتطهير القلاع وقروح الفم 200مل",
+    "arabicName": "مضمضة وغسول الشبة والبيكاربونات لتطهير القلاع وقروح الفم 200مل",
+    "category": "formulations",
+    "categorySlug": "ointments-soaps",
+    "categoryId": "formulations",
+    "type": "formulations",
+    "price": 1200,
+    "priceDZD": 1200,
+    "unit": "عبوة مطهرة 200مل",
+    "stock": 50,
+    "stockStatus": "in_stock",
+    "inStock": true,
+    "temperament": "قابض مطهر يجفف الرطوبات البلغمية اللثوية",
+    "salesCount": 160,
+    "rating": 4.92,
+    "description": "محلول مظفّر ومطهر يجمع بين الشبة النقية المعالجة وبيكربونات الصوديوم. يعمل على تكليس الأنسجة المترهلة بالفم، وتطهير القلاع والتقرحات، وقطع نزيف اللثة والروائح الكريهة.",
+    "badge": "قابض القلاع واللثة 🦷🌿",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿",
+    "benefits": [
+      "تكليس الأنسجة المترهلة وعلاج قروح الفم والقلاع",
+      "قطع نزيف اللثة وتطهير ميكروبات الأسنان واللسان",
+      "إزالة الروائح الكريهة وتعديل بيئة الفم"
+    ],
+    "safetyNotes": "يتضمضم به مرتان إلى 3 مرات يومياً لمدة دقيقة ثم يُبصق.",
+    "weightVariants": [
+      {
+        "weight": "200مل",
+        "price": 1200
+      }
+    ],
+    "symptoms": [
+      "قروح الفم",
+      "مضمضة الشبة والبيكربونات",
+      "نزيف اللثة",
+      "القلاع"
+    ],
+    "aliases": [
+      "مضمضة الشبة والبيكربونات",
+      "غسول الشبة والبيكربونات",
+      "مطهر اللثة"
+    ]
+  },
+  {
+    "id": "prod-rm-sodium-bicarbonate-pharma",
+    "image": "/images/products/rm_stearic_acid.png",
+    "imageUrl": "/images/products/rm_stearic_acid.png",
+    "img": "/images/products/rm_stearic_acid.png",
+    "name": "بودرة بيكربونات الصوديوم الدوائية النقية (درجة علاجيّة) 250غ",
+    "arabicName": "بودرة بيكربونات الصوديوم الدوائية النقية (درجة علاجيّة) 250غ",
+    "category": "raw_materials",
+    "categorySlug": "raw-materials",
+    "categoryId": "raw_materials",
+    "type": "raw_materials",
+    "price": 650,
+    "priceDZD": 650,
+    "unit": "250غ ناعم علاجية",
+    "stock": 60,
+    "stockStatus": "in_stock",
+    "inStock": true,
+    "temperament": "معتدل قاضي للحموضة ومعدل للأخلاط",
+    "salesCount": 210,
+    "rating": 4.97,
+    "description": "بودرة بيكربونات الصوديوم النقية بدرجة علاجيّة فارماسوتيكال، خالية تماماً من الألمنيوم والإضافات. تستخدم لتعديل حموضة البدن، وتحضير الغسولات والمضمضات الشافية، وتركيبات الترياق.",
+    "badge": "درجة علاجية نقية 🧪✨",
+    "origin": "مختبر الشفاء الأخضر 🇩🇿",
+    "benefits": [
+      "تعديل حموضة البدن وجوف المعدة",
+      "تحضير المحاليل المطهرة للجلد والفم والأنسجة",
+      "مادة خام ترياقية خالية 100% من الألمنيوم"
+    ],
+    "safetyNotes": "تستخدم وفق المقادير الموصى بها في التركيبات والعلاجات السريرية.",
+    "weightVariants": [
+      {
+        "weight": "250غ",
+        "price": 650
+      },
+      {
+        "weight": "1كغ",
+        "price": 2100
+      }
+    ],
+    "symptoms": [
+      "بيكربونات الصوديوم",
+      "بيكاربونات الصوديوم",
+      "بيكربونات نقي",
+      "صودا علاجية"
+    ],
+    "aliases": [
+      "بيكربونات الصوديوم",
+      "بيكاربونات الصوديوم",
+      "بيكربونات علاجي",
+      "بودرة البيكربونات"
     ]
   }
-
 ];
 
 function makeSmartArray<T extends Record<string, any>>(arr: T[]): T[] {

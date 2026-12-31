@@ -15,18 +15,6 @@ const FILLER_DISEASE_WORDS = new Set([
 ]);
 
 const ORGAN_SYNONYM_MAP: Record<string, string[]> = {
-  // التهاب السحايا والزوائد الجلدية
-  "سحايا": ["meningitis", "stroke_brain", "epilepsy_seizures"],
-  "السحايا": ["meningitis", "stroke_brain", "epilepsy_seizures"],
-  "ثآليل": ["skin_tags_warts", "skin_eczema"],
-  "الثآليل": ["skin_tags_warts", "skin_eczema"],
-  "زوائد": ["skin_tags_warts"],
-  "الزوائد": ["skin_tags_warts"],
-  "شامات": ["skin_tags_warts"],
-  "الشامات": ["skin_tags_warts"],
-  "كالو": ["skin_tags_warts"],
-  "عين السمكة": ["skin_tags_warts"],
-  "مسمار": ["skin_tags_warts"],
   // القلب والأوعية
   "قلب": ["heart_valves", "hypertension", "hypotension", "anemia", "cholesterol"],
   "القلب": ["heart_valves", "hypertension", "hypotension", "anemia", "cholesterol"],
@@ -489,12 +477,6 @@ export function calculatePresetScore(preset: ConsultationPreset, rawQuery: strin
   }
   if (pid === "haemorrhoids" && (normQuery.includes("بواسير") || normQuery.includes("شرخ") || normQuery.includes("الشروخ"))) {
     score += 3500;
-  }
-  if (normQuery.includes("سحايا") || normQuery.includes("السحايا") || normQuery.includes("أغشية الدماغ") || normQuery.includes("اغشية الدماغ")) {
-    if (pid === "meningitis") score += 10000;
-  }
-  if (normQuery.includes("زوائد") || normQuery.includes("الزوائد") || normQuery.includes("ثآليل") || normQuery.includes("الثآليل") || normQuery.includes("ثؤلول") || normQuery.includes("شامات") || normQuery.includes("الشامات") || normQuery.includes("مسمار القدم") || normQuery.includes("كالو") || normQuery.includes("عين السمكة") || normQuery.includes("روح الخل")) {
-    if (pid === "skin_tags_warts") score += 10000;
   }
   if ((normQuery.includes("سجيل") || normQuery.includes("السجيل")) && (pid === "bedsores_ulcers" || pid === "gangrene_arterial" || pid === "cancer_tumors" || pid === "haemorrhoids" || pid === "skin_eczema" || pid === "psoriasis")) {
     score += 10000;
@@ -3920,70 +3902,10 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
       { "name": "إكسير السكنجبين العسلي المنقي للدم 500مل", "benefit": "تصفية الفضول السوداوية من الدم ومنع تكون القشور الجديدة" }
     ]
   }
-,
-  {
-    "id": "skin_tags_warts",
-    "title": "الزوائد الجلدية والثآليل ومسمار القدم والشامات",
-    "icon": "🧫",
-    "symptom": "زوائد جلدية وثآليل وشامات سطحية ومسمار القدم (عين السمكة) بالبدن والمناطق الحساسة (كيّ وإسقاط بـ مركب روح الخل والبيتادين)",
-    "recommendedProductName": "مركب روح الخل والبيتادين لعلاج الزوائد الجلدية والثآليل ومسمار القدم والشامات",
-    "recommendedProductPrice": 1800,
-    "consultationFee": 0,
-    "protocolType": "full_protocol",
-    "keywords": ["الزوائد الجلدية", "زوائد جلدية", "ثآليل", "الثآليل", "ثؤلول", "شامات", "الشامات", "مسمار القدم", "كالو", "عين السمكة", "روح الخل", "البيتادين"],
-    "temperament": "حار يابس كاوٍ ومطهر (كيّ وإسقاط الزوائد الجلدية والثآليل موضعياً)",
-    "dosage": "تُوضع نقطة واحدة بعود قطني مطهر على رأس الزائدة الجلدية أو الثؤلول أو الشامة حصراً 2-3 مرات يومياً، مع تجنب ملامسة الجلد السليم.",
-    "safety": "الامتناع عن وضع المركب المركز على الأغشية المخاطية أو حول العينين مباشرة. للمناطق الحساسة يُستخدم تخفيف الخل الأبيض والبيتادين (10مل خل + 40مل بيتادين).",
-    "explanation": "بروتوكول إسقاط الزوائد الجلدية والثآليل الموضعي المعتمد بـ المصادر الاستشفائية للأستاذ بلال حمادي 2026.",
-    "recipeDetails": "مركب موهّج كاوٍ يجمع بين روح الخل المذيب للنسيج الزائد والبيتادين المطهر لحماية الجلد من التجرثم.",
-    "preparationMethod": "تُخلط المقادير وتُطبق على رأس الزائدة أو الثؤلول حصراً حتى تجف وتسقط تماماً خلال أسبوعين.",
-    "protocolStages": [
-      "المرحلة 1 (الأسبوع 1): تنظيف الموضع بقطنة معقمة والتطبيق المباشر لنقطة واحدة من مركب روح الخل والبيتادين على رأس الزائدة 2-3 مرات يومياً.",
-      "المرحلة 2 (الأسبوع 2): متابعة جفاف وضمور الزائدة الجلدية أو الثؤلول لحين سقوطها، وتطبيق مرهم الحروق والجروح لترميم الموضع دون أثر."
-    ],
-    "externalTreatments": {
-      "washSolution": "غسل الموضع بماء الورد والمطهر المعقم قبل التطبيق.",
-      "ointment": "تدهن نقطة واحدة بعود قطني على رأس الزائدة أو الثؤلول حصراً مرتين يومياً."
-    },
-    "herbalItems": [
-      { "name": "محلول روح الخل الطبي (أو الخل الأبيض للمناطق الحساسة) 25مل", "benefit": "إذابة النسيج الزائد وكيّ جذور الزائدة الجلدية والثؤلول موضعياً" },
-      { "name": "محلول البيتادين المطهر (بوفيدون أيودين 10%) 25مل", "benefit": "تطهير الموضع وحماية الجلد من الالتهاب الثانوي أثناء الضمور" }
-    ]
-  },
-  {
-    "id": "meningitis",
-    "title": "التهاب السحايا وأغشية الدماغ والحرارة المرتفعة",
-    "icon": "🧠",
-    "symptom": "ورم حار بأغشية الدماغ وصداع شديد وحمى حادة وهذيان وحمرة العينين واسوداد اللسان (تبريد باطني وموقعي وفصد القيفال)",
-    "recommendedProductName": "مغلي أعشاب تبريد الدماغ وأغشية السحايا (الشعير والعناب والورد والبنفسج) + معجون العكبر وتمر هندي",
-    "recommendedProductPrice": 2800,
-    "consultationFee": 0,
-    "protocolType": "full_protocol",
-    "keywords": ["السحايا", "التهاب السحايا", "أغشية الدماغ", "حرارة الرأس", "ورم حار بالرأس", "صداع حاد", "هذيان", "فصد القيفال"],
-    "temperament": "دموي صفراوي حار يابس (ورم حار بأغشية الدماغ يستدعي الفصد والتبريد المباشر)",
-    "dosage": "شرب مغلي الأعشاب المبردة (الشعير، العناب، الورد، والبنفسج) 2-3 أكواب يومياً كالشاي المبرد، مع مسح فروة الرأس بمزيج الخل وماء الورد، واستعمال تحميلة شمع العسل والحرمل السفلية لجذب المادة الحادة أسفلاً.",
-    "safety": "الرقابة الطبية الحثيثة واستشارة معالج متمكن لفصد عرق القيفال عند اشتداد الحرارة وضغط الرأس. الامتناع التام عن اللحوم الحمراء والأطعمة الغليظة.",
-    "explanation": "بروتوكول تبريد السحايا وتصفية ورم أغشية الدماغ المعتمد صراحة بـ المصادر الاستشفائية للأستاذ بلال حمادي 2026.",
-    "recipeDetails": "توليفة تبريدية حاسمة تجمع بين الشاي المبرد لكسر حرارة الصفراء والدم، ومسح الرأس بالخل وماء الورد، والتحاميل السفلية لفرغ الأحشاء وجذب المادة عن الدماغ.",
-    "preparationMethod": "تُطحن أعشاب التبريد خشناً دون طحن الشعير وتُغلى وتُشرب مبردة. تُدهن الفروة بمزيج الخل وماء الورد وتُدرج تحميلة الشمع والحرمل من الأسفل.",
-    "protocolStages": [
-      "المرحلة 1 (الأيام 1 ➔ 7): الفصد من عرق القيفال بحسب بنية المريض وشرب مغلي الشعير والعناب والورد والبنفسج مبرداً مع مسح الفروة بالخل وماء الورد.",
-      "المرحلة 2 (الأيام 8 ➔ 21): استخدام التحاميل السفلية (شمع العسل والحرمل) والتغذية الشديدة على القرعيات والتلبينة حتى زوال الحمى والصداع تماماً."
-    ],
-    "externalTreatments": {
-      "washSolution": "مسح فروة الرأس والجبهة بقطنة مبللة بمزيج متساوٍ من الخل العضوي وماء الورد الجوري لتخفيف الحرارة موضعياً.",
-      "ointment": "تحميلة معجونة من شمع العسل الطبيعي ومطحون الحرمل من الأسفل لجذب الفضول عن الرأس."
-    },
-    "herbalItems": [
-      { "name": "توليفة أعشاب التبريد الدماغي (شعير بلدي 100غ، عناب 50غ، ورد دمشقي 40غ، بنفسج 40غ)", "benefit": "تبريد حرارة الدم والصفراء العفنة وإطغاء حرة أغشية الدماغ كالشاي المبرد" },
-      { "name": "مركب مسح الفروة وتحميلة التفريغ (خل + ماء ورد + تحميلة شمع العسل والحرمل)", "benefit": "تخفيف الضغط الحراري موضعياً عن الفروة وجذب الفضول الحادة أسفلاً من الأحشاء" },
-      { "name": "معجون العكبر الملكي وغذاء الملكات وحبوب اللقاح 250غ", "benefit": "تقوية مناعة البدن والدماغ وتغذية الحرارة الغريزية أثناء التعافي" }
-    ]
-  }
 ];
 
 export const ORGAN_CATEGORIES = [
-  { id: "all", title: "الكل (70 تخصصاً)", icon: "🌐" },
+  { id: "all", title: "الكل (72 تخصصاً)", icon: "🌐" },
   { id: "heart", title: "القلب والدم والأوعية", icon: "🫀" },
   { id: "digestive", title: "الهضم والقولون والمعدة", icon: "🫁" },
   { id: "neuro", title: "الأعصاب والعين والتروية", icon: "🧠" },
@@ -4183,7 +4105,10 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
   const [hasSevereContraindications, setHasSevereContraindications] = useState<boolean>(false);
   const [urineColor, setUrineColor] = useState<"golden_clear" | "red_thick" | "white_milky" | "saffron_orange" | "black_muddy" | "">("");
   const [urineFoam, setUrineFoam] = useState<"clear_no_foam" | "foamy_turbid" | "">("");
-  const [tongueCondition, setTongueCondition] = useState<"pink_moist" | "white_coat" | "yellow_coat" | "black_cracks" | "">("");
+    const [tongueCondition, setTongueCondition] = useState<"pink_moist" | "white_coat" | "yellow_coat" | "black_cracks" | "">("");
+  const [isBedridden, setIsBedridden] = useState<boolean>(false);
+  const [hasStructuralStenosis, setHasStructuralStenosis] = useState<boolean>(false);
+  const [hasSkinBreakouts, setHasSkinBreakouts] = useState<boolean>(false);
 
 
   const [addedToCart, setAddedToCart] = useState<boolean>(false);
@@ -4219,6 +4144,9 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     setUrineColor("");
     setUrineFoam("");
     setTongueCondition("");
+    setIsBedridden(false);
+    setHasStructuralStenosis(false);
+    setHasSkinBreakouts(false);
     setSmartAlertMessage("");
   };
 
@@ -4245,7 +4173,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
         if (bestPreset) {
           setSelectedPresetId(bestPreset.id);
           setHasExplicitSelection(true);
-          // Keep activeStep as 1 when opened with initialQuery so user stays on Step 1 (68 Specialties Map)
+          // Keep activeStep as 1 when opened with initialQuery so user stays on Step 1 (72 Specialties Map)
         }
       }
     } else {
@@ -4351,6 +4279,21 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     }
 
     // هـ) التحويل السريري والربط الذكي المباشر بحسب نتائج التحاليل الطبية المعملية
+    // و) الفرز والتدبير الفسيولوجي للمقعدين والتضيق البنيوي والأمعاء الحادة
+    if (isBedridden || hasStructuralStenosis) {
+      if (selectedPresetId === "" || selectedPresetId === "colon" || selectedPresetId === "ibs_diarrhea") {
+        setSelectedPresetId("colon");
+      }
+      alertMsg = `⚠️ تنبيه فسيولوجي وحسَم سريري: الحالة تجمع بين التضيق البنيوي وحركية البدن المعدومة (مقعد)، وتُصنّف فسيولوجياً ضمن «ظاهرة الأمعاء الحادة والقولنج السددي وتصلب المساريق». يُمنع منعاً باتاً المسهلات الجارفة والسنا مكي، ويُعتمد التليين الصمغي الهادئ، ودلك البطن بزيت الخروع الدافي، والحجامة الجافة، والتعرض للشمس كـ محرك أيضي بديل.`;
+    }
+
+    // ز) التفسير الفسيولوجي للبثور والحبوب الجلدية المصاحبة للإمساك
+    if ((bowelCondition === "severe_constipation" || bowelCondition === "mild_constipation" || hasStructuralStenosis) && hasSkinBreakouts) {
+      if (!alertMsg) {
+        alertMsg = `💡 التفسير الفسيولوجي للبثور والحبوب: تصاعد الأبخرة والحرارة المحترقة من الأمعاء المحتبسة وتصريفها عبر مسام الجلد كـ استفراغ دفاعي حراري طبيعي من البدن. العلاج يكون بتطهير وتبريد الجوف باطنياً وليس بمراهم سطحية.`;
+      }
+    }
+
     const cleanTSH = labTSH.replace('-', '').trim();
     const cleanProlactin = labProlactin.replace('-', '').trim();
     const tshNum = Number(cleanTSH);
@@ -4451,12 +4394,12 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     if (selectedCategory === "all") return true;
     if (selectedCategory === "heart" && (p.id === "hypertension" || p.id === "hypotension" || p.id === "anemia" || p.id === "cholesterol" || p.id === "heart_valves")) return true;
     if (selectedCategory === "digestive" && (p.id === "stomach_germ" || p.id === "colon" || p.id === "fatty_liver" || p.id === "haemorrhoids" || p.id === "ibs_diarrhea" || p.id === "ulcerative_colitis" || p.id === "gallstones")) return true;
-    if (selectedCategory === "neuro" && (p.id === "insomnia_anxiety" || p.id === "stroke_brain" || p.id === "migraine" || p.id === "tinnitus" || p.id === "eye_weakness" || p.id === "memory_loss" || p.id === "epilepsy_seizures" || p.id === "ear_infections" || p.id === "snoring" || p.id === "multiple_sclerosis" || p.id === "parkinsons_disease" || p.id === "bells_palsy_facial" || p.id === "meningitis")) return true;
+    if (selectedCategory === "neuro" && (p.id === "insomnia_anxiety" || p.id === "stroke_brain" || p.id === "migraine" || p.id === "tinnitus" || p.id === "eye_weakness" || p.id === "memory_loss" || p.id === "epilepsy_seizures" || p.id === "ear_infections" || p.id === "snoring" || p.id === "multiple_sclerosis" || p.id === "parkinsons_disease" || p.id === "bells_palsy_facial")) return true;
     if (selectedCategory === "endocrine" && (p.id === "cancer_tumors" || p.id === "thyroid_hypo" || p.id === "thyroid_hyper" || p.id === "diabetes" || p.id === "pcos_prolactin")) return true;
     if (selectedCategory === "fertility" && (p.id === "infertility_men" || p.id === "infertility_women" || p.id === "varicocele_epididymitis" || p.id === "pcos_prolactin" || p.id === "fibroids_endometriosis" || p.id === "fallopian_blockage" || p.id === "recurrent_miscarriage" || p.id === "female_vaginal_tightening" || p.id === "male_libido_erection")) return true;
     if (selectedCategory === "urinary" && (p.id === "kidney" || p.id === "prostate" || p.id === "urinary_incontinence" || p.id === "kidney_failure")) return true;
     if (selectedCategory === "joints" && (p.id === "joint_pain" || p.id === "varicose_veins" || p.id === "gout" || p.id === "rheumatism_rheumatoid" || p.id === "sciatica" || p.id === "disc_herniation" || p.id === "muscular_dystrophy")) return true;
-    if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening" || p.id === "skin_peeling_whitening_mask" || p.id === "female_body_shaping" || p.id === "shingles_herpes" || p.id === "ichthyosis_skin" || p.id === "skin_tags_warts")) return true;
+    if (selectedCategory === "skin" && (p.id === "hair_loss" || p.id === "skin_eczema" || p.id === "psoriasis" || p.id === "vitiligo" || p.id === "alopecia" || p.id === "hair_removal_whitening" || p.id === "skin_peeling_whitening_mask" || p.id === "female_body_shaping" || p.id === "shingles_herpes" || p.id === "ichthyosis_skin")) return true;
     if (selectedCategory === "immunity" && (p.id === "addiction_substance_detox" || p.id === "addiction_smoking_detox" || p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula" || p.id === "jamia_lemon_propolis_tonsils" || p.id === "autism_adhd" || p.id === "lupus_autoimmune")) return true;
     return false;
   });
@@ -4498,38 +4441,173 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
   };
 
   
+  const handleDownloadDietGuide = () => {
+    const dietHtml = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>كراسة الدليل الغذائي المرجعي الشامل - الأغذية اللطيفة الباردة الرطبة</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+    body { font-family: 'Tajawal', system-ui, sans-serif; padding: 25px; color: #0f172a; line-height: 1.7; background: #f8fafc; }
+    .header { background: linear-gradient(135deg, #064e3b, #047857); color: #fef3c7; padding: 25px; border-radius: 16px; text-align: center; margin-bottom: 25px; border: 2px solid #f59e0b; shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    .header h1 { font-size: 22px; font-weight: 900; margin: 0 0 8px 0; color: #fbbf24; }
+    .header p { font-size: 13px; margin: 0; color: #e2e8f0; font-weight: 700; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .title { font-weight: 900; font-size: 15px; color: #064e3b; margin-bottom: 12px; border-bottom: 2px solid #10b981; padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .allowed { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px; }
+    .forbidden { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 10px; padding: 12px; }
+    .badge-allowed { font-weight: 900; color: #166534; font-size: 13px; margin-bottom: 8px; }
+    .badge-forbidden { font-weight: 900; color: #9f1239; font-size: 13px; margin-bottom: 8px; }
+    ul { margin: 0; padding-right: 18px; font-size: 12px; color: #334155; font-weight: 700; }
+    li { margin-bottom: 6px; }
+    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 30px; border-top: 1px solid #cbd5e1; padding-top: 15px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🥗 كراسة الدليل الغذائي المرجعي الشامل للأغذية اللطيفة الباردة الرطبة</h1>
+    <p>المرجع السريري المعتمد لكسر حدة السوداء وتعديل المزاج | المنهج السريري للأستاذ بلال حمادي 2026 🇩🇿</p>
+  </div>
+  <div class="card">
+    <div class="title">📌 المرتكز والأصل الأخلاطي للحمية المرجعية</div>
+    <p style="font-size: 12px; color: #1e293b; font-weight: 600;">
+      تعتمد هذه الحمية المرجعية على تقديم الأغذية والأشربة اللطيفة الباردة الرطبة لكسر حدة الخلط السوداوي والصفراوي المحترق، وتليين الأحشاء، وترطيب الأنسجة، وإعادة إنعاش الطاقة الغريزية في الجوف، وتصلح كـ مرجع عام لكافة الأمراض المزمنة وأورام المعدة والمريء والأمعاء.
+    </p>
+  </div>
+  <div class="grid">
+    <div class="allowed">
+      <div class="badge-allowed">🟢 قائمة الأغذية والأشربة المسموحة (الموسعة):</div>
+      <ul>
+        <li><strong>السوائل والمشروبات:</strong> ماء مغلي الشعير بكثرة، حليب الماعز الحلو الطازج، مصل الجبن (شرش الجبن)، وعصارة بذور القاطونا.</li>
+        <li><strong>العصائر الطبيعية:</strong> عصير الرمان الحلو مع عصير اللفت، عصير العنب الناضج، وعصير الخوخ والإجاص الناضجين.</li>
+        <li><strong>الحبوب والنشويات:</strong> التلبينة النبوية المطبوخة بالشعير، وخبز القمح الكامل المخمر جيداً.</li>
+        <li><strong>الخضروات:</strong> القرع المسلوق (اليقطين)، الكوسى، اللفت المطهو، الخس الطازج، والرجلة (البقلة الحمقاء).</li>
+        <li><strong>اللحوم والدهون:</strong> مرق لحم الخروف الصغير (الضأن بعمر سنة)، مرق الدجاج البلدي مع الخضار، والزبدة الطازجة غير المملحة.</li>
+      </ul>
+    </div>
+    <div class="forbidden">
+      <div class="badge-forbidden">🔴 قائمة الممنوعات الصارمة والبدائل:</div>
+      <ul>
+        <li><strong>اللحوم الغليظة:</strong> البقر، الجمل، الغزلان، الأرانب، والتيس والضأن المسن (تولد خلطاً سوداوياً ثقيلاً).</li>
+        <li><strong>المعلبات والمقليات:</strong> الأسماك المعلبة والمقليّة والمملحة والفسيخ والرنجة.</li>
+        <li><strong>البقوليات والجافات:</strong> الباذنجان، العدس، الفاصوليا، اللوبيا، والملفوف (نافخة وتحدث سدد بالأمعاء).</li>
+        <li><strong>التوابل واللاذعات:</strong> الفلفل الأسود والأحمر، الخردل، البصل والثوم النيئان (يجب طبخهما).</li>
+        <li><strong>المصنعات والسكريات:</strong> الحلويات المصنعة، المعجنات، والمشروبات الغازية.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 15px;">
+    <div class="title">⚖️ القواعد والتوصيات السريرية اليومية</div>
+    <ul style="font-size: 12px; color: #1e293b;">
+      <li><strong>منع الأكل الصلب والقاسي:</strong> حماية للقناة الهضمية من التمزق والنزيف لدى حالات التضيق والأورام.</li>
+      <li><strong>التدبير الضوئي والأيضي:</strong> التعرض للشمس المباشرة (15-30 دقيقة صباحاً أو عصراً) لتنشيط التمثيل الغذائي وتصنيع فيتامين D3.</li>
+      <li><strong>مساج البطن للمقعدين:</strong> دلك البطن دافئاً بزيت الخروع الحار وتطبيق الحجامة الجافة لتنشيط الحركة الدودية للأمعاء.</li>
+    </ul>
+  </div>
+  <div class="footer">
+    <p>حقوق التوثيق والطباعة محفوظة لمختبر الشفاء الأخضر بالجزائر 🇩🇿 - إشراف الأستاذ بلال حمادي 2026</p>
+  </div>
+</body>
+</html>`;
+
+    const blob = new Blob([dietHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `الدليل_الغذائي_المرجعي_الشامل.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const handleDownloadCard = () => {
     const cardHtml = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>كراسة الشفاء السريرية - ${exactDisplayTitle}</title>
+  <title>كراسة الشفاء السريرية المعتمدة - ${exactDisplayTitle}</title>
   <style>
-    body { font-family: 'Tajawal', system-ui, sans-serif; padding: 20px; color: #0f172a; line-height: 1.6; }
-    .header { background: #064e3b; color: #fef3c7; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
-    .section { border: 1px solid #cbd5e1; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
-    .title { font-weight: 900; font-size: 16px; color: #064e3b; margin-bottom: 8px; }
-    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+    body { font-family: 'Tajawal', system-ui, sans-serif; padding: 25px; color: #0f172a; background-color: #f8fafc; line-height: 1.6; max-width: 900px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); color: #fef3c7; padding: 24px; border-radius: 16px; text-align: center; margin-bottom: 20px; border: 2px solid #f59e0b; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2); }
+    .header h2 { margin: 0 0 6px 0; font-size: 24px; font-weight: 900; color: #facc15; }
+    .header p { margin: 0; font-size: 13px; font-weight: 700; color: #a7f3d0; }
+    .badge { display: inline-block; background: #fef3c7; color: #78350f; padding: 4px 12px; border-radius: 9999px; font-weight: 900; font-size: 11px; margin-bottom: 8px; }
+    .section { background: #ffffff; border: 1px solid #cbd5e1; padding: 18px; border-radius: 14px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+    .section-title { font-weight: 900; font-size: 15px; color: #064e3b; margin-bottom: 12px; border-bottom: 2px solid #ecfdf5; padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; font-size: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 12px; }
+    .info-box { background: #f8fafc; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0; font-weight: 700; }
+    .alert-box { background: #fffbeb; border: 2px solid #f59e0b; color: #78350f; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 12px; margin-bottom: 15px; }
+    .diet-box { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 14px; border-radius: 12px; font-size: 12px; margin-top: 10px; }
+    .encrypted { font-family: monospace; font-weight: 900; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 6px; }
+    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 30px; border-top: 2px dashed #cbd5e1; padding-top: 15px; font-weight: 700; }
+    .seal { display: inline-block; border: 2px solid #064e3b; color: #064e3b; padding: 6px 16px; border-radius: 8px; font-weight: 900; font-size: 12px; margin-top: 10px; }
   </style>
 </head>
 <body>
   <div class="header">
-    <h2>🧙‍♂️ كراسة الشفاء السريرية المعتمدة (2026)</h2>
-    <p>برعاية وإشراف المنهج السريري للأستاذ بلال حمادي | مسؤولية مختبر الشفاء الأخضر 🇩🇿</p>
+    <div class="badge">🕊️ قال رسول الله ﷺ: «لِكُلِّ دَاءٍ دَوَاءٌ»</div>
+    <h2>📜 كراسة الشفاء السريرية المعتمدة (A4)</h2>
+    <p>برعاية وإشراف المنهج السريري للأستاذ بلال حمادي 2026 | مسؤولية مختبر الشفاء الأخضر 🇩🇿</p>
   </div>
+
+  ${smartAlertMessage ? `<div class="alert-box">📢 <strong>التشخيص التخصصي الفوري:</strong> ${smartAlertMessage}</div>` : ''}
+
   <div class="section">
-    <div class="title">📋 بيانات المريض والقرار السريري</div>
-    <p><strong>التخصص:</strong> ${exactDisplayTitle}</p>
-    <p><strong>الفئة:</strong> ${patientGender === "female_adult" ? "امرأة بالغة 👩" : patientGender === "male_adult" ? "رجل بالغ 👨" : patientGender === "child_boy" ? "طفل (ذكر) 👶" : "طفلة (أنثى) 👧"} | <strong>العمر:</strong> ${patientAge} سنة | <strong>الوزن:</strong> ${patientWeight} كغ</p>
-    <p><strong>الطبع الأخلاطي السائد:</strong> ${activePreset.temperament || "تعديل وتوازن الأخلاط الأربعة"}</p>
+    <div class="section-title">
+      <span>👤 البيانات الديموغرافية والفرز الفسيولوجي</span>
+      <span style="font-size:11px; color:#64748b;">تاريخ الفحص: ${new Date().toLocaleDateString("ar-DZ")}</span>
+    </div>
+    <div class="grid-4">
+      <div class="info-box">الفئة: <strong>${patientGender === "female_adult" ? "امرأة بالغة 👩" : patientGender === "male_adult" ? "رجل بالغ 👨" : patientGender === "child_boy" ? "طفل (ذكر) 👶" : "طفلة (أنثى) 👧"}</strong></div>
+      <div class="info-box">السن: <strong>${patientAge ? patientAge + " سنة" : "غير محدد"}</strong></div>
+      <div class="info-box">الوزن: <strong>${patientWeight ? patientWeight + " كغ" : "غير محدد"}</strong></div>
+      <div class="info-box">حركة القولون: <strong>${isSevereConstipation ? "إمساك تحجري 🔴" : bowelCondition === "mild_constipation" ? "إمساك خفيف 🟡" : bowelCondition === "normal" ? "امتصاص منتظم 🟢" : "إسهال مائي 🌊"}</strong></div>
+    </div>
+    <div style="margin-top:10px; font-size:12px; font-weight:700; color:#1e293b;">
+      📋 <strong>التخصص الدقيق والعلة المعتمدة:</strong> <span style="color:#064e3b; font-weight:900;">${exactDisplayTitle}</span><br/>
+      🧪 <strong>الطبع الأخلاطي السائد:</strong> ${activePreset.temperament || "تعديل وتوازن الأخلاط الأربعة"}<br/>
+      ${isBedridden ? '👨‍🦽 <strong>الحالة الحركية:</strong> مقعد / انعدام الحركة (تتطلب التدبير الضوئي الأيضي بالشمس والدلك بزيت الخروع)<br/>' : ''}
+      ${hasStructuralStenosis ? '🔒 <strong>التضيق البنيوي:</strong> تضيق خلقي/بنيوي بالمستقيم والأمعاء (يُفرز كـ أمعاء حادة وقولنج سددي)<br/>' : ''}
+      ${hasSkinBreakouts ? '🌋 <strong>الأعراض الجلدية المصاحبة:</strong> حبوب وبثور جلدية (استفراغ دفاعي حراري ناتج عن احتباس الفضول)<br/>' : ''}
+    </div>
   </div>
+
   <div class="section">
-    <div class="title">🌿 مكونات الترياق والعلاج المعتمد</div>
-    <p><strong>المنتج المعتمد:</strong> ${activePreset.recommendedProductName}</p>
-    <p><strong>السعر الإجمالي الشامل:</strong> ${finalTotalPrice} د.ج</p>
+    <div class="section-title">🌿 مكونات الترياق والعلاج المعتمد</div>
+    <p style="font-size:13px; font-weight:900; color:#064e3b; margin:0 0 8px 0;">المنتج المعتمد: ${activePreset.recommendedProductName}</p>
+    <p style="font-size:12px; font-weight:700; color:#334155; margin:0 0 10px 0;"><strong>الجرعة والتوقيت:</strong> ${activePreset.dosage}</p>
+    <p style="font-size:11px; font-weight:900; color:#0284c7;">مقادير التوليفة العشبية: <span class="encrypted">🔒 [مقادير مقفلة تخصصياً للمختبر المعالج — سر التوليفة والعصير المعتق]</span></p>
   </div>
+
+  <div class="section">
+    <div class="section-title">🥛 منظومة المسهلين الإجباريين وتليين الأحشاء</div>
+    <div style="font-size:12px; font-weight:700; color:#1e293b; line-height:1.7;">
+      1️⃣ <strong>المطرد الباطني / المسهل المنضج:</strong> ${isSevereConstipation ? "الدواء الإلهي المسهل المقدس (أسبوعياً) بالشراب المعتق 40 يوماً" : (isBedridden || hasStructuralStenosis) ? "التليين الصمغي الهادئ (صمغ هشاب + إكسير السكنجبين الدافئ + مصل الجبنة) رفقاً بالأمعاء" : "تليين بالسكنجبين الدافئ والأعشاب المنسجمة"}<br/>
+      2️⃣ <strong>إكسير السكنجبين الدافئ:</strong> يُشرب يومياً على الريق صباحاً لتفتيح سدد الكبد والأمعاء وإذابة السوداء.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🥗 الحمية المرجعية المعتمدة (الأغذية اللطيفة الباردة الرطبة)</div>
+    <div class="diet-box">
+      <p style="margin:0 0 6px 0; font-weight:900; color:#064e3b;">🟢 الأغذية المسموحة:</p>
+      <p style="margin:0 0 10px 0; font-size:11px; color:#047857;">ماء مغلي الشعير، حليب الماعز الحلو حصراً، عصير الرمان واللفت، عصير العنب الناضج، الخوخ والإجاص، القرع المسلوق، الرجلة (البقلة الحمقاء)، التلبينة النبوية، عصارة القاطونا، مرق لحم الخروف بعمر سنة، والدجاج البلدي.</p>
+      <p style="margin:0 0 6px 0; font-weight:900; color:#991b1b;">🔴 الأغذية الممنوعة الصارمة:</p>
+      <p style="margin:0; font-size:11px; color:#b91c1c;">اللحوم الغليظة (البقر، الإبل)، الأسماك المملحة والمعلبة، النافخات (الباذنجان، العدس، الملفوف، الفاصوليا)، التوابل الحادة واللاذعة، البصل والثوم النيئان، والمعجنات والحلويات المصنعة.</p>
+    </div>
+    <p style="text-align:center; margin-top:10px; font-size:11px; font-weight:900; color:#047857;">
+      📄 يمكن تحميل كراسة الدليل الغذائي المرجعي التفصيلي (PDF) المرفقة بالمتجر.
+    </p>
+  </div>
+
   <div class="footer">
     <p>حقوق التوثيق والطباعة محفوظة لمختبر الشفاء الأخضر بالجزائر 🇩🇿 - إشراف الأستاذ بلال حمادي 2026</p>
+    <div class="seal">🇩🇿 مختبر الشفاء الأخضر — معتمد ومختوم</div>
   </div>
 </body>
 </html>`;
@@ -4542,9 +4620,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  };
-
-    const handleAddToCart = () => {
+  };const handleAddToCart = () => {
     const itemData = {
       id: "herbalist-" + (isSevereConstipation ? "protocol-severe" : isMasterFormulaDecision ? "master-formula" : activePreset.id),
       name: isSevereConstipation ? `البروتوكول السريري التخصصي المرحلي (${exactDisplayTitle} + الدواء الإلهي المسهل)` : isMasterFormulaDecision ? "التركيبة الجامعة الشاملة لجميع أمراض البدن والأخلاط الأربعة" : activePreset.recommendedProductName,
@@ -4747,11 +4823,13 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
             <div className="space-y-5 animate-fadeIn">
 
               {/* ⚠️ شريط التنبيه السريري الذكي عند وجود تعديل فسيولوجي */}
-              {smartAlertMessage && (
+              <div className="min-h-[52px] transition-all duration-200">
+                {smartAlertMessage && (
                 <div className="p-3 bg-amber-50 border-2 border-amber-400 rounded-2xl text-amber-950 text-xs font-black flex items-center gap-2 shadow-sm animate-bounce">
                   <span>{smartAlertMessage}</span>
                 </div>
               )}
+              </div>
 
               
               <div className="bg-amber-50 border border-amber-200/90 p-4 rounded-2xl space-y-1 text-amber-950 text-xs font-bold">
@@ -4903,8 +4981,44 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 </div>
               </div>
 
+              {/* 🩺 الفرز الخاص بالحركية والتضيق البنيوي والأعراض الجلدية */}
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-sm">
+                <label className="block text-xs font-black text-slate-900">🩺 الظروف الفسيولوجية الخاصة (انعدام الحركة، التضيق البنيوي، والحبوب):</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+                  <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (isBedridden ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
+                    <input
+                      type="checkbox"
+                      checked={isBedridden}
+                      onChange={(e) => setIsBedridden(e.target.checked)}
+                      className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                    />
+                    <span>👨‍🦽 مقعد / انعدام الحركة</span>
+                  </label>
+
+                  <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (hasStructuralStenosis ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
+                    <input
+                      type="checkbox"
+                      checked={hasStructuralStenosis}
+                      onChange={(e) => setHasStructuralStenosis(e.target.checked)}
+                      className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                    />
+                    <span>🔒 تضيق بنيوي بالمستقيم/الأمعاء</span>
+                  </label>
+
+                  <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (hasSkinBreakouts ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
+                    <input
+                      type="checkbox"
+                      checked={hasSkinBreakouts}
+                      onChange={(e) => setHasSkinBreakouts(e.target.checked)}
+                      className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                    />
+                    <span>🌋 حبوب وبثور جلدية / طفح</span>
+                  </label>
+                </div>
+              </div>
+
               {requiresLabTests && (
-              <div className="bg-slate-900 border-2 border-blue-500/60 p-4 rounded-2xl shadow-lg text-white space-y-3">
+              <div className="bg-slate-900 border-2 border-blue-500/60 p-4 rounded-2xl shadow-lg text-white space-y-3 min-h-[180px] transition-all duration-200">
                 <div className="flex items-center justify-between border-b border-blue-800/80 pb-2">
                   <h4 className="font-black text-amber-300 text-xs flex items-center gap-1.5">
                     <span>🔬 نتائج التحاليل الطبية الرقمية ({exactDisplayTitle}):</span>
@@ -5994,6 +6108,27 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                           </ul>
                         </div>
                       )}
+                    </div>
+
+                    {/* 📥 زر تحميل كراسة الدليل الغذائي المرجعي PDF */}
+                    <div className="mt-3.5 p-3.5 bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-950 text-white rounded-2xl border-2 border-amber-400/80 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-2xl animate-pulse">📥</span>
+                        <div>
+                          <h5 className="font-black text-amber-300 text-xs sm:text-sm">كراسة الدليل الغذائي المرجعي الشامل (PDF)</h5>
+                          <p className="text-[10px] sm:text-[11px] text-emerald-200 leading-tight">
+                            حمية الأغذية اللطيفة الباردة الرطبة (ماء الشعير، حليب الماعز، عصير الرمان واللفت، القرع، التلبينة) المعتمدة منهجاً سريرياً للأستاذ بلال حمادي
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleDownloadDietGuide}
+                        className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs shadow-xl transition transform hover:scale-105 active:scale-95 shrink-0 flex items-center gap-1.5 cursor-pointer border border-amber-300"
+                      >
+                        <span>📥</span>
+                        <span>تحميل الدليل الغذائي المرجعي (PDF)</span>
+                      </button>
                     </div>
                   </div>
                 )}
