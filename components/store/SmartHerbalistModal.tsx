@@ -3944,6 +3944,21 @@ export const REPRODUCTIVE_SEXUAL_DISEASE_IDS = new Set([
   "fibroids_endometriosis", "fallopian_blockage", "female_vaginal_tightening", "female_body_shaping"
 ]);
 
+export const BEDRIDDEN_PRESET_IDS = new Set([
+  "bedsores_ulcers", "gangrene_arterial", "muscular_dystrophy", "parkinsons_disease",
+  "multiple_sclerosis", "bells_palsy_facial", "stroke_brain", "varicose_veins",
+  "sciatica", "disc_herniation"
+]);
+
+export const STENOSIS_PRESET_IDS = new Set([
+  "ulcerative_colitis", "haemorrhoids", "colon", "ibs_diarrhea", "stomach_germ"
+]);
+
+export const SKIN_BREAKOUTS_PRESET_IDS = new Set([
+  "skin_eczema", "psoriasis", "vitiligo", "shingles_herpes",
+  "skin_peeling_whitening_mask", "addiction_substance_detox", "ichthyosis_skin"
+]);
+
 export const DEGENERATIVE_ADULT_DISEASE_IDS = new Set([
   "hypertension", "atherosclerosis", "cholesterol", "gout", "parkinsons_disease", "disc_herniation"
 ]);
@@ -4449,6 +4464,10 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
   const isMasterFormulaDecision = hasMultipleDiseases;
   const requiresLabTests = selectedPresetId === "pcos_prolactin" || selectedPresetId === "thyroid_hypo" || selectedPresetId === "thyroid_hyper" || selectedPresetId === "infertility_women" || selectedPresetId === "infertility_men" || selectedPresetId === "prostate" || selectedPresetId === "varicocele_epididymitis" || selectedPresetId === "diabetes" || selectedPresetId === "fatty_liver" || selectedPresetId === "kidney" || selectedPresetId === "kidney_failure" || selectedPresetId === "gout" || selectedPresetId === "anemia" || selectedPresetId === "hypertension" || selectedPresetId === "cancer_tumors";
   const isTopicalCosmetic = activePreset.id === "skin_peeling_whitening_mask" || activePreset.id === "hair_removal_whitening" || activePreset.id === "female_body_shaping" || activePreset.id === "alopecia";
+  const showBedridden = BEDRIDDEN_PRESET_IDS.has(selectedPresetId);
+  const showStenosis = STENOSIS_PRESET_IDS.has(selectedPresetId);
+  const showSkinBreakouts = SKIN_BREAKOUTS_PRESET_IDS.has(selectedPresetId);
+  const showSpecialPhysiologicalConditions = showBedridden || showStenosis || showSkinBreakouts;
 
   const isProtocol = isSevereConstipation || isMasterFormulaDecision || activePreset.protocolType === "full_protocol";
   const consultationFee = isProtocol ? 2500 : 1000;
@@ -5018,41 +5037,49 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
                 </div>
               </div>
 
-              {/* 🩺 الفرز الخاص بالحركية والتضيق البنيوي والأعراض الجلدية */}
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-sm">
-                <label className="block text-xs font-black text-slate-900">🩺 الظروف الفسيولوجية الخاصة (انعدام الحركة، التضيق البنيوي، والحبوب):</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
-                  <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (isBedridden ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
-                    <input
-                      type="checkbox"
-                      checked={isBedridden}
-                      onChange={(e) => setIsBedridden(e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
-                    />
-                    <span>👨‍🦽 مقعد / انعدام الحركة</span>
-                  </label>
+              {/* 🩺 الفرز الخاص بالحركية والتضيق البنيوي والأعراض الجلدية (عروض شرطي تخصصي) */}
+              {showSpecialPhysiologicalConditions && (
+                <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-sm animate-fadeIn">
+                  <label className="block text-xs font-black text-slate-900">🩺 الظروف الفسيولوجية الخاصة بالمريض:</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+                    {showBedridden && (
+                      <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (isBedridden ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
+                        <input
+                          type="checkbox"
+                          checked={isBedridden}
+                          onChange={(e) => setIsBedridden(e.target.checked)}
+                          className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                        />
+                        <span>👨‍🦽 مقعد / انعدام الحركة</span>
+                      </label>
+                    )}
 
-                  <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (hasStructuralStenosis ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
-                    <input
-                      type="checkbox"
-                      checked={hasStructuralStenosis}
-                      onChange={(e) => setHasStructuralStenosis(e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
-                    />
-                    <span>🔒 تضيق بنيوي بالمستقيم/الأمعاء</span>
-                  </label>
+                    {showStenosis && (
+                      <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (hasStructuralStenosis ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
+                        <input
+                          type="checkbox"
+                          checked={hasStructuralStenosis}
+                          onChange={(e) => setHasStructuralStenosis(e.target.checked)}
+                          className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                        />
+                        <span>🔒 تضيق بنيوي بالمستقيم/الأمعاء</span>
+                      </label>
+                    )}
 
-                  <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (hasSkinBreakouts ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
-                    <input
-                      type="checkbox"
-                      checked={hasSkinBreakouts}
-                      onChange={(e) => setHasSkinBreakouts(e.target.checked)}
-                      className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
-                    />
-                    <span>🌋 حبوب وبثور جلدية / طفح</span>
-                  </label>
+                    {showSkinBreakouts && (
+                      <label className={"p-3 rounded-xl border flex items-center gap-2 cursor-pointer transition " + (hasSkinBreakouts ? "bg-amber-100 border-amber-400 text-amber-950 font-black shadow-sm" : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100")}>
+                        <input
+                          type="checkbox"
+                          checked={hasSkinBreakouts}
+                          onChange={(e) => setHasSkinBreakouts(e.target.checked)}
+                          className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                        />
+                        <span>🌋 حبوب وبثور جلدية / طفح</span>
+                      </label>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {requiresLabTests && (
               <div className="bg-slate-900 border-2 border-blue-500/60 p-4 rounded-2xl shadow-lg text-white space-y-3 min-h-[180px] transition-all duration-200">
