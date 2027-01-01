@@ -3904,6 +3904,20 @@ export const MASTER_DISEASE_PRESETS: ConsultationPreset[] = [
   }
 ];
 
+export function getPresetCategory(presetId: string): string {
+  if (!presetId) return "all";
+  if (["hypertension", "hypotension", "anemia", "cholesterol", "heart_valves"].includes(presetId)) return "heart";
+  if (["stomach_germ", "colon", "fatty_liver", "haemorrhoids", "ibs_diarrhea", "ulcerative_colitis", "gallstones"].includes(presetId)) return "digestive";
+  if (["insomnia_anxiety", "stroke_brain", "migraine", "tinnitus", "eye_weakness", "memory_loss", "epilepsy_seizures", "ear_infections", "snoring", "multiple_sclerosis", "parkinsons_disease", "bells_palsy_facial"].includes(presetId)) return "neuro";
+  if (["cancer_tumors", "thyroid_hypo", "thyroid_hyper", "diabetes", "pcos_prolactin"].includes(presetId)) return "endocrine";
+  if (["infertility_men", "infertility_women", "varicocele_epididymitis", "pcos_prolactin", "fibroids_endometriosis", "fallopian_blockage", "recurrent_miscarriage", "female_vaginal_tightening", "male_libido_erection"].includes(presetId)) return "fertility";
+  if (["kidney", "prostate", "urinary_incontinence", "kidney_failure"].includes(presetId)) return "urinary";
+  if (["joint_pain", "varicose_veins", "gout", "rheumatism_rheumatoid", "sciatica", "disc_herniation", "muscular_dystrophy"].includes(presetId)) return "joints";
+  if (["hair_loss", "skin_eczema", "psoriasis", "vitiligo", "alopecia", "hair_removal_whitening", "skin_peeling_whitening_mask", "female_body_shaping", "shingles_herpes", "ichthyosis_skin"].includes(presetId)) return "skin";
+  if (["addiction_substance_detox", "addiction_smoking_detox", "children_immunity", "asthma_respiratory", "sinusitis", "chronic_fatigue", "master_formula", "jamia_lemon_propolis_tonsils", "autism_adhd", "lupus_autoimmune"].includes(presetId)) return "immunity";
+  return "all";
+}
+
 export const ORGAN_CATEGORIES = [
   { id: "all", title: "الكل (72 تخصصاً)", icon: "🌐" },
   { id: "heart", title: "القلب والدم والأوعية", icon: "🫀" },
@@ -4161,19 +4175,30 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
       handleResetAll();
       if (initialQuery && initialQuery.trim()) {
         const q = initialQuery.trim();
-        setSearchQuery(q);
-        const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({
-          preset: p,
-          score: calculatePresetScore(p, q),
-        })).filter((item: any) => item.score > 0);
-        scored.sort((a: any, b: any) => b.score - a.score);
-
-        const bestPreset = scored.length > 0 ? scored[0].preset : MASTER_DISEASE_PRESETS.find((p: any) => p.id === q || p.title.includes(q) || q.includes(p.id));
-
-        if (bestPreset) {
-          setSelectedPresetId(bestPreset.id);
+        const directById = MASTER_DISEASE_PRESETS.find((p: any) => p.id === q);
+        if (directById) {
+          setSelectedPresetId(directById.id);
           setHasExplicitSelection(true);
-          // Keep activeStep as 1 when opened with initialQuery so user stays on Step 1 (72 Specialties Map)
+          setSelectedCategory(getPresetCategory(directById.id));
+          setSearchQuery("");
+        } else {
+          setSearchQuery(q);
+          const scored = MASTER_DISEASE_PRESETS.map((p: any) => ({
+            preset: p,
+            score: calculatePresetScore(p, q),
+          })).filter((item: any) => item.score > 0);
+          scored.sort((a: any, b: any) => b.score - a.score);
+
+          const bestPreset = scored.length > 0 ? scored[0].preset : MASTER_DISEASE_PRESETS.find((p: any) => p.id === q || p.title.includes(q) || q.includes(p.id));
+
+          if (bestPreset) {
+            setSelectedPresetId(bestPreset.id);
+            setHasExplicitSelection(true);
+            setSelectedCategory(getPresetCategory(bestPreset.id));
+            if (bestPreset.id === q) {
+              setSearchQuery("");
+            }
+          }
         }
       }
     } else {
@@ -4388,7 +4413,7 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
 
   
 
-  const filteredPresets = searchQuery.trim() !== ""
+  let baseList = searchQuery.trim() !== ""
     ? matchingPresets
     : MASTER_DISEASE_PRESETS.filter((p: any) => {
     if (selectedCategory === "all") return true;
@@ -4403,6 +4428,18 @@ export default function SmartHerbalistModal({ isOpen, onClose, initialQuery = ""
     if (selectedCategory === "immunity" && (p.id === "addiction_substance_detox" || p.id === "addiction_smoking_detox" || p.id === "children_immunity" || p.id === "asthma_respiratory" || p.id === "sinusitis" || p.id === "chronic_fatigue" || p.id === "master_formula" || p.id === "jamia_lemon_propolis_tonsils" || p.id === "autism_adhd" || p.id === "lupus_autoimmune")) return true;
     return false;
   });
+
+  let filteredPresets = [...baseList];
+  if (selectedPresetId) {
+    const idx = filteredPresets.findIndex((p: any) => p.id === selectedPresetId);
+    if (idx > 0) {
+      const [target] = filteredPresets.splice(idx, 1);
+      filteredPresets.unshift(target);
+    } else if (idx === -1) {
+      const target = MASTER_DISEASE_PRESETS.find((p: any) => p.id === selectedPresetId);
+      if (target) filteredPresets.unshift(target);
+    }
+  }
 
   const numAge = Number(patientAge) || 40;
   const isElderly = numAge >= 60;

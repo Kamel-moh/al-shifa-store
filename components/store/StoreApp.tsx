@@ -147,6 +147,11 @@ export function mapProductNameToConsultationQuery(productName: string): string {
   if (!productName) return "";
   const name = productName.trim();
 
+  const ALL_PRESET_IDS = new Set(["addiction_substance_detox", "addiction_smoking_detox", "male_libido_erection", "female_vaginal_tightening", "female_body_shaping", "snoring", "skin_peeling_whitening_mask", "jamia_lemon_propolis_tonsils", "hair_removal_whitening", "cancer_tumors", "bedsores_ulcers", "gangrene_arterial", "stomach_germ", "colon", "master_formula", "joint_pain", "hair_loss", "hypertension", "hypotension", "diabetes", "kidney", "kidney_failure", "prostate", "asthma_respiratory", "anemia", "skin_eczema", "thyroid_hypo", "thyroid_hyper", "infertility_men", "infertility_women", "insomnia_anxiety", "stroke_brain", "haemorrhoids", "fatty_liver", "varicose_veins", "cholesterol", "psoriasis", "vitiligo", "urinary_incontinence", "children_immunity", "migraine", "sinusitis", "gout", "tinnitus", "eye_weakness", "alopecia", "ibs_diarrhea", "memory_loss", "heart_valves", "chronic_fatigue", "recurrent_miscarriage", "varicocele_epididymitis", "pcos_prolactin", "fibroids_endometriosis", "fallopian_blockage", "rheumatism_rheumatoid", "sciatica", "disc_herniation", "ulcerative_colitis", "gallstones", "epilepsy_seizures", "ear_infections", "autism_adhd", "multiple_sclerosis", "parkinsons_disease", "bells_palsy_facial", "lupus_autoimmune", "shingles_herpes", "muscular_dystrophy", "ichthyosis_skin"]);
+  if (ALL_PRESET_IDS.has(name)) {
+    return name;
+  }
+
   // Explicit mappings for specific herbs and products
   if (name.includes("لحاء الصفصاف") || name.includes("الصفصاف الأبيض")) {
     return "المفاصل والعظام والدسك وتآكل الغضاريف";
@@ -1369,7 +1374,7 @@ export default function StoreApp() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => openSmartConsultation(dis.title)}
+                          onClick={() => openSmartConsultation(dis.id || dis.title)}
                           className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-1.5 px-3 rounded-lg text-[11px] transition-all cursor-pointer text-center shrink-0"
                         >
                           🩺 استشارة
